@@ -31,9 +31,9 @@ CycleStatus computeStatus({
 }) {
   final upToToday = periods.where((p) => p.start.isSameOrBefore(today)).toList()
     ..sort((a, b) => a.start.compareTo(b.start));
-  if (upToToday.isEmpty) return const NoData();
-
   final postpartum = settings.mode == LifeMode.postpartum;
+  if (upToToday.isEmpty && !postpartum) return const NoData();
+
   final birth = settings.birthDate;
   final considered = postpartum && birth != null
       ? upToToday.where((p) => p.start.isAfter(birth)).toList()

@@ -65,9 +65,7 @@ void main() {
 
   test('c: single start in follicular phase', () {
     final st = computeStatus(
-      periods: [
-        const Period(start: Day(2026, 12, 3), end: Day(2026, 12, 7)),
-      ],
+      periods: [const Period(start: Day(2026, 12, 3), end: Day(2026, 12, 7))],
       settings: mostly,
       today: today,
     );
@@ -101,11 +99,7 @@ void main() {
     expect(u.cycleDay, 30);
     expect(
       u.next,
-      const RangePrediction(
-        Day(2026, 12, 4),
-        Day(2026, 12, 20),
-        rough: false,
-      ),
+      const RangePrediction(Day(2026, 12, 4), Day(2026, 12, 20), rough: false),
     );
     expect(u.phase, isNull);
     expect(u.fertileWindow, isNull);
@@ -186,6 +180,7 @@ void main() {
       today: today,
     );
     expect(st, isA<PostpartumWaiting>());
+    expect((st as PostpartumWaiting).daysSinceLastStart, 19);
   });
 
   test('l: postpartum with two starts predicts from the single cycle', () {
@@ -210,11 +205,7 @@ void main() {
     final u = st as Upcoming;
     expect(
       u.next,
-      const RangePrediction(
-        Day(2026, 12, 20),
-        Day(2026, 12, 21),
-        rough: false,
-      ),
+      const RangePrediction(Day(2026, 12, 20), Day(2026, 12, 21), rough: false),
     );
     expect(u.daysSinceLastStart, 17);
   });
@@ -237,11 +228,7 @@ void main() {
     );
     expect(
       (st as Upcoming).next,
-      const RangePrediction(
-        Day(2026, 12, 20),
-        Day(2026, 12, 21),
-        rough: false,
-      ),
+      const RangePrediction(Day(2026, 12, 20), Day(2026, 12, 21), rough: false),
     );
   });
 
@@ -272,5 +259,49 @@ void main() {
     expect(coversDay(open, const Day(2026, 11, 25), 5, today), isFalse);
     final fresh = const Period(start: Day(2026, 12, 7));
     expect(coversDay(fresh, today, 5, today), isTrue);
+  });
+
+  const pp = UserSettings(
+    mode: LifeMode.postpartum,
+    birthDate: Day(2026, 9, 1),
+  );
+
+  test('postpartum with no periods waits', () {
+    final st = computeStatus(periods: [], settings: pp, today: today);
+    expect(st, const PostpartumWaiting());
+  });
+
+  test('postpartum with only periods before birth waits', () {
+    final st = computeStatus(
+      periods: starts([const Day(2026, 6, 1)]),
+      settings: pp,
+      today: today,
+    );
+    expect(st, const PostpartumWaiting());
+  });
+
+  test('open period: 13 days is InPeriod, 14 days is not', () {
+    final a = computeStatus(
+      periods: [Period(start: today.addDays(-13))],
+      settings: const UserSettings(),
+      today: today,
+    );
+    expect(a, isA<InPeriod>());
+    expect((a as InPeriod).daysSinceLastStart, 13);
+    final b = computeStatus(
+      periods: [Period(start: today.addDays(-14))],
+      settings: const UserSettings(),
+      today: today,
+    );
+    expect(b, isNot(isA<InPeriod>()));
+  });
+
+  test('Late carries daysSinceLastStart', () {
+    final st = computeStatus(
+      periods: starts([const Day(2026, 11, 1)]),
+      settings: mostly,
+      today: today,
+    );
+    expect((st as Late).daysSinceLastStart, 38);
   });
 }

@@ -129,5 +129,10 @@
   "errLoad": "Your data could not be loaded.",
   "obNameBody": "Only used to greet you.",
   "obPickRangeHint": "Tap the first day, and the last one if you like.",
-  "obOptional": "Optional"
+  "obOptional": "Optional",
+  "errGeneric": "Something went wrong. Please try again.",
+  "errTemperatureRange": "Enter a temperature between 34.0 and 42.0 °C.",
+  "temperatureHint": "e.g. 36.55",
+  "notesHint": "Anything about this day",
+  "markPeriodStartAction": "Mark"
 }

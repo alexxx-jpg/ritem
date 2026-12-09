@@ -454,4 +454,19 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get obOptional => 'Neobvezno';
+
+  @override
+  String get errGeneric => 'Nekaj ni uspelo. Poskusi znova.';
+
+  @override
+  String get errTemperatureRange => 'Vnesi temperaturo med 34,0 in 42,0 °C.';
+
+  @override
+  String get temperatureHint => 'npr. 36,55';
+
+  @override
+  String get notesHint => 'Karkoli o tem dnevu';
+
+  @override
+  String get markPeriodStartAction => 'Označi';
 }

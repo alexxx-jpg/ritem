@@ -877,6 +877,36 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Neobvezno'**
   String get obOptional;
+
+  /// No description provided for @errGeneric.
+  ///
+  /// In sl, this message translates to:
+  /// **'Nekaj ni uspelo. Poskusi znova.'**
+  String get errGeneric;
+
+  /// No description provided for @errTemperatureRange.
+  ///
+  /// In sl, this message translates to:
+  /// **'Vnesi temperaturo med 34,0 in 42,0 °C.'**
+  String get errTemperatureRange;
+
+  /// No description provided for @temperatureHint.
+  ///
+  /// In sl, this message translates to:
+  /// **'npr. 36,55'**
+  String get temperatureHint;
+
+  /// No description provided for @notesHint.
+  ///
+  /// In sl, this message translates to:
+  /// **'Karkoli o tem dnevu'**
+  String get notesHint;
+
+  /// No description provided for @markPeriodStartAction.
+  ///
+  /// In sl, this message translates to:
+  /// **'Označi'**
+  String get markPeriodStartAction;
 }
 
 class _AppLocalizationsDelegate

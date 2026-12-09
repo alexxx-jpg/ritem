@@ -447,4 +447,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get obOptional => 'Optional';
+
+  @override
+  String get errGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get errTemperatureRange =>
+      'Enter a temperature between 34.0 and 42.0 °C.';
+
+  @override
+  String get temperatureHint => 'e.g. 36.55';
+
+  @override
+  String get notesHint => 'Anything about this day';
+
+  @override
+  String get markPeriodStartAction => 'Mark';
 }

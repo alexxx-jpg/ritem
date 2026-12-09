@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ritem/core/day.dart';
 import 'package:ritem/core/model/enums.dart';
 import 'package:ritem/core/model/log_category.dart';
-import 'package:ritem/features/onboarding/steps/categories_step.dart';
+import 'package:ritem/core/widgets/category_chip.dart';
 
 import '../../helpers.dart';
 

@@ -202,5 +202,10 @@
   "errLoad": "Podatkov ni bilo mogoče naložiti.",
   "obNameBody": "Uporabim ga samo za pozdrav.",
   "obPickRangeHint": "Tapni prvi dan, po želji še zadnjega.",
-  "obOptional": "Neobvezno"
+  "obOptional": "Neobvezno",
+  "errGeneric": "Nekaj ni uspelo. Poskusi znova.",
+  "errTemperatureRange": "Vnesi temperaturo med 34,0 in 42,0 °C.",
+  "temperatureHint": "npr. 36,55",
+  "notesHint": "Karkoli o tem dnevu",
+  "markPeriodStartAction": "Označi"
 }

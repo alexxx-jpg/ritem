@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/model/log_category.dart';
-import '../../../core/theme/colors.dart';
+import '../../../core/widgets/category_chip.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../l10n/labels.dart';
 import '../onboarding_controller.dart';
@@ -38,67 +38,6 @@ class CategoriesStep extends ConsumerWidget {
           ],
         ),
       ],
-    );
-  }
-}
-
-/// Zaobljen čip; izbran je poln koralni s kljukico.
-class CategoryChip extends StatelessWidget {
-  const CategoryChip({
-    super.key,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = Theme.of(context).extension<RitemColors>()!;
-    final radius = BorderRadius.circular(999);
-    final fg = selected ? c.onAccent : c.onChip;
-    return Semantics(
-      selected: selected,
-      button: true,
-      child: Material(
-        color: selected ? c.accent : c.chip,
-        shape: RoundedRectangleBorder(borderRadius: radius),
-        child: InkWell(
-          borderRadius: radius,
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 44),
-            child: Padding(
-              padding: EdgeInsets.only(
-                left: selected ? 12 : 16,
-                right: 16,
-                top: 10,
-                bottom: 10,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (selected) ...[
-                    Icon(Icons.check, size: 18, color: fg),
-                    const SizedBox(width: 6),
-                  ],
-                  Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: fg,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

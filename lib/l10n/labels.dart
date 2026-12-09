@@ -1,3 +1,4 @@
+import '../core/db/period_repository.dart';
 import '../core/model/log_category.dart';
 import 'app_localizations.dart';
 
@@ -68,3 +69,10 @@ String valueLabel(AppLocalizations l, LogCategory c, String option) =>
       (LogCategory.nightSweats, 'present') => l.val_nightSweats_present,
       _ => '',
     };
+
+/// Localized message for an error from the period repository.
+String periodErrorMessage(AppLocalizations l, PeriodError e) => switch (e) {
+  FutureDate() => l.errFutureDate,
+  EndBeforeStart() => l.errEndBeforeStart,
+  Overlaps() => l.errOverlaps,
+};

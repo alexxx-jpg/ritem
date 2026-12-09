@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock.dart';
@@ -12,6 +11,9 @@ import '../../core/prediction/cycle_status.dart';
 import '../../core/prediction/predictor.dart';
 import '../../core/theme/colors.dart';
 import '../../l10n/app_localizations.dart';
+import '../../l10n/date_format.dart';
+import '../../l10n/labels.dart';
+import '../log/log_sheet.dart';
 import 'cycle_ring.dart';
 import 'status_text.dart';
 import 'today_providers.dart';
@@ -71,10 +73,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              DateFormat(
-                'EEEE, d. MMMM',
-                localeCode,
-              ).format(today.toDateTime()),
+              formatLongDate(today, localeCode),
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 12, color: c.textSecondary),
             ),
@@ -171,8 +170,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     return null;
   }
 
-  /// Dnevni vnos; list za beleženje doda naloga 10.
-  void _openLog() {}
+  void _openLog() => showLogSheet(context, ref.read(todayProvider));
 
   Future<void> _startPeriod() {
     final today = ref.read(todayProvider);
@@ -191,20 +189,19 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     try {
       await action();
     } on PeriodError catch (e) {
-      if (!mounted) return;
-      final l = AppLocalizations.of(context)!;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(switch (e) {
-            FutureDate() => l.errFutureDate,
-            EndBeforeStart() => l.errEndBeforeStart,
-            Overlaps() => l.errOverlaps,
-          }),
-        ),
-      );
+      _snack((l) => periodErrorMessage(l, e));
+    } catch (_) {
+      _snack((l) => l.errGeneric);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  void _snack(String Function(AppLocalizations l) message) {
+    if (!mounted) return;
+    final l = AppLocalizations.of(context)!;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message(l))));
   }
 
   Future<void> _showDisclaimer() async {

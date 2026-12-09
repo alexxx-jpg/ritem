@@ -859,6 +859,24 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Podatkov ni bilo mogoče naložiti.'**
   String get errLoad;
+
+  /// No description provided for @obNameBody.
+  ///
+  /// In sl, this message translates to:
+  /// **'Uporabim ga samo za pozdrav.'**
+  String get obNameBody;
+
+  /// No description provided for @obPickRangeHint.
+  ///
+  /// In sl, this message translates to:
+  /// **'Tapni prvi dan, po želji še zadnjega.'**
+  String get obPickRangeHint;
+
+  /// No description provided for @obOptional.
+  ///
+  /// In sl, this message translates to:
+  /// **'Neobvezno'**
+  String get obOptional;
 }
 
 class _AppLocalizationsDelegate

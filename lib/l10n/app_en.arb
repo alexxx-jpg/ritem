@@ -126,5 +126,8 @@
   "obReminderDesc": "The notification is discreet and does not mention your period.",
   "understood": "Understood",
   "cycleDayA11y": "cycle day {n}",
-  "errLoad": "Your data could not be loaded."
+  "errLoad": "Your data could not be loaded.",
+  "obNameBody": "Only used to greet you.",
+  "obPickRangeHint": "Tap the first day, and the last one if you like.",
+  "obOptional": "Optional"
 }

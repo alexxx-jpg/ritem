@@ -445,4 +445,13 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get errLoad => 'Podatkov ni bilo mogoče naložiti.';
+
+  @override
+  String get obNameBody => 'Uporabim ga samo za pozdrav.';
+
+  @override
+  String get obPickRangeHint => 'Tapni prvi dan, po želji še zadnjega.';
+
+  @override
+  String get obOptional => 'Neobvezno';
 }

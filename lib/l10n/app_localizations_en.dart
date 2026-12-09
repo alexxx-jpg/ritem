@@ -437,4 +437,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errLoad => 'Your data could not be loaded.';
+
+  @override
+  String get obNameBody => 'Only used to greet you.';
+
+  @override
+  String get obPickRangeHint =>
+      'Tap the first day, and the last one if you like.';
+
+  @override
+  String get obOptional => 'Optional';
 }

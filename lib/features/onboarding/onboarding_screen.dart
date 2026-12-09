@@ -1,24 +1,186 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/db/period_repository.dart';
+import '../../core/theme/colors.dart';
 import '../../l10n/app_localizations.dart';
+import 'onboarding_controller.dart';
+import 'steps/categories_step.dart';
+import 'steps/cycle_step.dart';
+import 'steps/last_period_step.dart';
+import 'steps/mode_step.dart';
+import 'steps/name_step.dart';
+import 'steps/reminders_step.dart';
+import 'steps/welcome_step.dart';
+import 'widgets/progress_segments.dart';
 
-/// Začasen zaslon; nadomesti ga naloga 8.
-class OnboardingScreen extends StatelessWidget {
+const int _stepCount = 7;
+const int _lastPeriodStep = 3;
+const int _cycleStep = 4;
+
+/// Čarovnik ob prvem odprtju (7 korakov). Po [OnboardingController.finish]
+/// usmerjevalnik sam preusmeri na `/today`.
+class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
+
+  @override
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
+  int _step = 0;
+  bool _busy = false;
+
+  bool get _skipsCycle => ref.read(onboardingControllerProvider).skipsCycleStep;
+
+  void _next() {
+    FocusScope.of(context).unfocus();
+    if (_step == _stepCount - 1) {
+      _finish();
+      return;
+    }
+    setState(() {
+      _step = _step == _lastPeriodStep && _skipsCycle
+          ? _cycleStep + 1
+          : _step + 1;
+    });
+  }
+
+  void _back() {
+    if (_step == 0) return;
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _step = _step == _cycleStep + 1 && _skipsCycle
+          ? _lastPeriodStep
+          : _step - 1;
+    });
+  }
+
+  Future<void> _finish() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await ref.read(onboardingControllerProvider.notifier).finish();
+    } on PeriodError catch (e) {
+      if (!mounted) return;
+      final l = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(switch (e) {
+            FutureDate() => l.errFutureDate,
+            EndBeforeStart() => l.errEndBeforeStart,
+            Overlaps() => l.errOverlaps,
+          }),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Widget _stepWidget() => switch (_step) {
+    0 => const WelcomeStep(),
+    1 => const NameStep(),
+    2 => const ModeStep(),
+    3 => const LastPeriodStep(),
+    4 => const CycleStep(),
+    5 => const CategoriesStep(),
+    _ => const RemindersStep(),
+  };
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(
-              l.obWelcomeTitle,
-              style: Theme.of(context).textTheme.headlineMedium,
-              textAlign: TextAlign.center,
-            ),
+    final c = Theme.of(context).extension<RitemColors>()!;
+    // Osnutek mora živeti, dokler je čarovnik odprt.
+    ref.watch(onboardingControllerProvider.select((_) => null));
+
+    final isFirst = _step == 0;
+    final isLast = _step == _stepCount - 1;
+    final primaryLabel = isFirst
+        ? l.obStart
+        : isLast
+        ? l.obDone
+        : l.obNext;
+
+    return PopScope(
+      canPop: isFirst,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _back();
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+                child: SizedBox(
+                  height: 48,
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 48,
+                        child: isFirst
+                            ? null
+                            : BackButton(onPressed: _back, color: c.text),
+                      ),
+                      Expanded(
+                        child: ProgressSegments(
+                          count: _stepCount,
+                          current: _step,
+                        ),
+                      ),
+                      const SizedBox(width: 48),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  layoutBuilder: (current, previous) => Stack(
+                    fit: StackFit.expand,
+                    children: [...previous, ?current],
+                  ),
+                  child: SingleChildScrollView(
+                    key: ValueKey(_step),
+                    padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+                    child: _stepWidget(),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        textStyle: const TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      onPressed: _busy ? null : _next,
+                      child: Text(primaryLabel),
+                    ),
+                    if (!isFirst) ...[
+                      const SizedBox(height: 4),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: c.textSecondary,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                        ),
+                        onPressed: _busy ? null : _next,
+                        child: Text(l.obSkip),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),

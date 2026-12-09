@@ -18,12 +18,21 @@ import UIKit
       binaryMessenger: engineBridge.applicationRegistrar.messenger()
     )
     backup.setMethodCallHandler { call, result in
-      guard call.method == "exclude" else {
+      guard call.method == "exclude" || call.method == "isExcluded" else {
         result(FlutterMethodNotImplemented)
         return
       }
       guard let path = call.arguments as? String else {
         result(FlutterError(code: "bad_args", message: "Expected a file path", details: nil))
+        return
+      }
+      if call.method == "isExcluded" {
+        do {
+          let values = try URL(fileURLWithPath: path).resourceValues(forKeys: [.isExcludedFromBackupKey])
+          result(values.isExcludedFromBackup ?? false)
+        } catch {
+          result(FlutterError(code: "is_excluded_failed", message: error.localizedDescription, details: nil))
+        }
         return
       }
       do {

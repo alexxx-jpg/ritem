@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Privacy gate for Ritem. Exit 0 = OK.
+# Usage: bash tool/check_privacy.sh [--skip-build]
+#   --skip-build  reuse an existing release build (skips `flutter build apk --release`)
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+fail=0
+FORBIDDEN='google_fonts|firebase_|sentry|^http$|^dio$|analytics|admob|crashlytics|amplitude|mixpanel'
+
+# 1. Forbidden packages. Scan the packages that can SHIP in the app (runtime
+#    graph, dev dependencies excluded). A plain pubspec.lock grep would also hit
+#    dev-only tooling (e.g. `http` pulled in by build_runner/drift_dev), which is
+#    never bundled into the app.
+echo "[1/3] Forbidden packages (runtime dependency graph)"
+runtime_pkgs=$(flutter pub deps --no-dev --style=list 2>/dev/null \
+  | sed -n 's/^ *- \([a-z0-9_]*\) .*/\1/p' | sort -u)
+if [ -z "$runtime_pkgs" ]; then
+  echo "FAIL: could not read runtime dependency list" >&2
+  exit 1
+fi
+if hits=$(printf '%s\n' "$runtime_pkgs" | grep -E "$FORBIDDEN"); then
+  echo "FAIL: forbidden package(s) in runtime dependencies:" >&2
+  printf '%s\n' "$hits" >&2
+  fail=1
+fi
+
+# 2. INTERNET permission in the merged RELEASE manifest.
+#    (debug/profile manifests legitimately have INTERNET for hot reload.)
+echo "[2/3] Merged release manifest"
+if [ "${1:-}" != "--skip-build" ]; then
+  flutter build apk --release >/dev/null
+fi
+manifests=$(find build/app/intermediates/merged_manifest/release -name AndroidManifest.xml 2>/dev/null || true)
+if [ -z "$manifests" ]; then
+  echo "FAIL: no merged release manifest found (build first)" >&2
+  exit 1
+fi
+if grep -l 'android.permission.INTERNET' $manifests; then
+  echo "FAIL: android.permission.INTERNET in merged release manifest" >&2
+  echo "See build/app/outputs/logs/manifest-merger-release-report.txt" >&2
+  fail=1
+fi
+
+# 3. No URLs in lib/ (only lib/core/links.dart may contain them).
+echo "[3/3] URLs in lib/"
+if [ -d lib ]; then
+  if hits=$(grep -rnE 'https?://' lib --include='*.dart' | grep -v '^lib/core/links\.dart:'); then
+    echo "FAIL: URL outside lib/core/links.dart:" >&2
+    printf '%s\n' "$hits" >&2
+    fail=1
+  fi
+fi
+
+if [ "$fail" -eq 0 ]; then echo "Privacy check OK"; fi
+exit "$fail"

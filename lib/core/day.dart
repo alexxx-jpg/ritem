@@ -4,8 +4,8 @@
 /// na razlike in premike dni.
 class Day implements Comparable<Day> {
   const Day(this.year, this.month, this.day)
-      : assert(month >= 1 && month <= 12),
-        assert(day >= 1 && day <= 31);
+    : assert(month >= 1 && month <= 12),
+      assert(day >= 1 && day <= 31);
 
   /// Lokalni koledarski dan, ki ustreza [local] (čas se zavrže).
   factory Day.fromDateTime(DateTime local) =>

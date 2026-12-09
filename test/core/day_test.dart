@@ -10,7 +10,10 @@ void main() {
   test('difference is DST-safe', () {
     // EU DST change 2026-03-29 and 2026-10-25
     expect(const Day(2026, 3, 30).differenceInDays(const Day(2026, 3, 28)), 2);
-    expect(const Day(2026, 10, 26).differenceInDays(const Day(2026, 10, 24)), 2);
+    expect(
+      const Day(2026, 10, 26).differenceInDays(const Day(2026, 10, 24)),
+      2,
+    );
   });
   test('iso round trip and ordering', () {
     expect(Day.parse('2026-12-09'), const Day(2026, 12, 9));
@@ -18,7 +21,10 @@ void main() {
     expect(const Day(2026, 1, 5).compareTo(const Day(2026, 1, 6)), lessThan(0));
   });
   test('fromDateTime ignores time of day', () {
-    expect(Day.fromDateTime(DateTime(2026, 12, 9, 23, 59)), const Day(2026, 12, 9));
+    expect(
+      Day.fromDateTime(DateTime(2026, 12, 9, 23, 59)),
+      const Day(2026, 12, 9),
+    );
   });
   test('parse rejects malformed and impossible dates', () {
     expect(() => Day.parse('2026-02-30'), throwsFormatException);

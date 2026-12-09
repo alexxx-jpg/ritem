@@ -1,0 +1,90 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/drift.dart';
+import 'package:drift/native.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:ritem/app.dart';
+import 'package:ritem/core/clock.dart';
+import 'package:ritem/core/day.dart';
+import 'package:ritem/core/db/database.dart';
+import 'package:ritem/core/db/log_repository.dart';
+import 'package:ritem/core/db/period_repository.dart';
+import 'package:ritem/core/db/providers.dart';
+import 'package:ritem/core/db/settings_repository.dart';
+import 'package:ritem/core/model/period.dart';
+import 'package:ritem/core/model/user_settings.dart';
+
+class FakeClock implements Clock {
+  FakeClock(this.time);
+  DateTime time;
+  @override
+  DateTime now() => time;
+}
+
+class TestHarness {
+  TestHarness({required this.db, required this.clock})
+    : settings = SettingsRepository(db),
+      logs = LogRepository(db) {
+    periods = PeriodRepository(db, settings);
+  }
+
+  final AppDatabase db;
+  final FakeClock clock;
+  final SettingsRepository settings;
+  final LogRepository logs;
+  late final PeriodRepository periods;
+
+  Day get today => Day.fromDateTime(clock.now());
+}
+
+/// Zgradi `RitemApp` z bazo v pomnilniku, vnaprej shranjenimi nastavitvami in
+/// obdobji ter FakeClock (privzeto 2026-12-09 20:00). Počaka, da se pomiri.
+Future<TestHarness> pumpTestApp(
+  WidgetTester t, {
+  UserSettings settings = const UserSettings(),
+  List<Period> periods = const [],
+  DateTime? now,
+}) async {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+  t.platformDispatcher.localesTestValue = const [Locale('sl')];
+  addTearDown(t.platformDispatcher.clearLocalesTestValue);
+  final clock = FakeClock(now ?? DateTime(2026, 12, 9, 20));
+  final db = AppDatabase(NativeDatabase.memory());
+  final h = TestHarness(db: db, clock: clock);
+  await t.runAsync(() async {
+    await initializeDateFormatting('sl');
+    await initializeDateFormatting('en');
+    await h.settings.save(settings);
+    for (final p in periods) {
+      await h.periods.upsert(p, today: h.today);
+    }
+  });
+  addTearDown(() async {
+    await t.pumpWidget(const SizedBox.shrink());
+    final closed = db.close();
+    await t.pump(const Duration(milliseconds: 1));
+    await closed;
+  });
+  await t.pumpWidget(
+    ProviderScope(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        clockProvider.overrideWithValue(clock),
+      ],
+      child: const RitemApp(),
+    ),
+  );
+  await settle(t);
+  return h;
+}
+
+/// Drift stream-i potrebujejo pravo asinhronost; pumpAndSettle jih sam ne sproži.
+Future<void> settle(WidgetTester t) async {
+  for (var i = 0; i < 4; i++) {
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await t.pumpAndSettle();
+  }
+}

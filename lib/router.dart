@@ -1,0 +1,84 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'core/db/providers.dart';
+import 'features/onboarding/onboarding_screen.dart';
+import 'features/shell/home_shell.dart';
+import 'features/shell/placeholder_screen.dart';
+import 'features/today/today_screen.dart';
+import 'l10n/app_localizations.dart';
+
+const _splash = '/splash';
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(settingsProvider, (_, _) => refresh.value++);
+
+  final router = GoRouter(
+    initialLocation: _splash,
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final settings = ref.read(settingsProvider).value;
+      final loc = state.matchedLocation;
+      if (settings == null) return loc == _splash ? null : _splash;
+      if (!settings.onboardingDone) {
+        return loc == '/onboarding' ? null : '/onboarding';
+      }
+      if (loc == '/onboarding' || loc == _splash) return '/today';
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: _splash,
+        builder: (_, _) => const Scaffold(body: SizedBox.shrink()),
+      ),
+      GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => HomeShell(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: '/today', builder: (_, _) => const TodayScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/calendar',
+                builder: (c, _) => PlaceholderScreen(
+                  title: AppLocalizations.of(c)!.tabCalendar,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/insights',
+                builder: (c, _) => PlaceholderScreen(
+                  title: AppLocalizations.of(c)!.tabInsights,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/settings',
+                builder: (c, _) => PlaceholderScreen(
+                  title: AppLocalizations.of(c)!.tabSettings,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
+  return router;
+});

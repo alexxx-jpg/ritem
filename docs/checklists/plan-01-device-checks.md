@@ -7,7 +7,11 @@ Datum preverjanja: 2026-12-10. Naprave: iOS simulator »iPhone 18 Pro« (20BF236
 - [x] Integracijski test šifriranja in izključitve iz varnostne kopije: `flutter test integration_test/device_checks_test.dart -d 20BF236F-F9D2-4D92-A35F-42836FE7ACBD` → All tests passed (iOS, vključno z `isExcluded` == true); `-d emulator-5554` → All tests passed (Android).
 - [x] `bash tool/check_privacy.sh` → »Privacy check OK« (release merged manifest brez `INTERNET`).
 - [x] Android: `adb shell bmgr backupnow si.ritem.ritem` → »Package si.ritem.ritem with result: Backup is not allowed« (varnostna kopija podatkov aplikacije ni dovoljena).
-- [x] Android v letalskem načinu (`adb shell cmd connectivity airplane-mode enable`, `settings get global airplane_mode_on` = 1): release APK se zažene in prikaže prvi korak čarovnika (posnetek zaslona, ikona letala v vrstici stanja).
+- [x] Android v letalskem načinu (`adb shell cmd connectivity airplane-mode enable`, `settings get global airplane_mode_on` = 1): release APK (preverjeno samo z release APK) se zažene in prikaže prvi korak čarovnika (posnetek zaslona, ikona letala v vrstici stanja).
+
+## Odprta opomba
+
+- Debug APK, zagnan z `adb shell monkey` v emulatorju, je ostal na Flutter splash zaslonu (brez Dart izpisa v logcatu); release APK deluje. Ni raziskano.
 
 ## Ročno – za uporabnico
 

@@ -847,6 +847,18 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Razumem'**
   String get understood;
+
+  /// No description provided for @cycleDayA11y.
+  ///
+  /// In sl, this message translates to:
+  /// **'dan cikla {n}'**
+  String cycleDayA11y(int n);
+
+  /// No description provided for @errLoad.
+  ///
+  /// In sl, this message translates to:
+  /// **'Podatkov ni bilo mogoče naložiti.'**
+  String get errLoad;
 }
 
 class _AppLocalizationsDelegate

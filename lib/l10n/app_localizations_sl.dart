@@ -437,4 +437,12 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get understood => 'Razumem';
+
+  @override
+  String cycleDayA11y(int n) {
+    return 'dan cikla $n';
+  }
+
+  @override
+  String get errLoad => 'Podatkov ni bilo mogoče naložiti.';
 }

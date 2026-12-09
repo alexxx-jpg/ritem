@@ -1,4 +1,8 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:ritem/app.dart';
+import 'package:ritem/core/db/providers.dart';
 import 'package:ritem/core/model/user_settings.dart';
 
 import '../helpers.dart';
@@ -24,5 +28,22 @@ void main() {
     await settle(t);
     expect(find.text('Tvoj cikel, tvoja pravila.'), findsNothing);
     expect(find.text('Koledar'), findsWidgets);
+  });
+
+  testWidgets('settings load failure shows the error screen', (t) async {
+    t.platformDispatcher.localesTestValue = const [Locale('sl')];
+    addTearDown(t.platformDispatcher.clearLocalesTestValue);
+    await t.pumpWidget(
+      ProviderScope(
+        overrides: [
+          settingsProvider.overrideWith(
+            (ref) => Stream.error(StateError('broken')),
+          ),
+        ],
+        child: const RitemApp(),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('Podatkov ni bilo mogoče naložiti.'), findsOneWidget);
   });
 }

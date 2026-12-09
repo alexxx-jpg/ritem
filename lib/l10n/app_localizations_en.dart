@@ -429,4 +429,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get understood => 'Understood';
+
+  @override
+  String cycleDayA11y(int n) {
+    return 'cycle day $n';
+  }
+
+  @override
+  String get errLoad => 'Your data could not be loaded.';
 }

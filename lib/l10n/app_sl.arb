@@ -190,5 +190,14 @@
   "obRemindersTitle": "Opomniki",
   "obReminderLabel": "Opomni me pred menstruacijo",
   "obReminderDesc": "Obvestilo je diskretno in ne omenja menstruacije.",
-  "understood": "Razumem"
+  "understood": "Razumem",
+  "cycleDayA11y": "dan cikla {n}",
+  "@cycleDayA11y": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "errLoad": "Podatkov ni bilo mogoče naložiti."
 }

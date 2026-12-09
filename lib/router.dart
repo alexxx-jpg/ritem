@@ -38,6 +38,22 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: _splash,
         builder: (_, _) => const Scaffold(body: SizedBox.shrink()),
       ),
+      GoRoute(
+        path: _error,
+        builder: (c, _) => Scaffold(
+          body: SafeArea(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  AppLocalizations.of(c)!.errLoad,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => HomeShell(shell: shell),

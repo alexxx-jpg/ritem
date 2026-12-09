@@ -124,5 +124,7 @@
   "obRemindersTitle": "Reminders",
   "obReminderLabel": "Remind me before my period",
   "obReminderDesc": "The notification is discreet and does not mention your period.",
-  "understood": "Understood"
+  "understood": "Understood",
+  "cycleDayA11y": "cycle day {n}",
+  "errLoad": "Your data could not be loaded."
 }

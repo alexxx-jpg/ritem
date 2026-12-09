@@ -12,5 +12,37 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+
+    let backup = FlutterMethodChannel(
+      name: "ritem/backup",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    )
+    backup.setMethodCallHandler { call, result in
+      guard call.method == "exclude" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      guard let path = call.arguments as? String else {
+        result(FlutterError(code: "bad_args", message: "Expected a file path", details: nil))
+        return
+      }
+      do {
+        try AppDelegate.excludeFromBackup(path: path)
+        result(nil)
+      } catch {
+        result(FlutterError(code: "exclude_failed", message: error.localizedDescription, details: nil))
+      }
+    }
+  }
+
+  /// Sets isExcludedFromBackup on the database file and its -wal/-shm siblings (if present).
+  private static func excludeFromBackup(path: String) throws {
+    let fm = FileManager.default
+    for candidate in [path, path + "-wal", path + "-shm"] where fm.fileExists(atPath: candidate) {
+      var url = URL(fileURLWithPath: candidate)
+      var values = URLResourceValues()
+      values.isExcludedFromBackup = true
+      try url.setResourceValues(values)
+    }
   }
 }

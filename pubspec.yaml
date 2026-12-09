@@ -114,3 +114,11 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# SQLCipher: package:sqlite3 (v3) bundles native SQLite via build hooks.
+# Selecting the SQLCipher build replaces the EOL sqlcipher_flutter_libs package.
+# See ~/.pub-cache/.../sqlite3-<ver>/doc/hook.md ("user defines").
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlcipher

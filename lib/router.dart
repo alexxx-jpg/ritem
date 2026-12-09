@@ -10,6 +10,7 @@ import 'features/today/today_screen.dart';
 import 'l10n/app_localizations.dart';
 
 const _splash = '/splash';
+const _error = '/error';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
@@ -19,8 +20,12 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: _splash,
     refreshListenable: refresh,
     redirect: (context, state) {
-      final settings = ref.read(settingsProvider).value;
       final loc = state.matchedLocation;
+      final async = ref.read(settingsProvider);
+      if (async.hasError && !async.hasValue) {
+        return loc == _error ? null : _error;
+      }
+      final settings = async.value;
       if (settings == null) return loc == _splash ? null : _splash;
       if (!settings.onboardingDone) {
         return loc == '/onboarding' ? null : '/onboarding';

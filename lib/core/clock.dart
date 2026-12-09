@@ -18,6 +18,8 @@ class SystemClock implements Clock {
 final clockProvider = Provider<Clock>((ref) => const SystemClock());
 
 /// Današnji koledarski dan. Osveži se ob vrnitvi v aplikacijo in ob polnoči.
+/// Sprememba časovnega pasu med delovanjem v ospredju se zazna šele ob
+/// vrnitvi v aplikacijo ali ob naslednji polnoči.
 class TodayNotifier extends Notifier<Day> {
   Timer? _timer;
   AppLifecycleListener? _lifecycle;

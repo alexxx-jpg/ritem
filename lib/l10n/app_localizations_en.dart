@@ -1,0 +1,432 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Ritem';
+
+  @override
+  String get tabToday => 'Today';
+
+  @override
+  String get tabCalendar => 'Calendar';
+
+  @override
+  String get tabInsights => 'Insights';
+
+  @override
+  String get tabSettings => 'Settings';
+
+  @override
+  String get placeholderSoon => 'Coming soon';
+
+  @override
+  String get greetingMorning => 'Good morning';
+
+  @override
+  String greetingMorningName(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String get greetingDay => 'Good afternoon';
+
+  @override
+  String greetingDayName(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String get greetingEvening => 'Good evening';
+
+  @override
+  String greetingEveningName(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get cycleDayLabel => 'day';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Period in $count days',
+      one: 'Period in $count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodExpectedBetween(String from, String to) {
+    return 'Period expected between $from and $to';
+  }
+
+  @override
+  String get roughEstimate => 'rough estimate';
+
+  @override
+  String periodDay(int n) {
+    return 'Day $n of your period';
+  }
+
+  @override
+  String periodLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Period is $count days late',
+      one: 'Period is $count day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysSinceLastPeriod(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days since your last period',
+      one: '$count day since your last period',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noDataHint => 'Log when your period starts';
+
+  @override
+  String get postpartumHint => 'Log when your period returns';
+
+  @override
+  String get phaseMenstruation => 'Menstruation';
+
+  @override
+  String get phaseFollicular => 'Follicular phase';
+
+  @override
+  String get phaseOvulation => 'Estimated ovulation';
+
+  @override
+  String get phaseLuteal => 'Luteal phase';
+
+  @override
+  String get fertileDisclaimer =>
+      'The fertile window estimate is not a method of contraception.';
+
+  @override
+  String get logDay => 'Log day';
+
+  @override
+  String get periodStarted => 'Period started';
+
+  @override
+  String get periodEnded => 'Period ended';
+
+  @override
+  String get markAsPeriodStart => 'Mark as the start of your period?';
+
+  @override
+  String get errFutureDate => 'The date cannot be in the future.';
+
+  @override
+  String get errEndBeforeStart => 'The end cannot be before the start.';
+
+  @override
+  String get errOverlaps => 'This overlaps another period.';
+
+  @override
+  String get cat_flow => 'Flow';
+
+  @override
+  String get cat_pain => 'Pain';
+
+  @override
+  String get cat_mood => 'Mood';
+
+  @override
+  String get cat_energy => 'Energy';
+
+  @override
+  String get cat_sleep => 'Sleep';
+
+  @override
+  String get cat_skin => 'Skin';
+
+  @override
+  String get cat_discharge => 'Discharge';
+
+  @override
+  String get cat_sex => 'Sex';
+
+  @override
+  String get cat_temperature => 'Temperature';
+
+  @override
+  String get cat_meds => 'Medication';
+
+  @override
+  String get cat_ovulationTest => 'Ovulation test';
+
+  @override
+  String get cat_pregnancyTest => 'Pregnancy test';
+
+  @override
+  String get cat_hotFlashes => 'Hot flashes';
+
+  @override
+  String get cat_nightSweats => 'Night sweats';
+
+  @override
+  String get cat_notes => 'Notes';
+
+  @override
+  String get val_flow_spotting => 'Spotting';
+
+  @override
+  String get val_flow_light => 'Light';
+
+  @override
+  String get val_flow_medium => 'Medium';
+
+  @override
+  String get val_flow_heavy => 'Heavy';
+
+  @override
+  String get val_pain_cramps => 'Cramps';
+
+  @override
+  String get val_pain_headache => 'Headache';
+
+  @override
+  String get val_pain_back => 'Back';
+
+  @override
+  String get val_pain_breasts => 'Breasts';
+
+  @override
+  String get val_pain_joints => 'Joints';
+
+  @override
+  String get val_mood_calm => 'Calm';
+
+  @override
+  String get val_mood_happy => 'Happy';
+
+  @override
+  String get val_mood_sensitive => 'Sensitive';
+
+  @override
+  String get val_mood_irritable => 'Irritable';
+
+  @override
+  String get val_mood_anxious => 'Anxious';
+
+  @override
+  String get val_mood_sad => 'Sad';
+
+  @override
+  String get val_energy_low => 'Low';
+
+  @override
+  String get val_energy_medium => 'Medium';
+
+  @override
+  String get val_energy_high => 'High';
+
+  @override
+  String get val_sleep_poor => 'Poor';
+
+  @override
+  String get val_sleep_ok => 'Okay';
+
+  @override
+  String get val_sleep_good => 'Good';
+
+  @override
+  String get val_skin_clear => 'Clear';
+
+  @override
+  String get val_skin_oily => 'Oily';
+
+  @override
+  String get val_skin_dry => 'Dry';
+
+  @override
+  String get val_skin_acne => 'Acne';
+
+  @override
+  String get val_discharge_none => 'None';
+
+  @override
+  String get val_discharge_sticky => 'Sticky';
+
+  @override
+  String get val_discharge_creamy => 'Creamy';
+
+  @override
+  String get val_discharge_watery => 'Watery';
+
+  @override
+  String get val_discharge_eggWhite => 'Egg white';
+
+  @override
+  String get val_sex_protected => 'Protected';
+
+  @override
+  String get val_sex_unprotected => 'Unprotected';
+
+  @override
+  String get val_meds_pill => 'Pill';
+
+  @override
+  String get val_meds_painkiller => 'Painkiller';
+
+  @override
+  String get val_meds_other => 'Other';
+
+  @override
+  String get val_ovulationTest_negative => 'Negative';
+
+  @override
+  String get val_ovulationTest_positive => 'Positive';
+
+  @override
+  String get val_pregnancyTest_negative => 'Negative';
+
+  @override
+  String get val_pregnancyTest_positive => 'Positive';
+
+  @override
+  String get val_hotFlashes_mild => 'Mild';
+
+  @override
+  String get val_hotFlashes_moderate => 'Moderate';
+
+  @override
+  String get val_hotFlashes_severe => 'Severe';
+
+  @override
+  String get val_nightSweats_present => 'Present';
+
+  @override
+  String get obWelcomeTitle => 'Your cycle, your rules.';
+
+  @override
+  String get obWelcomeBody =>
+      'Everything stays on this phone. No account, no ads.';
+
+  @override
+  String get obStart => 'Start';
+
+  @override
+  String get obNext => 'Next';
+
+  @override
+  String get obSkip => 'Skip';
+
+  @override
+  String get obDone => 'Done';
+
+  @override
+  String get obEstimateEnough => 'An estimate is enough, I learn as I go.';
+
+  @override
+  String get obDontRemember => 'I do not remember';
+
+  @override
+  String get obDataOnDevice =>
+      'Your data stays on this phone only. Export it before you change phones.';
+
+  @override
+  String get obPostpartumReturned => 'Has your period returned yet?';
+
+  @override
+  String get obNameTitle => 'What is your name?';
+
+  @override
+  String get obNameHint => 'Name (optional)';
+
+  @override
+  String get obModeTitle => 'What matters to you right now?';
+
+  @override
+  String get modeTracking => 'Tracking my cycle';
+
+  @override
+  String get modeConceiving => 'Trying to conceive';
+
+  @override
+  String get modePostpartum => 'Postpartum or breastfeeding';
+
+  @override
+  String get modePerimenopause => 'Perimenopause';
+
+  @override
+  String get obLastPeriodTitle => 'Last period';
+
+  @override
+  String get obCycleTitle => 'What is your cycle like?';
+
+  @override
+  String get obPeriodLength => 'Period length';
+
+  @override
+  String get obCycleLength => 'Cycle length';
+
+  @override
+  String get obRegularQuestion => 'Is it regular?';
+
+  @override
+  String get regMostly => 'Mostly';
+
+  @override
+  String get regNo => 'No';
+
+  @override
+  String get regUnknown => 'Not sure';
+
+  @override
+  String get obBirthDate => 'I gave birth';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get obCategoriesTitle => 'What would you like to log?';
+
+  @override
+  String get obRemindersTitle => 'Reminders';
+
+  @override
+  String get obReminderLabel => 'Remind me before my period';
+
+  @override
+  String get obReminderDesc =>
+      'The notification is discreet and does not mention your period.';
+
+  @override
+  String get understood => 'Understood';
+}

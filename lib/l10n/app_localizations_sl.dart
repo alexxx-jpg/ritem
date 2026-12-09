@@ -1,0 +1,440 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Slovenian (`sl`).
+class AppLocalizationsSl extends AppLocalizations {
+  AppLocalizationsSl([String locale = 'sl']) : super(locale);
+
+  @override
+  String get appTitle => 'Ritem';
+
+  @override
+  String get tabToday => 'Danes';
+
+  @override
+  String get tabCalendar => 'Koledar';
+
+  @override
+  String get tabInsights => 'Vpogledi';
+
+  @override
+  String get tabSettings => 'Nastavitve';
+
+  @override
+  String get placeholderSoon => 'Kmalu';
+
+  @override
+  String get greetingMorning => 'Dobro jutro';
+
+  @override
+  String greetingMorningName(String name) {
+    return 'Dobro jutro, $name';
+  }
+
+  @override
+  String get greetingDay => 'Dober dan';
+
+  @override
+  String greetingDayName(String name) {
+    return 'Dober dan, $name';
+  }
+
+  @override
+  String get greetingEvening => 'Dober večer';
+
+  @override
+  String greetingEveningName(String name) {
+    return 'Dober večer, $name';
+  }
+
+  @override
+  String get cycleDayLabel => 'dan';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dni',
+      few: '$count dni',
+      two: '$count dneva',
+      one: '$count dan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Menstruacija čez $count dni',
+      few: 'Menstruacija čez $count dni',
+      two: 'Menstruacija čez $count dneva',
+      one: 'Menstruacija čez $count dan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodExpectedBetween(String from, String to) {
+    return 'Menstruacija pričakovana med $from in $to';
+  }
+
+  @override
+  String get roughEstimate => 'groba ocena';
+
+  @override
+  String periodDay(int n) {
+    return '$n. dan menstruacije';
+  }
+
+  @override
+  String periodLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Menstruacija zamuja $count dni',
+      few: 'Menstruacija zamuja $count dni',
+      two: 'Menstruacija zamuja $count dneva',
+      one: 'Menstruacija zamuja $count dan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysSinceLastPeriod(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dni od zadnje menstruacije',
+      few: '$count dni od zadnje menstruacije',
+      two: '$count dneva od zadnje menstruacije',
+      one: '$count dan od zadnje menstruacije',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noDataHint => 'Zabeleži, ko se menstruacija začne';
+
+  @override
+  String get postpartumHint => 'Beleži, ko se menstruacija vrne';
+
+  @override
+  String get phaseMenstruation => 'Menstruacija';
+
+  @override
+  String get phaseFollicular => 'Folikularna faza';
+
+  @override
+  String get phaseOvulation => 'Ocena ovulacije';
+
+  @override
+  String get phaseLuteal => 'Lutealna faza';
+
+  @override
+  String get fertileDisclaimer =>
+      'Ocena plodnih dni ni metoda preprečevanja nosečnosti.';
+
+  @override
+  String get logDay => 'Zabeleži dan';
+
+  @override
+  String get periodStarted => 'Menstruacija se je začela';
+
+  @override
+  String get periodEnded => 'Menstruacija se je končala';
+
+  @override
+  String get markAsPeriodStart => 'Označi kot začetek menstruacije?';
+
+  @override
+  String get errFutureDate => 'Datum ne more biti v prihodnosti.';
+
+  @override
+  String get errEndBeforeStart => 'Konec ne more biti pred začetkom.';
+
+  @override
+  String get errOverlaps => 'To se prekriva z drugo menstruacijo.';
+
+  @override
+  String get cat_flow => 'Pretok';
+
+  @override
+  String get cat_pain => 'Bolečine';
+
+  @override
+  String get cat_mood => 'Razpoloženje';
+
+  @override
+  String get cat_energy => 'Energija';
+
+  @override
+  String get cat_sleep => 'Spanje';
+
+  @override
+  String get cat_skin => 'Koža';
+
+  @override
+  String get cat_discharge => 'Izcedek';
+
+  @override
+  String get cat_sex => 'Spolnost';
+
+  @override
+  String get cat_temperature => 'Temperatura';
+
+  @override
+  String get cat_meds => 'Zdravila';
+
+  @override
+  String get cat_ovulationTest => 'Test ovulacije';
+
+  @override
+  String get cat_pregnancyTest => 'Test nosečnosti';
+
+  @override
+  String get cat_hotFlashes => 'Vročinski valovi';
+
+  @override
+  String get cat_nightSweats => 'Nočno potenje';
+
+  @override
+  String get cat_notes => 'Opombe';
+
+  @override
+  String get val_flow_spotting => 'Madeži';
+
+  @override
+  String get val_flow_light => 'Šibek';
+
+  @override
+  String get val_flow_medium => 'Srednji';
+
+  @override
+  String get val_flow_heavy => 'Močan';
+
+  @override
+  String get val_pain_cramps => 'Krči';
+
+  @override
+  String get val_pain_headache => 'Glavobol';
+
+  @override
+  String get val_pain_back => 'Hrbet';
+
+  @override
+  String get val_pain_breasts => 'Prsi';
+
+  @override
+  String get val_pain_joints => 'Sklepi';
+
+  @override
+  String get val_mood_calm => 'Mirno';
+
+  @override
+  String get val_mood_happy => 'Veselo';
+
+  @override
+  String get val_mood_sensitive => 'Občutljivo';
+
+  @override
+  String get val_mood_irritable => 'Razdražljivo';
+
+  @override
+  String get val_mood_anxious => 'Tesnobno';
+
+  @override
+  String get val_mood_sad => 'Žalostno';
+
+  @override
+  String get val_energy_low => 'Nizka';
+
+  @override
+  String get val_energy_medium => 'Srednja';
+
+  @override
+  String get val_energy_high => 'Visoka';
+
+  @override
+  String get val_sleep_poor => 'Slabo';
+
+  @override
+  String get val_sleep_ok => 'V redu';
+
+  @override
+  String get val_sleep_good => 'Dobro';
+
+  @override
+  String get val_skin_clear => 'Čista';
+
+  @override
+  String get val_skin_oily => 'Mastna';
+
+  @override
+  String get val_skin_dry => 'Suha';
+
+  @override
+  String get val_skin_acne => 'Akne';
+
+  @override
+  String get val_discharge_none => 'Brez';
+
+  @override
+  String get val_discharge_sticky => 'Lepljiv';
+
+  @override
+  String get val_discharge_creamy => 'Kremast';
+
+  @override
+  String get val_discharge_watery => 'Vodén';
+
+  @override
+  String get val_discharge_eggWhite => 'Kot beljak';
+
+  @override
+  String get val_sex_protected => 'Z zaščito';
+
+  @override
+  String get val_sex_unprotected => 'Brez zaščite';
+
+  @override
+  String get val_meds_pill => 'Tableta';
+
+  @override
+  String get val_meds_painkiller => 'Protibolečinsko';
+
+  @override
+  String get val_meds_other => 'Drugo';
+
+  @override
+  String get val_ovulationTest_negative => 'Negativen';
+
+  @override
+  String get val_ovulationTest_positive => 'Pozitiven';
+
+  @override
+  String get val_pregnancyTest_negative => 'Negativen';
+
+  @override
+  String get val_pregnancyTest_positive => 'Pozitiven';
+
+  @override
+  String get val_hotFlashes_mild => 'Blagi';
+
+  @override
+  String get val_hotFlashes_moderate => 'Zmerni';
+
+  @override
+  String get val_hotFlashes_severe => 'Močni';
+
+  @override
+  String get val_nightSweats_present => 'Prisotno';
+
+  @override
+  String get obWelcomeTitle => 'Tvoj cikel, tvoja pravila.';
+
+  @override
+  String get obWelcomeBody =>
+      'Vse ostane na tem telefonu. Brez računa, brez oglasov.';
+
+  @override
+  String get obStart => 'Začni';
+
+  @override
+  String get obNext => 'Naprej';
+
+  @override
+  String get obSkip => 'Preskoči';
+
+  @override
+  String get obDone => 'Pripravljeno';
+
+  @override
+  String get obEstimateEnough => 'Ocena je dovolj, učim se sproti.';
+
+  @override
+  String get obDontRemember => 'Ne spomnim se';
+
+  @override
+  String get obDataOnDevice =>
+      'Podatki so samo na tem telefonu. Pred menjavo telefona jih izvozi.';
+
+  @override
+  String get obPostpartumReturned => 'Se je menstruacija že vrnila?';
+
+  @override
+  String get obNameTitle => 'Kako ti je ime?';
+
+  @override
+  String get obNameHint => 'Ime (neobvezno)';
+
+  @override
+  String get obModeTitle => 'Kaj ti je zdaj pomembno?';
+
+  @override
+  String get modeTracking => 'Spremljam svoj cikel';
+
+  @override
+  String get modeConceiving => 'Poskušam zanositi';
+
+  @override
+  String get modePostpartum => 'Po porodu ali dojim';
+
+  @override
+  String get modePerimenopause => 'Perimenopavza';
+
+  @override
+  String get obLastPeriodTitle => 'Zadnja menstruacija';
+
+  @override
+  String get obCycleTitle => 'Kakšen je tvoj cikel?';
+
+  @override
+  String get obPeriodLength => 'Dolžina menstruacije';
+
+  @override
+  String get obCycleLength => 'Dolžina cikla';
+
+  @override
+  String get obRegularQuestion => 'Je reden?';
+
+  @override
+  String get regMostly => 'Večinoma';
+
+  @override
+  String get regNo => 'Ne';
+
+  @override
+  String get regUnknown => 'Ne vem';
+
+  @override
+  String get obBirthDate => 'Rodila sem';
+
+  @override
+  String get yes => 'Da';
+
+  @override
+  String get no => 'Ne';
+
+  @override
+  String get obCategoriesTitle => 'Kaj želiš beležiti?';
+
+  @override
+  String get obRemindersTitle => 'Opomniki';
+
+  @override
+  String get obReminderLabel => 'Opomni me pred menstruacijo';
+
+  @override
+  String get obReminderDesc =>
+      'Obvestilo je diskretno in ne omenja menstruacije.';
+
+  @override
+  String get understood => 'Razumem';
+}

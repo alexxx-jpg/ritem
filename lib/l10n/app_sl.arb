@@ -1,0 +1,194 @@
+{
+  "@@locale": "sl",
+  "appTitle": "Ritem",
+  "tabToday": "Danes",
+  "tabCalendar": "Koledar",
+  "tabInsights": "Vpogledi",
+  "tabSettings": "Nastavitve",
+  "placeholderSoon": "Kmalu",
+  "greetingMorning": "Dobro jutro",
+  "greetingMorningName": "Dobro jutro, {name}",
+  "@greetingMorningName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingDay": "Dober dan",
+  "greetingDayName": "Dober dan, {name}",
+  "@greetingDayName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingEvening": "Dober večer",
+  "greetingEveningName": "Dober večer, {name}",
+  "@greetingEveningName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cycleDayLabel": "dan",
+  "daysCount": "{count, plural, one{{count} dan} two{{count} dneva} few{{count} dni} other{{count} dni}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodInDays": "{count, plural, one{Menstruacija čez {count} dan} two{Menstruacija čez {count} dneva} few{Menstruacija čez {count} dni} other{Menstruacija čez {count} dni}}",
+  "@periodInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodExpectedBetween": "Menstruacija pričakovana med {from} in {to}",
+  "@periodExpectedBetween": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "roughEstimate": "groba ocena",
+  "periodDay": "{n}. dan menstruacije",
+  "@periodDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "periodLate": "{count, plural, one{Menstruacija zamuja {count} dan} two{Menstruacija zamuja {count} dneva} few{Menstruacija zamuja {count} dni} other{Menstruacija zamuja {count} dni}}",
+  "@periodLate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysSinceLastPeriod": "{count, plural, one{{count} dan od zadnje menstruacije} two{{count} dneva od zadnje menstruacije} few{{count} dni od zadnje menstruacije} other{{count} dni od zadnje menstruacije}}",
+  "@daysSinceLastPeriod": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noDataHint": "Zabeleži, ko se menstruacija začne",
+  "postpartumHint": "Beleži, ko se menstruacija vrne",
+  "phaseMenstruation": "Menstruacija",
+  "phaseFollicular": "Folikularna faza",
+  "phaseOvulation": "Ocena ovulacije",
+  "phaseLuteal": "Lutealna faza",
+  "fertileDisclaimer": "Ocena plodnih dni ni metoda preprečevanja nosečnosti.",
+  "logDay": "Zabeleži dan",
+  "periodStarted": "Menstruacija se je začela",
+  "periodEnded": "Menstruacija se je končala",
+  "markAsPeriodStart": "Označi kot začetek menstruacije?",
+  "errFutureDate": "Datum ne more biti v prihodnosti.",
+  "errEndBeforeStart": "Konec ne more biti pred začetkom.",
+  "errOverlaps": "To se prekriva z drugo menstruacijo.",
+  "cat_flow": "Pretok",
+  "cat_pain": "Bolečine",
+  "cat_mood": "Razpoloženje",
+  "cat_energy": "Energija",
+  "cat_sleep": "Spanje",
+  "cat_skin": "Koža",
+  "cat_discharge": "Izcedek",
+  "cat_sex": "Spolnost",
+  "cat_temperature": "Temperatura",
+  "cat_meds": "Zdravila",
+  "cat_ovulationTest": "Test ovulacije",
+  "cat_pregnancyTest": "Test nosečnosti",
+  "cat_hotFlashes": "Vročinski valovi",
+  "cat_nightSweats": "Nočno potenje",
+  "cat_notes": "Opombe",
+  "val_flow_spotting": "Madeži",
+  "val_flow_light": "Šibek",
+  "val_flow_medium": "Srednji",
+  "val_flow_heavy": "Močan",
+  "val_pain_cramps": "Krči",
+  "val_pain_headache": "Glavobol",
+  "val_pain_back": "Hrbet",
+  "val_pain_breasts": "Prsi",
+  "val_pain_joints": "Sklepi",
+  "val_mood_calm": "Mirno",
+  "val_mood_happy": "Veselo",
+  "val_mood_sensitive": "Občutljivo",
+  "val_mood_irritable": "Razdražljivo",
+  "val_mood_anxious": "Tesnobno",
+  "val_mood_sad": "Žalostno",
+  "val_energy_low": "Nizka",
+  "val_energy_medium": "Srednja",
+  "val_energy_high": "Visoka",
+  "val_sleep_poor": "Slabo",
+  "val_sleep_ok": "V redu",
+  "val_sleep_good": "Dobro",
+  "val_skin_clear": "Čista",
+  "val_skin_oily": "Mastna",
+  "val_skin_dry": "Suha",
+  "val_skin_acne": "Akne",
+  "val_discharge_none": "Brez",
+  "val_discharge_sticky": "Lepljiv",
+  "val_discharge_creamy": "Kremast",
+  "val_discharge_watery": "Vodén",
+  "val_discharge_eggWhite": "Kot beljak",
+  "val_sex_protected": "Z zaščito",
+  "val_sex_unprotected": "Brez zaščite",
+  "val_meds_pill": "Tableta",
+  "val_meds_painkiller": "Protibolečinsko",
+  "val_meds_other": "Drugo",
+  "val_ovulationTest_negative": "Negativen",
+  "val_ovulationTest_positive": "Pozitiven",
+  "val_pregnancyTest_negative": "Negativen",
+  "val_pregnancyTest_positive": "Pozitiven",
+  "val_hotFlashes_mild": "Blagi",
+  "val_hotFlashes_moderate": "Zmerni",
+  "val_hotFlashes_severe": "Močni",
+  "val_nightSweats_present": "Prisotno",
+  "obWelcomeTitle": "Tvoj cikel, tvoja pravila.",
+  "obWelcomeBody": "Vse ostane na tem telefonu. Brez računa, brez oglasov.",
+  "obStart": "Začni",
+  "obNext": "Naprej",
+  "obSkip": "Preskoči",
+  "obDone": "Pripravljeno",
+  "obEstimateEnough": "Ocena je dovolj, učim se sproti.",
+  "obDontRemember": "Ne spomnim se",
+  "obDataOnDevice": "Podatki so samo na tem telefonu. Pred menjavo telefona jih izvozi.",
+  "obPostpartumReturned": "Se je menstruacija že vrnila?",
+  "obNameTitle": "Kako ti je ime?",
+  "obNameHint": "Ime (neobvezno)",
+  "obModeTitle": "Kaj ti je zdaj pomembno?",
+  "modeTracking": "Spremljam svoj cikel",
+  "modeConceiving": "Poskušam zanositi",
+  "modePostpartum": "Po porodu ali dojim",
+  "modePerimenopause": "Perimenopavza",
+  "obLastPeriodTitle": "Zadnja menstruacija",
+  "obCycleTitle": "Kakšen je tvoj cikel?",
+  "obPeriodLength": "Dolžina menstruacije",
+  "obCycleLength": "Dolžina cikla",
+  "obRegularQuestion": "Je reden?",
+  "regMostly": "Večinoma",
+  "regNo": "Ne",
+  "regUnknown": "Ne vem",
+  "obBirthDate": "Rodila sem",
+  "yes": "Da",
+  "no": "Ne",
+  "obCategoriesTitle": "Kaj želiš beležiti?",
+  "obRemindersTitle": "Opomniki",
+  "obReminderLabel": "Opomni me pred menstruacijo",
+  "obReminderDesc": "Obvestilo je diskretno in ne omenja menstruacije.",
+  "understood": "Razumem"
+}

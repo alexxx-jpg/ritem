@@ -1,0 +1,884 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_sl.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('sl'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ritem'**
+  String get appTitle;
+
+  /// No description provided for @tabToday.
+  ///
+  /// In sl, this message translates to:
+  /// **'Danes'**
+  String get tabToday;
+
+  /// No description provided for @tabCalendar.
+  ///
+  /// In sl, this message translates to:
+  /// **'Koledar'**
+  String get tabCalendar;
+
+  /// No description provided for @tabInsights.
+  ///
+  /// In sl, this message translates to:
+  /// **'Vpogledi'**
+  String get tabInsights;
+
+  /// No description provided for @tabSettings.
+  ///
+  /// In sl, this message translates to:
+  /// **'Nastavitve'**
+  String get tabSettings;
+
+  /// No description provided for @placeholderSoon.
+  ///
+  /// In sl, this message translates to:
+  /// **'Kmalu'**
+  String get placeholderSoon;
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In sl, this message translates to:
+  /// **'Dobro jutro'**
+  String get greetingMorning;
+
+  /// No description provided for @greetingMorningName.
+  ///
+  /// In sl, this message translates to:
+  /// **'Dobro jutro, {name}'**
+  String greetingMorningName(String name);
+
+  /// No description provided for @greetingDay.
+  ///
+  /// In sl, this message translates to:
+  /// **'Dober dan'**
+  String get greetingDay;
+
+  /// No description provided for @greetingDayName.
+  ///
+  /// In sl, this message translates to:
+  /// **'Dober dan, {name}'**
+  String greetingDayName(String name);
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In sl, this message translates to:
+  /// **'Dober večer'**
+  String get greetingEvening;
+
+  /// No description provided for @greetingEveningName.
+  ///
+  /// In sl, this message translates to:
+  /// **'Dober večer, {name}'**
+  String greetingEveningName(String name);
+
+  /// No description provided for @cycleDayLabel.
+  ///
+  /// In sl, this message translates to:
+  /// **'dan'**
+  String get cycleDayLabel;
+
+  /// No description provided for @daysCount.
+  ///
+  /// In sl, this message translates to:
+  /// **'{count, plural, one{{count} dan} two{{count} dneva} few{{count} dni} other{{count} dni}}'**
+  String daysCount(int count);
+
+  /// No description provided for @periodInDays.
+  ///
+  /// In sl, this message translates to:
+  /// **'{count, plural, one{Menstruacija čez {count} dan} two{Menstruacija čez {count} dneva} few{Menstruacija čez {count} dni} other{Menstruacija čez {count} dni}}'**
+  String periodInDays(int count);
+
+  /// No description provided for @periodExpectedBetween.
+  ///
+  /// In sl, this message translates to:
+  /// **'Menstruacija pričakovana med {from} in {to}'**
+  String periodExpectedBetween(String from, String to);
+
+  /// No description provided for @roughEstimate.
+  ///
+  /// In sl, this message translates to:
+  /// **'groba ocena'**
+  String get roughEstimate;
+
+  /// No description provided for @periodDay.
+  ///
+  /// In sl, this message translates to:
+  /// **'{n}. dan menstruacije'**
+  String periodDay(int n);
+
+  /// No description provided for @periodLate.
+  ///
+  /// In sl, this message translates to:
+  /// **'{count, plural, one{Menstruacija zamuja {count} dan} two{Menstruacija zamuja {count} dneva} few{Menstruacija zamuja {count} dni} other{Menstruacija zamuja {count} dni}}'**
+  String periodLate(int count);
+
+  /// No description provided for @daysSinceLastPeriod.
+  ///
+  /// In sl, this message translates to:
+  /// **'{count, plural, one{{count} dan od zadnje menstruacije} two{{count} dneva od zadnje menstruacije} few{{count} dni od zadnje menstruacije} other{{count} dni od zadnje menstruacije}}'**
+  String daysSinceLastPeriod(int count);
+
+  /// No description provided for @noDataHint.
+  ///
+  /// In sl, this message translates to:
+  /// **'Zabeleži, ko se menstruacija začne'**
+  String get noDataHint;
+
+  /// No description provided for @postpartumHint.
+  ///
+  /// In sl, this message translates to:
+  /// **'Beleži, ko se menstruacija vrne'**
+  String get postpartumHint;
+
+  /// No description provided for @phaseMenstruation.
+  ///
+  /// In sl, this message translates to:
+  /// **'Menstruacija'**
+  String get phaseMenstruation;
+
+  /// No description provided for @phaseFollicular.
+  ///
+  /// In sl, this message translates to:
+  /// **'Folikularna faza'**
+  String get phaseFollicular;
+
+  /// No description provided for @phaseOvulation.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ocena ovulacije'**
+  String get phaseOvulation;
+
+  /// No description provided for @phaseLuteal.
+  ///
+  /// In sl, this message translates to:
+  /// **'Lutealna faza'**
+  String get phaseLuteal;
+
+  /// No description provided for @fertileDisclaimer.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ocena plodnih dni ni metoda preprečevanja nosečnosti.'**
+  String get fertileDisclaimer;
+
+  /// No description provided for @logDay.
+  ///
+  /// In sl, this message translates to:
+  /// **'Zabeleži dan'**
+  String get logDay;
+
+  /// No description provided for @periodStarted.
+  ///
+  /// In sl, this message translates to:
+  /// **'Menstruacija se je začela'**
+  String get periodStarted;
+
+  /// No description provided for @periodEnded.
+  ///
+  /// In sl, this message translates to:
+  /// **'Menstruacija se je končala'**
+  String get periodEnded;
+
+  /// No description provided for @markAsPeriodStart.
+  ///
+  /// In sl, this message translates to:
+  /// **'Označi kot začetek menstruacije?'**
+  String get markAsPeriodStart;
+
+  /// No description provided for @errFutureDate.
+  ///
+  /// In sl, this message translates to:
+  /// **'Datum ne more biti v prihodnosti.'**
+  String get errFutureDate;
+
+  /// No description provided for @errEndBeforeStart.
+  ///
+  /// In sl, this message translates to:
+  /// **'Konec ne more biti pred začetkom.'**
+  String get errEndBeforeStart;
+
+  /// No description provided for @errOverlaps.
+  ///
+  /// In sl, this message translates to:
+  /// **'To se prekriva z drugo menstruacijo.'**
+  String get errOverlaps;
+
+  /// No description provided for @cat_flow.
+  ///
+  /// In sl, this message translates to:
+  /// **'Pretok'**
+  String get cat_flow;
+
+  /// No description provided for @cat_pain.
+  ///
+  /// In sl, this message translates to:
+  /// **'Bolečine'**
+  String get cat_pain;
+
+  /// No description provided for @cat_mood.
+  ///
+  /// In sl, this message translates to:
+  /// **'Razpoloženje'**
+  String get cat_mood;
+
+  /// No description provided for @cat_energy.
+  ///
+  /// In sl, this message translates to:
+  /// **'Energija'**
+  String get cat_energy;
+
+  /// No description provided for @cat_sleep.
+  ///
+  /// In sl, this message translates to:
+  /// **'Spanje'**
+  String get cat_sleep;
+
+  /// No description provided for @cat_skin.
+  ///
+  /// In sl, this message translates to:
+  /// **'Koža'**
+  String get cat_skin;
+
+  /// No description provided for @cat_discharge.
+  ///
+  /// In sl, this message translates to:
+  /// **'Izcedek'**
+  String get cat_discharge;
+
+  /// No description provided for @cat_sex.
+  ///
+  /// In sl, this message translates to:
+  /// **'Spolnost'**
+  String get cat_sex;
+
+  /// No description provided for @cat_temperature.
+  ///
+  /// In sl, this message translates to:
+  /// **'Temperatura'**
+  String get cat_temperature;
+
+  /// No description provided for @cat_meds.
+  ///
+  /// In sl, this message translates to:
+  /// **'Zdravila'**
+  String get cat_meds;
+
+  /// No description provided for @cat_ovulationTest.
+  ///
+  /// In sl, this message translates to:
+  /// **'Test ovulacije'**
+  String get cat_ovulationTest;
+
+  /// No description provided for @cat_pregnancyTest.
+  ///
+  /// In sl, this message translates to:
+  /// **'Test nosečnosti'**
+  String get cat_pregnancyTest;
+
+  /// No description provided for @cat_hotFlashes.
+  ///
+  /// In sl, this message translates to:
+  /// **'Vročinski valovi'**
+  String get cat_hotFlashes;
+
+  /// No description provided for @cat_nightSweats.
+  ///
+  /// In sl, this message translates to:
+  /// **'Nočno potenje'**
+  String get cat_nightSweats;
+
+  /// No description provided for @cat_notes.
+  ///
+  /// In sl, this message translates to:
+  /// **'Opombe'**
+  String get cat_notes;
+
+  /// No description provided for @val_flow_spotting.
+  ///
+  /// In sl, this message translates to:
+  /// **'Madeži'**
+  String get val_flow_spotting;
+
+  /// No description provided for @val_flow_light.
+  ///
+  /// In sl, this message translates to:
+  /// **'Šibek'**
+  String get val_flow_light;
+
+  /// No description provided for @val_flow_medium.
+  ///
+  /// In sl, this message translates to:
+  /// **'Srednji'**
+  String get val_flow_medium;
+
+  /// No description provided for @val_flow_heavy.
+  ///
+  /// In sl, this message translates to:
+  /// **'Močan'**
+  String get val_flow_heavy;
+
+  /// No description provided for @val_pain_cramps.
+  ///
+  /// In sl, this message translates to:
+  /// **'Krči'**
+  String get val_pain_cramps;
+
+  /// No description provided for @val_pain_headache.
+  ///
+  /// In sl, this message translates to:
+  /// **'Glavobol'**
+  String get val_pain_headache;
+
+  /// No description provided for @val_pain_back.
+  ///
+  /// In sl, this message translates to:
+  /// **'Hrbet'**
+  String get val_pain_back;
+
+  /// No description provided for @val_pain_breasts.
+  ///
+  /// In sl, this message translates to:
+  /// **'Prsi'**
+  String get val_pain_breasts;
+
+  /// No description provided for @val_pain_joints.
+  ///
+  /// In sl, this message translates to:
+  /// **'Sklepi'**
+  String get val_pain_joints;
+
+  /// No description provided for @val_mood_calm.
+  ///
+  /// In sl, this message translates to:
+  /// **'Mirno'**
+  String get val_mood_calm;
+
+  /// No description provided for @val_mood_happy.
+  ///
+  /// In sl, this message translates to:
+  /// **'Veselo'**
+  String get val_mood_happy;
+
+  /// No description provided for @val_mood_sensitive.
+  ///
+  /// In sl, this message translates to:
+  /// **'Občutljivo'**
+  String get val_mood_sensitive;
+
+  /// No description provided for @val_mood_irritable.
+  ///
+  /// In sl, this message translates to:
+  /// **'Razdražljivo'**
+  String get val_mood_irritable;
+
+  /// No description provided for @val_mood_anxious.
+  ///
+  /// In sl, this message translates to:
+  /// **'Tesnobno'**
+  String get val_mood_anxious;
+
+  /// No description provided for @val_mood_sad.
+  ///
+  /// In sl, this message translates to:
+  /// **'Žalostno'**
+  String get val_mood_sad;
+
+  /// No description provided for @val_energy_low.
+  ///
+  /// In sl, this message translates to:
+  /// **'Nizka'**
+  String get val_energy_low;
+
+  /// No description provided for @val_energy_medium.
+  ///
+  /// In sl, this message translates to:
+  /// **'Srednja'**
+  String get val_energy_medium;
+
+  /// No description provided for @val_energy_high.
+  ///
+  /// In sl, this message translates to:
+  /// **'Visoka'**
+  String get val_energy_high;
+
+  /// No description provided for @val_sleep_poor.
+  ///
+  /// In sl, this message translates to:
+  /// **'Slabo'**
+  String get val_sleep_poor;
+
+  /// No description provided for @val_sleep_ok.
+  ///
+  /// In sl, this message translates to:
+  /// **'V redu'**
+  String get val_sleep_ok;
+
+  /// No description provided for @val_sleep_good.
+  ///
+  /// In sl, this message translates to:
+  /// **'Dobro'**
+  String get val_sleep_good;
+
+  /// No description provided for @val_skin_clear.
+  ///
+  /// In sl, this message translates to:
+  /// **'Čista'**
+  String get val_skin_clear;
+
+  /// No description provided for @val_skin_oily.
+  ///
+  /// In sl, this message translates to:
+  /// **'Mastna'**
+  String get val_skin_oily;
+
+  /// No description provided for @val_skin_dry.
+  ///
+  /// In sl, this message translates to:
+  /// **'Suha'**
+  String get val_skin_dry;
+
+  /// No description provided for @val_skin_acne.
+  ///
+  /// In sl, this message translates to:
+  /// **'Akne'**
+  String get val_skin_acne;
+
+  /// No description provided for @val_discharge_none.
+  ///
+  /// In sl, this message translates to:
+  /// **'Brez'**
+  String get val_discharge_none;
+
+  /// No description provided for @val_discharge_sticky.
+  ///
+  /// In sl, this message translates to:
+  /// **'Lepljiv'**
+  String get val_discharge_sticky;
+
+  /// No description provided for @val_discharge_creamy.
+  ///
+  /// In sl, this message translates to:
+  /// **'Kremast'**
+  String get val_discharge_creamy;
+
+  /// No description provided for @val_discharge_watery.
+  ///
+  /// In sl, this message translates to:
+  /// **'Vodén'**
+  String get val_discharge_watery;
+
+  /// No description provided for @val_discharge_eggWhite.
+  ///
+  /// In sl, this message translates to:
+  /// **'Kot beljak'**
+  String get val_discharge_eggWhite;
+
+  /// No description provided for @val_sex_protected.
+  ///
+  /// In sl, this message translates to:
+  /// **'Z zaščito'**
+  String get val_sex_protected;
+
+  /// No description provided for @val_sex_unprotected.
+  ///
+  /// In sl, this message translates to:
+  /// **'Brez zaščite'**
+  String get val_sex_unprotected;
+
+  /// No description provided for @val_meds_pill.
+  ///
+  /// In sl, this message translates to:
+  /// **'Tableta'**
+  String get val_meds_pill;
+
+  /// No description provided for @val_meds_painkiller.
+  ///
+  /// In sl, this message translates to:
+  /// **'Protibolečinsko'**
+  String get val_meds_painkiller;
+
+  /// No description provided for @val_meds_other.
+  ///
+  /// In sl, this message translates to:
+  /// **'Drugo'**
+  String get val_meds_other;
+
+  /// No description provided for @val_ovulationTest_negative.
+  ///
+  /// In sl, this message translates to:
+  /// **'Negativen'**
+  String get val_ovulationTest_negative;
+
+  /// No description provided for @val_ovulationTest_positive.
+  ///
+  /// In sl, this message translates to:
+  /// **'Pozitiven'**
+  String get val_ovulationTest_positive;
+
+  /// No description provided for @val_pregnancyTest_negative.
+  ///
+  /// In sl, this message translates to:
+  /// **'Negativen'**
+  String get val_pregnancyTest_negative;
+
+  /// No description provided for @val_pregnancyTest_positive.
+  ///
+  /// In sl, this message translates to:
+  /// **'Pozitiven'**
+  String get val_pregnancyTest_positive;
+
+  /// No description provided for @val_hotFlashes_mild.
+  ///
+  /// In sl, this message translates to:
+  /// **'Blagi'**
+  String get val_hotFlashes_mild;
+
+  /// No description provided for @val_hotFlashes_moderate.
+  ///
+  /// In sl, this message translates to:
+  /// **'Zmerni'**
+  String get val_hotFlashes_moderate;
+
+  /// No description provided for @val_hotFlashes_severe.
+  ///
+  /// In sl, this message translates to:
+  /// **'Močni'**
+  String get val_hotFlashes_severe;
+
+  /// No description provided for @val_nightSweats_present.
+  ///
+  /// In sl, this message translates to:
+  /// **'Prisotno'**
+  String get val_nightSweats_present;
+
+  /// No description provided for @obWelcomeTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Tvoj cikel, tvoja pravila.'**
+  String get obWelcomeTitle;
+
+  /// No description provided for @obWelcomeBody.
+  ///
+  /// In sl, this message translates to:
+  /// **'Vse ostane na tem telefonu. Brez računa, brez oglasov.'**
+  String get obWelcomeBody;
+
+  /// No description provided for @obStart.
+  ///
+  /// In sl, this message translates to:
+  /// **'Začni'**
+  String get obStart;
+
+  /// No description provided for @obNext.
+  ///
+  /// In sl, this message translates to:
+  /// **'Naprej'**
+  String get obNext;
+
+  /// No description provided for @obSkip.
+  ///
+  /// In sl, this message translates to:
+  /// **'Preskoči'**
+  String get obSkip;
+
+  /// No description provided for @obDone.
+  ///
+  /// In sl, this message translates to:
+  /// **'Pripravljeno'**
+  String get obDone;
+
+  /// No description provided for @obEstimateEnough.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ocena je dovolj, učim se sproti.'**
+  String get obEstimateEnough;
+
+  /// No description provided for @obDontRemember.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ne spomnim se'**
+  String get obDontRemember;
+
+  /// No description provided for @obDataOnDevice.
+  ///
+  /// In sl, this message translates to:
+  /// **'Podatki so samo na tem telefonu. Pred menjavo telefona jih izvozi.'**
+  String get obDataOnDevice;
+
+  /// No description provided for @obPostpartumReturned.
+  ///
+  /// In sl, this message translates to:
+  /// **'Se je menstruacija že vrnila?'**
+  String get obPostpartumReturned;
+
+  /// No description provided for @obNameTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Kako ti je ime?'**
+  String get obNameTitle;
+
+  /// No description provided for @obNameHint.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ime (neobvezno)'**
+  String get obNameHint;
+
+  /// No description provided for @obModeTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Kaj ti je zdaj pomembno?'**
+  String get obModeTitle;
+
+  /// No description provided for @modeTracking.
+  ///
+  /// In sl, this message translates to:
+  /// **'Spremljam svoj cikel'**
+  String get modeTracking;
+
+  /// No description provided for @modeConceiving.
+  ///
+  /// In sl, this message translates to:
+  /// **'Poskušam zanositi'**
+  String get modeConceiving;
+
+  /// No description provided for @modePostpartum.
+  ///
+  /// In sl, this message translates to:
+  /// **'Po porodu ali dojim'**
+  String get modePostpartum;
+
+  /// No description provided for @modePerimenopause.
+  ///
+  /// In sl, this message translates to:
+  /// **'Perimenopavza'**
+  String get modePerimenopause;
+
+  /// No description provided for @obLastPeriodTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Zadnja menstruacija'**
+  String get obLastPeriodTitle;
+
+  /// No description provided for @obCycleTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Kakšen je tvoj cikel?'**
+  String get obCycleTitle;
+
+  /// No description provided for @obPeriodLength.
+  ///
+  /// In sl, this message translates to:
+  /// **'Dolžina menstruacije'**
+  String get obPeriodLength;
+
+  /// No description provided for @obCycleLength.
+  ///
+  /// In sl, this message translates to:
+  /// **'Dolžina cikla'**
+  String get obCycleLength;
+
+  /// No description provided for @obRegularQuestion.
+  ///
+  /// In sl, this message translates to:
+  /// **'Je reden?'**
+  String get obRegularQuestion;
+
+  /// No description provided for @regMostly.
+  ///
+  /// In sl, this message translates to:
+  /// **'Večinoma'**
+  String get regMostly;
+
+  /// No description provided for @regNo.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ne'**
+  String get regNo;
+
+  /// No description provided for @regUnknown.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ne vem'**
+  String get regUnknown;
+
+  /// No description provided for @obBirthDate.
+  ///
+  /// In sl, this message translates to:
+  /// **'Rodila sem'**
+  String get obBirthDate;
+
+  /// No description provided for @yes.
+  ///
+  /// In sl, this message translates to:
+  /// **'Da'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ne'**
+  String get no;
+
+  /// No description provided for @obCategoriesTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Kaj želiš beležiti?'**
+  String get obCategoriesTitle;
+
+  /// No description provided for @obRemindersTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Opomniki'**
+  String get obRemindersTitle;
+
+  /// No description provided for @obReminderLabel.
+  ///
+  /// In sl, this message translates to:
+  /// **'Opomni me pred menstruacijo'**
+  String get obReminderLabel;
+
+  /// No description provided for @obReminderDesc.
+  ///
+  /// In sl, this message translates to:
+  /// **'Obvestilo je diskretno in ne omenja menstruacije.'**
+  String get obReminderDesc;
+
+  /// No description provided for @understood.
+  ///
+  /// In sl, this message translates to:
+  /// **'Razumem'**
+  String get understood;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'sl'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'sl':
+      return AppLocalizationsSl();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

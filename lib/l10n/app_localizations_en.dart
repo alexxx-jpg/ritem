@@ -512,4 +512,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
+
+  @override
+  String get calEditStale =>
+      'Your periods changed in the meantime. Please edit them again.';
 }

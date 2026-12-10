@@ -150,5 +150,6 @@
   "calEditPeriods": "Edit periods",
   "calEditHint": "Tap your period days. Save when you're done.",
   "save": "Save",
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "calEditStale": "Your periods changed in the meantime. Please edit them again."
 }

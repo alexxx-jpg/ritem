@@ -1,5 +1,7 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ritem/core/clock.dart';
 import 'package:ritem/core/day.dart';
 import 'package:ritem/core/db/database.dart';
 import 'package:ritem/core/db/period_repository.dart';
@@ -10,6 +12,7 @@ import 'package:ritem/core/model/log_category.dart';
 import 'package:ritem/core/model/period.dart';
 import 'package:ritem/core/theme/colors.dart';
 import 'package:ritem/features/calendar/calendar_day_cell.dart';
+import 'package:ritem/features/calendar/calendar_screen.dart';
 import 'package:ritem/features/log/log_sheet.dart';
 
 import '../../helpers.dart';
@@ -266,5 +269,69 @@ void main() {
     final future = circles('2026-12-20').single;
     expect(future.border, isNull);
     expect(future.color, isNull);
+  });
+
+  testWidgets('a period change made meanwhile is not overwritten', (t) async {
+    final h = await openCalendar(t, settings: seen);
+    await tapKey(t, 'cal-edit');
+    await t.runAsync(
+      () => h.periods.startPeriod(const Day(2026, 12, 5), today: h.today),
+    );
+    await settle(t);
+    await tapDay(t, const Day(2026, 12, 1));
+    await tapKey(t, 'cal-save');
+    final p = (await stored(t, h)).single;
+    expect(p.start, const Day(2026, 12, 5));
+    expect(
+      find.text('Menstruacije so se medtem spremenile. Uredi jih znova.'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('cal-save')), findsNothing);
+    expect(find.byKey(const Key('cal-edit')), findsOneWidget);
+  });
+
+  testWidgets('save uses the day editing began on after midnight passes', (
+    t,
+  ) async {
+    final h = await openCalendar(
+      t,
+      settings: seen,
+      periods: [const Period(start: Day(2026, 12, 7))],
+    );
+    await tapKey(t, 'cal-edit');
+    h.clock.time = DateTime(2026, 12, 10, 0, 5);
+    ProviderScope.containerOf(t.element(find.byType(CalendarScreen)))
+        .read(todayProvider.notifier)
+        .refresh();
+    await settle(t);
+    // 10. 12. je za osnutek še vedno prihodnost.
+    final cell = t.widget<CalendarDayCell>(
+      find.byKey(const Key('cal-day-2026-12-10')),
+    );
+    expect(cell.onTap, isNull);
+    await tapDay(t, const Day(2026, 12, 6));
+    await tapKey(t, 'cal-save');
+    final p = (await stored(t, h)).single;
+    expect((p.start, p.isOpen), (const Day(2026, 12, 6), true));
+  });
+
+  testWidgets('saving an unchanged draft writes nothing', (t) async {
+    const periods = [
+      Period(start: Day(2026, 10, 10), end: Day(2026, 10, 14)),
+      Period(start: Day(2026, 10, 15), end: Day(2026, 10, 17)),
+      Period(start: Day(2026, 11, 20)),
+    ];
+    final h = await openCalendar(t, settings: seen, periods: periods);
+    final before = await stored(t, h);
+    expect(before.map((p) => (p.start, p.end)), [
+      for (final p in periods) (p.start, p.end),
+    ]);
+    await tapKey(t, 'cal-edit');
+    await tapKey(t, 'cal-prev');
+    await tapDay(t, const Day(2026, 11, 21));
+    await tapDay(t, const Day(2026, 11, 21));
+    await tapKey(t, 'cal-save');
+    expect(find.byKey(const Key('cal-save')), findsNothing);
+    expect(await stored(t, h), before);
   });
 }

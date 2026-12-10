@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/day.dart';
 import '../../core/db/period_repository.dart';
+import '../../core/db/providers.dart';
 import '../../core/model/period.dart';
 import '../../core/prediction/predictor.dart';
 
@@ -12,6 +14,7 @@ class PeriodEditDraft {
     required this.days,
     required this.initial,
     required this.today,
+    required this.periods,
   });
 
   /// Trenutno izbrani dnevi menstruacije.
@@ -23,8 +26,29 @@ class PeriodEditDraft {
   /// Današnji dan ob začetku urejanja; poznejši dnevi niso izbirni.
   final Day today;
 
+  /// Menstruacije, iz katerih je urejanje začelo; ob shranjevanju se
+  /// primerjajo s trenutnimi, da osnutek ne povozi vmesnih sprememb.
+  final List<Period> periods;
+
+  PeriodEditDraft _withDays(Set<Day> next) => PeriodEditDraft(
+    days: Set.unmodifiable(next),
+    initial: initial,
+    today: today,
+    periods: periods,
+  );
+
   /// Ali se osnutek razlikuje od začetnega stanja.
   bool get dirty => days.length != initial.length || !days.containsAll(initial);
+}
+
+/// Izid [PeriodEditController.save].
+enum PeriodEditSaveResult {
+  /// Shranjeno ali brez sprememb; urejanje je končano.
+  saved,
+
+  /// Menstruacije so se medtem spremenile; nič ni shranjeno, urejanje je
+  /// končano.
+  stale,
 }
 
 /// Stanje načina urejanja menstruacij v koledarju; `null` = ni urejanja.
@@ -46,6 +70,7 @@ class PeriodEditController extends Notifier<PeriodEditDraft?> {
       days: Set.unmodifiable(days),
       initial: Set.unmodifiable(days),
       today: today,
+      periods: List.unmodifiable(periods),
     );
   }
 
@@ -55,23 +80,33 @@ class PeriodEditController extends Notifier<PeriodEditDraft?> {
     if (draft == null || day.isAfter(draft.today)) return;
     final days = {...draft.days};
     if (!days.remove(day)) days.add(day);
-    state = PeriodEditDraft(
-      days: Set.unmodifiable(days),
-      initial: draft.initial,
-      today: draft.today,
-    );
+    state = draft._withDays(days);
   }
 
   /// Zavrže osnutek in konča urejanje.
   void cancel() => state = null;
 
-  /// Shrani osnutek prek [PeriodRepository.replaceAllFromDays] in konča
-  /// urejanje. Ob napaki osnutek ostane in napaka se posreduje naprej.
-  Future<void> save(PeriodRepository repo, Day today) async {
+  /// Shrani osnutek prek [PeriodRepository.replaceAllFromDays] glede na
+  /// `draft.today` in konča urejanje.
+  ///
+  /// Nespremenjen osnutek samo konča urejanje (brez pisanja). Če so se
+  /// menstruacije medtem spremenile, ne piše, konča urejanje in vrne
+  /// [PeriodEditSaveResult.stale]. Ob napaki osnutek ostane in napaka se
+  /// posreduje naprej.
+  Future<PeriodEditSaveResult> save(PeriodRepository repo) async {
     final draft = state;
-    if (draft == null) return;
-    await repo.replaceAllFromDays(draft.days, today: today);
+    if (draft == null || !draft.dirty) {
+      state = null;
+      return PeriodEditSaveResult.saved;
+    }
+    final current = ref.read(periodsProvider).value;
+    if (current == null || !listEquals(current, draft.periods)) {
+      state = null;
+      return PeriodEditSaveResult.stale;
+    }
+    await repo.replaceAllFromDays(draft.days, today: draft.today);
     state = null;
+    return PeriodEditSaveResult.saved;
   }
 }
 

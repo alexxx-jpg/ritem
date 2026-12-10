@@ -518,4 +518,8 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get cancel => 'Prekliči';
+
+  @override
+  String get calEditStale =>
+      'Menstruacije so se medtem spremenile. Uredi jih znova.';
 }

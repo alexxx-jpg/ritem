@@ -134,7 +134,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 month: month,
                 cellHeight: CalendarDayCell.heightFor(scaler),
                 cellBuilder: (context, day) {
-                  final future = day.isAfter(today);
+                  // Med urejanjem velja »danes« ob začetku urejanja.
+                  final future = day.isAfter(draft?.today ?? today);
                   return CalendarDayCell(
                     key: Key('cal-day-${day.toIso()}'),
                     day: day,
@@ -207,9 +208,10 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   Future<void> _save() async {
     setState(() => _saving = true);
     try {
-      await ref
+      final result = await ref
           .read(periodEditProvider.notifier)
-          .save(ref.read(periodRepositoryProvider), ref.read(todayProvider));
+          .save(ref.read(periodRepositoryProvider));
+      if (result == PeriodEditSaveResult.stale) _snack((l) => l.calEditStale);
     } on PeriodError catch (e) {
       _snack((l) => periodErrorMessage(l, e));
     } catch (e, st) {

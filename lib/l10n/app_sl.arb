@@ -223,5 +223,6 @@
   "calEditPeriods": "Uredi menstruacije",
   "calEditHint": "Tapni dneve menstruacije. Shrani, ko končaš.",
   "save": "Shrani",
-  "cancel": "Prekliči"
+  "cancel": "Prekliči",
+  "calEditStale": "Menstruacije so se medtem spremenile. Uredi jih znova."
 }

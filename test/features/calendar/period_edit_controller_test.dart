@@ -45,4 +45,17 @@ void main() {
     n.cancel();
     expect(c.read(periodEditProvider), isNull);
   });
+
+  test('draft remembers the periods it began from', () {
+    final c = ProviderContainer();
+    addTearDown(c.dispose);
+    final sub = c.listen(periodEditProvider, (_, _) {});
+    addTearDown(sub.close);
+    const periods = [Period(start: Day(2026, 11, 22), end: Day(2026, 11, 24))];
+    c.read(periodEditProvider.notifier).begin(periods, 5, today);
+    c.read(periodEditProvider.notifier).toggle(const Day(2026, 12, 1));
+    final draft = c.read(periodEditProvider)!;
+    expect(draft.periods, periods);
+    expect(draft.today, today);
+  });
 }

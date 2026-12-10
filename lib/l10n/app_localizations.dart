@@ -1003,6 +1003,12 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Prekliči'**
   String get cancel;
+
+  /// No description provided for @calEditStale.
+  ///
+  /// In sl, this message translates to:
+  /// **'Menstruacije so se medtem spremenile. Uredi jih znova.'**
+  String get calEditStale;
 }
 
 class _AppLocalizationsDelegate

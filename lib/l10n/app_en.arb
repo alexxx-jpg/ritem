@@ -151,5 +151,17 @@
   "calEditHint": "Tap your period days. Save when you're done.",
   "save": "Save",
   "cancel": "Cancel",
-  "calEditStale": "Your periods changed in the meantime. Please edit them again."
+  "calEditStale": "Your periods changed in the meantime. Please edit them again.",
+  "insightsAvgCycle": "Average cycle",
+  "insightsAvgPeriod": "Average period",
+  "insightsShortest": "Shortest cycle",
+  "insightsLongest": "Longest cycle",
+  "insightsVariability": "Difference between shortest and longest",
+  "insightsCycles": "Past cycles",
+  "insightsNotCounted": "not included in averages",
+  "insightsSymptoms": "Most frequent entries by phase",
+  "insightsPhaseNote": "Phases are estimated from your period dates.",
+  "insightsEmpty": "Insights appear once you've logged at least two period starts.",
+  "insightsTimes": "{count}×",
+  "insightsCycleA11y": "Cycle from {start}, {days}, period {period}"
 }

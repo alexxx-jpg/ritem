@@ -224,5 +224,38 @@
   "calEditHint": "Tapni dneve menstruacije. Shrani, ko končaš.",
   "save": "Shrani",
   "cancel": "Prekliči",
-  "calEditStale": "Menstruacije so se medtem spremenile. Uredi jih znova."
+  "calEditStale": "Menstruacije so se medtem spremenile. Uredi jih znova.",
+  "insightsAvgCycle": "Povprečen cikel",
+  "insightsAvgPeriod": "Povprečna menstruacija",
+  "insightsShortest": "Najkrajši cikel",
+  "insightsLongest": "Najdaljši cikel",
+  "insightsVariability": "Razlika med najkrajšim in najdaljšim",
+  "insightsCycles": "Pretekli cikli",
+  "insightsNotCounted": "ni upoštevano v povprečju",
+  "insightsSymptoms": "Najpogostejši zapisi po fazah",
+  "insightsPhaseNote": "Faze so ocena iz datumov menstruacij.",
+  "insightsEmpty": "Vpogledi se pokažejo, ko zabeležiš vsaj dva začetka menstruacije.",
+  "insightsTimes": "{count}×",
+  "@insightsTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsCycleA11y": "Cikel od {start}, {days}, menstruacija {period}",
+  "@insightsCycleA11y": {
+    "description": "Screen reader label for one past cycle; values are already formatted.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  }
 }

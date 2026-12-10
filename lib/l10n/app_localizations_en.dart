@@ -516,4 +516,46 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get calEditStale =>
       'Your periods changed in the meantime. Please edit them again.';
+
+  @override
+  String get insightsAvgCycle => 'Average cycle';
+
+  @override
+  String get insightsAvgPeriod => 'Average period';
+
+  @override
+  String get insightsShortest => 'Shortest cycle';
+
+  @override
+  String get insightsLongest => 'Longest cycle';
+
+  @override
+  String get insightsVariability => 'Difference between shortest and longest';
+
+  @override
+  String get insightsCycles => 'Past cycles';
+
+  @override
+  String get insightsNotCounted => 'not included in averages';
+
+  @override
+  String get insightsSymptoms => 'Most frequent entries by phase';
+
+  @override
+  String get insightsPhaseNote =>
+      'Phases are estimated from your period dates.';
+
+  @override
+  String get insightsEmpty =>
+      'Insights appear once you\'ve logged at least two period starts.';
+
+  @override
+  String insightsTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String insightsCycleA11y(String start, String days, String period) {
+    return 'Cycle from $start, $days, period $period';
+  }
 }

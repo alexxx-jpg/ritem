@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/db/providers.dart';
 import 'features/calendar/calendar_screen.dart';
+import 'features/insights/insights_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/shell/home_shell.dart';
 import 'features/shell/placeholder_screen.dart';
@@ -76,9 +77,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/insights',
-                builder: (c, _) => PlaceholderScreen(
-                  title: AppLocalizations.of(c)!.tabInsights,
-                ),
+                builder: (_, _) => const InsightsScreen(),
               ),
             ],
           ),

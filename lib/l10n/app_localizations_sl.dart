@@ -522,4 +522,45 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get calEditStale =>
       'Menstruacije so se medtem spremenile. Uredi jih znova.';
+
+  @override
+  String get insightsAvgCycle => 'Povprečen cikel';
+
+  @override
+  String get insightsAvgPeriod => 'Povprečna menstruacija';
+
+  @override
+  String get insightsShortest => 'Najkrajši cikel';
+
+  @override
+  String get insightsLongest => 'Najdaljši cikel';
+
+  @override
+  String get insightsVariability => 'Razlika med najkrajšim in najdaljšim';
+
+  @override
+  String get insightsCycles => 'Pretekli cikli';
+
+  @override
+  String get insightsNotCounted => 'ni upoštevano v povprečju';
+
+  @override
+  String get insightsSymptoms => 'Najpogostejši zapisi po fazah';
+
+  @override
+  String get insightsPhaseNote => 'Faze so ocena iz datumov menstruacij.';
+
+  @override
+  String get insightsEmpty =>
+      'Vpogledi se pokažejo, ko zabeležiš vsaj dva začetka menstruacije.';
+
+  @override
+  String insightsTimes(int count) {
+    return '$count×';
+  }
+
+  @override
+  String insightsCycleA11y(String start, String days, String period) {
+    return 'Cikel od $start, $days, menstruacija $period';
+  }
 }

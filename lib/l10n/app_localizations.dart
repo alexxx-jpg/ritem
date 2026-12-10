@@ -1009,6 +1009,78 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Menstruacije so se medtem spremenile. Uredi jih znova.'**
   String get calEditStale;
+
+  /// No description provided for @insightsAvgCycle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Povprečen cikel'**
+  String get insightsAvgCycle;
+
+  /// No description provided for @insightsAvgPeriod.
+  ///
+  /// In sl, this message translates to:
+  /// **'Povprečna menstruacija'**
+  String get insightsAvgPeriod;
+
+  /// No description provided for @insightsShortest.
+  ///
+  /// In sl, this message translates to:
+  /// **'Najkrajši cikel'**
+  String get insightsShortest;
+
+  /// No description provided for @insightsLongest.
+  ///
+  /// In sl, this message translates to:
+  /// **'Najdaljši cikel'**
+  String get insightsLongest;
+
+  /// No description provided for @insightsVariability.
+  ///
+  /// In sl, this message translates to:
+  /// **'Razlika med najkrajšim in najdaljšim'**
+  String get insightsVariability;
+
+  /// No description provided for @insightsCycles.
+  ///
+  /// In sl, this message translates to:
+  /// **'Pretekli cikli'**
+  String get insightsCycles;
+
+  /// No description provided for @insightsNotCounted.
+  ///
+  /// In sl, this message translates to:
+  /// **'ni upoštevano v povprečju'**
+  String get insightsNotCounted;
+
+  /// No description provided for @insightsSymptoms.
+  ///
+  /// In sl, this message translates to:
+  /// **'Najpogostejši zapisi po fazah'**
+  String get insightsSymptoms;
+
+  /// No description provided for @insightsPhaseNote.
+  ///
+  /// In sl, this message translates to:
+  /// **'Faze so ocena iz datumov menstruacij.'**
+  String get insightsPhaseNote;
+
+  /// No description provided for @insightsEmpty.
+  ///
+  /// In sl, this message translates to:
+  /// **'Vpogledi se pokažejo, ko zabeležiš vsaj dva začetka menstruacije.'**
+  String get insightsEmpty;
+
+  /// No description provided for @insightsTimes.
+  ///
+  /// In sl, this message translates to:
+  /// **'{count}×'**
+  String insightsTimes(int count);
+
+  /// Screen reader label for one past cycle; values are already formatted.
+  ///
+  /// In sl, this message translates to:
+  /// **'Cikel od {start}, {days}, menstruacija {period}'**
+  String insightsCycleA11y(String start, String days, String period);
 }
 
 class _AppLocalizationsDelegate

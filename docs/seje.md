@@ -10,8 +10,8 @@ dejanske kode, ne predvidevanj. Ob koncu vsake seje: commit, push in posodobi ta
 | # | Seja | Kje | Stanje |
 |---|---|---|---|
 | 1 | Temelji (načrt že napisan) — izvedi | Mac | ✅ končano 10. 12. 2026 (veja `plan-01`, ni še združena v `main`) |
-| 2 | Koledar + Vpogledi — napiši načrt, izvedi | **Mac** | ⏳ naslednja |
-| 3 | Nastavitve, opomniki, zaklep — napiši načrt, izvedi | Mac | čaka na 2 |
+| 2 | Koledar + Vpogledi — napiši načrt, izvedi | Mac | ✅ končano 10. 12. 2026 (veja `plan-02` iz `plan-01`, ni še združena v `main`) |
+| 3 | Nastavitve, opomniki, zaklep — napiši načrt, izvedi | **Mac** | ⏳ naslednja |
 | 4 | Izvoz/uvoz, PDF, izbris podatkov — napiši načrt, izvedi | Mac | čaka na 3 |
 | 5 | Plus + priprava objave — napiši načrt, izvedi | Mac | čaka na 4 in P |
 | P | Pravna besedila in besedila za trgovine | oblak ali Mac | kadarkoli, vzporedno |
@@ -116,13 +116,49 @@ zahteve Apple/Google preveri na spletu. Posodobi docs/seje.md, commit in push.
   `lib/l10n/date_format.dart` (sl `EEEE, d. MMMM`, en `EEEE, MMMM d`), `fake_async` (dev).
 - Slovenski izrazi, ki jih je izbral graditelj, so v ARB; »Vročinski oblivi« po zasnovi.
 
+### Stanje po seji 2 (10. 12. 2026)
+
+- Načrt: `docs/superpowers/plans/2026-12-10-ritem-02-koledar-vpogledi.md` (7 nalog + popravki
+  končnega pregleda). Veja `plan-02` (izhaja iz `plan-01`). **Nobena veja še ni v `main`.**
+- `flutter test`: 203/203 zelenih. `flutter analyze`: brez opozoril. `check_privacy.sh`: OK.
+- Na željo uporabnice dodana diskretna oznaka **spolnega odnosa** v koledarju (obrobljen
+  kvadratek, samo če je kategorija »Spolnost« vklopljena; brez razlikovanja z/brez zaščite).
+- Ročno na napravi še ni preverjeno: koledar v temnem načinu z največjo pisavo, urejanje čez mejo
+  meseca, vpogledi z več cikli.
+
+### Kje se koda razlikuje od načrta 2
+
+- `periodsFromDays`: niz ostane odprt samo, če se konča danes **in** se je začel pred manj kot
+  14 dnevi **in** (vsebuje obstoječi sveži odprti začetek **ali** danes ni bila nobena menstruacija
+  izrecno zaključena — parameter `openRunEndingToday`). Tako urejanje »do danes« da tekočo
+  menstruacijo kot gumb na Danes, »končala« danes pa se ne odpre znova.
+- Log list: »Označi kot začetek« se ne pokaže, če je prejšnji dan že menstruacija (nadaljevanje),
+  sicer bi nastala sosednja menstruacija in zamaknila napovedi.
+- Urejanje v koledarju: osnutek si zapomni menstruacije in »danes« ob začetku. Če so se medtem
+  menstruacije spremenile (npr. na zavihku Danes), Shrani ne zapiše ničesar in pokaže
+  »Menstruacije so se medtem spremenile. Uredi jih znova.« (`calEditStale`). Shrani brez sprememb
+  ne piše v bazo. Gumb za urejanje se pokaže šele, ko so menstruacije naložene.
+- Opozorilo o plodnih dneh: skupno `showFertileDisclaimerOnce` (`lib/features/disclaimer/`),
+  straža »v teku« v providerju, list na korenskem navigatorju (prekrije zavihke), ne načrtuje se,
+  ko zavihek ni viden (`TickerMode`).
+- Koledar ob napaki baze pokaže `errLoad` (ne prazen mesec). Nov `LogRepository.watchDaysWithCategory`.
+- Oznake: plodna okna za vse tri napovedane cikle (tabela v načrtu je izpustila tretjega).
+- Vpogledi: stolpec izstopajočega cikla je omejen na najdaljši upoštevani cikel (ali 90);
+  kratek datum `formatShortDate` (sl `d. M.`, leto samo, če ni letošnje); pri besedilu > 1,5×
+  ploščice v enem stolpcu; razdelek zapisov po fazah se skrije, če ni zapisov.
+- Riverpod 3: namesto `AutoDisposeNotifier` `Notifier` + `NotifierProvider.autoDispose`.
+- Testi: več drift zapisov v enem `t.runAsync` se lahko zatakne — en zapis na `runAsync`, nato
+  `settle(t)`. Skupni pomočniki koledarja: `test/features/calendar/calendar_test_utils.dart`
+  (`closed`, `done`, `openCalendar`, `tapDay`).
+
 ### Odprto za naslednje načrte
 
-- **Načrt 2 (koledar, pretekli dnevi):** `showLogSheet(context, day)` je bil doslej klican samo za
-  danes. Za pretekli dan: (a) »Označi kot začetek« ustvari *odprto* menstruacijo, ki se za Danes
-  šteje do danes — za pretekle dni verjetno nastavi `end = start + periodLength − 1`; (b) ponudba se
-  pokaže tudi, ko bi začetek prekril kasnejšo menstruacijo (pritisk nato vrne napako) — skrij jo.
-  Ni testa za list na preteklem dnevu.
+- Iz seje 2 (manjše): povprečna menstruacija v vpogledih šteje tudi privzete konce (pretekli
+  začetek dobi `periodLength`); če se shranjevanje »videno« ne posreči, se opozorilo pokaže šele ob
+  naslednjem zagonu; Danes ob napaki ne kaže Scaffolda kot Koledar; ni testa za preskok
+  opozorila na skritem zavihku.
+
+- ~~Načrt 2: pretekli dan v listu~~ — rešeno v seji 2 (zaprta menstruacija, omejena pred kasnejšo).
 - `upsert` ne zapre starih odprtih menstruacij; po povečanju `periodLength` se lahko razpon
   prekrije s kasnejšo. Pri urejanju v koledarju to upoštevaj.
 - **Android izguba ključa:** `flutter_secure_storage` ima `resetOnError: true`; ob napaki Keystore
@@ -130,7 +166,6 @@ zahteve Apple/Google preveri na spletu. Posodobi docs/seje.md, commit in push.
   uvozi izvoz) doda načrt 4. Če se odpiranje baze *zatakne* (ne vrže napake), ostane splash.
 - Pozdrav (jutro/dan/večer) se ne osveži sam, ko ura preide mejo, dokler se zaslon ne zgradi znova.
 - Napake pri branju `todayLogsProvider` / lista se tiho skrijejo (prazen povzetek/list).
-- Mesečna mreža v čarovniku računa s `DateTime.utc` (Day nima `weekday`/`daysInMonth`) — ob
-  koledarju v načrtu 2 dodaj ta pomožna člana v `Day` in mrežo prestavi nanj (ponovna uporaba).
+- ~~Mesečna mreža z `DateTime.utc`~~ — rešeno v seji 2 (`MonthGrid`, `Day.weekday` …).
 - Manjše: DST test je trivialen na UTC strojih; ni testov za `DbKeyStore`, `buildTheme`, pravilo
   »ocena«; `settle()` uporablja fiksno zakasnitev (lahko bi bil nestabilen na obremenjenem CI).

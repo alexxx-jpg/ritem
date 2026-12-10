@@ -107,6 +107,19 @@ class _LogSheetState extends ConsumerState<LogSheet> {
         (p) => coversDay(p, widget.day, settings.periodLength, today),
       );
 
+  /// Dan pred [LogSheet.day] je del menstruacije: to je nadaljevanje, ne nov
+  /// začetek.
+  bool _continuesPeriod(
+    List<Period> periods,
+    UserSettings settings,
+    Day today,
+  ) {
+    final before = widget.day.addDays(-1);
+    return periods.any(
+      (p) => coversDay(p, before, settings.periodLength, today),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).extension<RitemColors>()!;
@@ -166,7 +179,8 @@ class _LogSheetState extends ConsumerState<LogSheet> {
                               (logs[cat] ?? const []).any(
                                 _periodFlows.contains,
                               ) &&
-                              !_insidePeriod(periods, settings, today)) ...[
+                              !_insidePeriod(periods, settings, today) &&
+                              !_continuesPeriod(periods, settings, today)) ...[
                             const SizedBox(height: 12),
                             _MarkStartRow(
                               onPressed: _starting ? null : _markPeriodStart,

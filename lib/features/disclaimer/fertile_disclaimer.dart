@@ -6,9 +6,25 @@ import '../../core/db/providers.dart';
 import '../../core/theme/colors.dart';
 import '../../l10n/app_localizations.dart';
 
+/// Ali je list z opozorilom trenutno odprt (ali se odpira). Danes in Koledar
+/// ga lahko sprožita hkrati; stanje je v vsebniku, ne statično, da se testi
+/// ne prepletajo.
+class DisclaimerInFlight extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void set(bool value) {
+    if (ref.mounted) state = value;
+  }
+}
+
+final disclaimerInFlightProvider = NotifierProvider<DisclaimerInFlight, bool>(
+  DisclaimerInFlight.new,
+);
+
 /// Enkrat pokaže opozorilo o oceni plodnih dni in si zapomni, da je bilo
-/// videno (tudi ob zaprtju s potegom). Če je že videno, ne naredi ničesar;
-/// klicatelj poskrbi, da ga ne pokliče dvakrat. Če shranjevanje ne uspe, se
+/// videno (tudi ob zaprtju s potegom). Če je že videno ali je list že odprt,
+/// ne naredi ničesar. List prekrije tudi zavihke. Če shranjevanje ne uspe, se
 /// opozorilo pokaže znova ob naslednjem odprtju.
 Future<void> showFertileDisclaimerOnce(
   BuildContext context,
@@ -17,16 +33,22 @@ Future<void> showFertileDisclaimerOnce(
   if (!context.mounted) return;
   final settings = ref.read(settingsProvider).value;
   if (settings == null || settings.fertileDisclaimerSeen) return;
+  final inFlight = ref.read(disclaimerInFlightProvider.notifier);
+  if (ref.read(disclaimerInFlightProvider)) return;
+  inFlight.set(true);
   final repo = ref.read(settingsRepositoryProvider);
   try {
     await showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       builder: (context) => const FertileDisclaimerSheet(),
     );
     final current = await repo.load();
     await repo.save(current.copyWith(fertileDisclaimerSeen: true));
   } catch (e, st) {
     if (kDebugMode) debugPrint('Fertile disclaimer failed: $e\n$st');
+  } finally {
+    inFlight.set(false);
   }
 }
 

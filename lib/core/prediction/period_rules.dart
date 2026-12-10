@@ -17,12 +17,15 @@ Day? assumedEnd(Day start, int periodLength, Day today, {Day? nextStart}) {
 }
 
 /// Menstruacije iz množice dni: strnjeni nizi zaporednih dni, urejeni po
-/// začetku. Vsaka je zaprta, razen niza, ki vsebuje [openStart] in se konča
-/// na [today]: ta ostane odprta. Vrnjene menstruacije nimajo `id`.
+/// začetku. Niz, ki se konča na [today] in se je začel pred manj kot
+/// [kOpenPeriodMaxDays] dnevi, ostane odprt, če vsebuje [openStart] ali je
+/// [openRunEndingToday] resničen; vsi drugi so zaprti. Vrnjene menstruacije
+/// nimajo `id`.
 List<Period> periodsFromDays(
   Set<Day> days, {
   required Day today,
   Day? openStart,
+  bool openRunEndingToday = false,
 }) {
   final sorted = days.toList()..sort((a, b) => a.compareTo(b));
   final result = <Period>[];
@@ -34,12 +37,14 @@ List<Period> periodsFromDays(
       end = sorted[++i];
     }
     i++;
-    final isOpen =
+    final containsOpenStart =
         openStart != null &&
-        end == today &&
-        today.differenceInDays(start) < kOpenPeriodMaxDays &&
         !openStart.isBefore(start) &&
         !openStart.isAfter(end);
+    final isOpen =
+        end == today &&
+        today.differenceInDays(start) < kOpenPeriodMaxDays &&
+        (containsOpenStart || openRunEndingToday);
     result.add(Period(start: start, end: isOpen ? null : end));
   }
   return result;

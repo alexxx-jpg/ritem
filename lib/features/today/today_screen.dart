@@ -49,7 +49,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
     final ovulation =
         status is Upcoming && status.phase == CyclePhase.ovulationEstimate;
-    if (ovulation && !settings.fertileDisclaimerSeen && !_disclaimerScheduled) {
+    // Skrit zavihek ne sproži lista; poskusi znova, ko postane viden.
+    if (ovulation &&
+        !settings.fertileDisclaimerSeen &&
+        !_disclaimerScheduled &&
+        TickerMode.valuesOf(context).enabled) {
       _disclaimerScheduled = true;
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => showFertileDisclaimerOnce(context, ref),

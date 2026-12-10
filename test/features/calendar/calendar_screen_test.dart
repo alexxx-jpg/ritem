@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ritem/core/db/providers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ritem/core/day.dart';
 import 'package:ritem/core/model/enums.dart';
@@ -211,9 +212,13 @@ void main() {
     expect(button('cal-prev').onPressed, isNull);
   });
 
-  testWidgets('large text does not overflow', (t) async {
+  testWidgets('large text does not overflow at phone width', (t) async {
     t.platformDispatcher.textScaleFactorTestValue = 2.0;
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    t.view.physicalSize = const Size(1080, 2340);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
     await openCalendar(
       t,
       settings: done.copyWith(
@@ -225,4 +230,68 @@ void main() {
     expect(t.takeException(), isNull);
     expect(find.text('December 2026'), findsOneWidget);
   });
+
+  testWidgets('large text in edit mode does not overflow at phone width', (
+    t,
+  ) async {
+    t.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    t.view.physicalSize = const Size(1080, 2340);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    await openCalendar(
+      t,
+      settings: done.copyWith(
+        regularity: Regularity.mostly,
+        fertileDisclaimerSeen: true,
+      ),
+      periods: closed(a),
+    );
+    await t.tap(find.byKey(const Key('cal-edit')));
+    await settle(t);
+    expect(t.takeException(), isNull);
+    expect(find.byKey(const Key('cal-save')), findsOneWidget);
+  });
+
+  testWidgets('a load error shows a message instead of an empty month', (
+    t,
+  ) async {
+    await openCalendar(
+      t,
+      settings: done.copyWith(fertileDisclaimerSeen: true),
+      overrides: (db) => [
+        periodsProvider.overrideWith(
+          (ref) => Stream<List<Period>>.error(StateError('disk')),
+        ),
+      ],
+    );
+    expect(find.text('Podatkov ni bilo mogoče naložiti.'), findsOneWidget);
+    expect(find.byKey(const Key('cal-edit')), findsNothing);
+  });
+
+  for (final (day, offered) in [
+    (const Day(2026, 11, 27), false),
+    (const Day(2026, 11, 28), true),
+  ]) {
+    testWidgets('flow on ${day.toIso()} right after a period '
+        '${offered ? 'offers' : 'does not offer'} a new start', (t) async {
+      await openCalendar(
+        t,
+        settings: done.copyWith(fertileDisclaimerSeen: true),
+        periods: [
+          const Period(start: Day(2026, 11, 22), end: Day(2026, 11, 26)),
+        ],
+      );
+      await t.tap(find.byKey(const Key('cal-prev')));
+      await settle(t);
+      await tapDay(t, day);
+      await t.tap(find.text('Šibek'));
+      await settle(t);
+      expect(
+        find.byKey(const Key('mark-period-start')),
+        offered ? findsOneWidget : findsNothing,
+      );
+    });
+  }
 }

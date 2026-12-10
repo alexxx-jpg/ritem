@@ -281,4 +281,21 @@ void main() {
     );
     expect((await repo.watchAll().first).single.start, const Day(2026, 12, 7));
   });
+  test('replaceAllFromDays leaves a fresh run ending today open', () async {
+    await repo.replaceAllFromDays({
+      const Day(2026, 12, 7),
+      const Day(2026, 12, 8),
+      const Day(2026, 12, 9),
+    }, today: today);
+    expect(await all(), [const Period(id: 1, start: Day(2026, 12, 7))]);
+  });
+  test('replaceAllFromDays keeps a period ended today closed', () async {
+    final p = await repo.startPeriod(const Day(2026, 12, 5), today: today);
+    await repo.endPeriod(p.id!, today, today: today);
+    await repo.replaceAllFromDays({
+      for (var i = 5; i <= 9; i++) Day(2026, 12, i),
+    }, today: today);
+    final stored = (await all()).single;
+    expect((stored.start, stored.end), (const Day(2026, 12, 5), today));
+  });
 }

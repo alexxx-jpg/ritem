@@ -152,6 +152,9 @@ class PeriodRepository {
         days,
         today: today,
         openStart: openStart,
+        // Niz do danes ostane odprt, razen če je bila menstruacija danes
+        // izrecno končana (»končala«).
+        openRunEndingToday: !existing.any((p) => p.end == today),
       )) {
         await _db
             .into(_db.periods)

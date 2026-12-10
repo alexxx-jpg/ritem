@@ -45,8 +45,26 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final l = AppLocalizations.of(context)!;
     final c = Theme.of(context).extension<RitemColors>()!;
     final today = ref.watch(todayProvider);
-    final settings = ref.watch(settingsProvider).value;
-    final loadedPeriods = ref.watch(periodsProvider).value;
+    final settingsAsync = ref.watch(settingsProvider);
+    final periodsAsync = ref.watch(periodsProvider);
+    if ((settingsAsync.hasError && !settingsAsync.hasValue) ||
+        (periodsAsync.hasError && !periodsAsync.hasValue)) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l.tabCalendar)),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(32),
+            child: Text(
+              l.errLoad,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 15, color: c.text),
+            ),
+          ),
+        ),
+      );
+    }
+    final settings = settingsAsync.value;
+    final loadedPeriods = periodsAsync.value;
     final periods = loadedPeriods ?? const <Period>[];
     final entryDays = ref.watch(entryDaysProvider).value ?? const <Day>{};
     final sexDays = ref.watch(sexDaysProvider).value ?? const <Day>{};
@@ -81,7 +99,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     if (hasFertile &&
         settings != null &&
         !settings.fertileDisclaimerSeen &&
-        !_disclaimerScheduled) {
+        !_disclaimerScheduled &&
+        // Skrit zavihek ne sproži lista; poskusi znova, ko postane viden.
+        TickerMode.valuesOf(context).enabled) {
       _disclaimerScheduled = true;
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => showFertileDisclaimerOnce(context, ref),

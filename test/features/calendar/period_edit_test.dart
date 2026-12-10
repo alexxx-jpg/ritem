@@ -140,6 +140,20 @@ void main() {
     expect(find.text('Menstruacija se je končala'), findsOneWidget);
   });
 
+  testWidgets('a new run ending today is saved as ongoing', (t) async {
+    final h = await openCalendar(t, settings: seen);
+    await tapKey(t, 'cal-edit');
+    for (var i = 7; i <= 9; i++) {
+      await tapDay(t, Day(2026, 12, i));
+    }
+    await tapKey(t, 'cal-save');
+    final p = (await stored(t, h)).single;
+    expect((p.start, p.isOpen), (const Day(2026, 12, 7), true));
+    await t.tap(find.text('Danes'));
+    await settle(t);
+    expect(find.text('Menstruacija se je končala'), findsOneWidget);
+  });
+
   testWidgets('cancel discards the draft', (t) async {
     final h = await openCalendar(
       t,

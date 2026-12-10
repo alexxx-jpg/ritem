@@ -68,4 +68,30 @@ void main() {
       [const Period(start: Day(2026, 11, 20), end: Day(2026, 12, 9))],
     );
   });
+  test('periodsFromDays keeps a fresh run ending today open on request', () {
+    final d = {for (var i = 7; i <= 9; i++) Day(2026, 12, i)};
+    expect(periodsFromDays(d, today: today, openRunEndingToday: true), [
+      const Period(start: Day(2026, 12, 7)),
+    ]);
+    expect(periodsFromDays(d, today: today, openRunEndingToday: false), [
+      const Period(start: Day(2026, 12, 7), end: Day(2026, 12, 9)),
+    ]);
+    // Star niz ostane zaprt tudi na zahtevo.
+    final stale = {
+      for (var i = 20; i <= 30; i++) Day(2026, 11, i),
+      for (var i = 1; i <= 9; i++) Day(2026, 12, i),
+    };
+    expect(periodsFromDays(stale, today: today, openRunEndingToday: true), [
+      const Period(start: Day(2026, 11, 20), end: Day(2026, 12, 9)),
+    ]);
+    // Niz, ki se ne konča danes, ostane zaprt.
+    expect(
+      periodsFromDays(
+        {const Day(2026, 12, 6), const Day(2026, 12, 7)},
+        today: today,
+        openRunEndingToday: true,
+      ),
+      [const Period(start: Day(2026, 12, 6), end: Day(2026, 12, 7))],
+    );
+  });
 }

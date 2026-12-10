@@ -165,33 +165,46 @@ class OnboardingController extends Notifier<OnboardingDraft> {
       state = state.copyWith(periodReminder: value);
 
   /// Shrani zadnjo menstruacijo (če je izbrana) in nato nastavitve z
-  /// `onboardingDone: true`. Ob [PeriodError] se nastavitve ne shranijo.
+  /// `onboardingDone: true` v eni transakciji: ob [PeriodError] ali napaki
+  /// pri shranjevanju nastavitev se ne shrani nič.
+  ///
+  /// Brez izbranega konca se menstruacija zapre na
+  /// `start + periodLength − 1`, če je ta dan že mimo; sicer ostane odprta
+  /// (morda še teče).
   Future<void> finish() async {
     final d = state;
+    final db = ref.read(databaseProvider);
     final settingsRepo = ref.read(settingsRepositoryProvider);
     final periodRepo = ref.read(periodRepositoryProvider);
     final today = _today;
     final start = d.lastStart;
-    if (start != null && !d.skipsCycleStep) {
-      await periodRepo.upsert(
-        Period(start: start, end: d.lastEnd),
-        today: today,
+    await db.transaction(() async {
+      if (start != null && !d.skipsCycleStep) {
+        var end = d.lastEnd;
+        if (end == null) {
+          final assumedEnd = start.addDays(d.periodLength - 1);
+          if (assumedEnd.isBefore(today)) end = assumedEnd;
+        }
+        await periodRepo.upsert(
+          Period(start: start, end: end),
+          today: today,
+        );
+      }
+      final current = await settingsRepo.load();
+      await settingsRepo.save(
+        current.copyWith(
+          name: d.name,
+          mode: d.mode,
+          cycleLength: d.cycleLength,
+          periodLength: d.periodLength,
+          regularity: d.regularity,
+          categories: d.categories,
+          birthDate: d.mode == LifeMode.postpartum ? d.birthDate : null,
+          periodReminder: d.periodReminder,
+          onboardingDone: true,
+        ),
       );
-    }
-    final current = await settingsRepo.load();
-    await settingsRepo.save(
-      current.copyWith(
-        name: d.name,
-        mode: d.mode,
-        cycleLength: d.cycleLength,
-        periodLength: d.periodLength,
-        regularity: d.regularity,
-        categories: d.categories,
-        birthDate: d.mode == LifeMode.postpartum ? d.birthDate : null,
-        periodReminder: d.periodReminder,
-        onboardingDone: true,
-      ),
-    );
+    });
   }
 }
 

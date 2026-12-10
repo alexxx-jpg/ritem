@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ritem/core/day.dart';
+import 'package:ritem/core/db/providers.dart';
 import 'package:ritem/core/model/enums.dart';
 import 'package:ritem/core/model/log_category.dart';
 import 'package:ritem/core/widgets/category_chip.dart';
@@ -66,7 +67,8 @@ void main() {
     expect(s.regularity, Regularity.mostly);
     final periods = (await t.runAsync(() => h.periods.watchAll().first))!;
     expect(periods.single.start, const Day(2026, 11, 28));
-    expect(periods.single.end, isNull);
+    // Brez izbranega konca in že mimo: zaprta na začetek + 5 − 1.
+    expect(periods.single.end, const Day(2026, 12, 2));
     expect(find.text('Dober večer, Ana'), findsOneWidget);
   });
 
@@ -90,6 +92,42 @@ void main() {
     });
     expect(await t.runAsync(() => h.periods.watchAll().first), isEmpty);
     expect(find.text('Zabeleži, ko se menstruacija začne'), findsOneWidget);
+  });
+
+  testWidgets('failed save shows a generic error and stays in the wizard', (
+    t,
+  ) async {
+    late FailingSettingsRepository failing;
+    final h = await pumpTestApp(
+      t,
+      overrides: (db) => [
+        settingsRepositoryProvider.overrideWithValue(
+          failing = FailingSettingsRepository(db),
+        ),
+      ],
+    );
+    await tapText(t, 'Začni');
+    await tapText(t, 'Preskoči');
+    await tapText(t, 'Preskoči');
+    await h.pickDay(t, const Day(2026, 11, 28));
+    await tapText(t, 'Naprej');
+    await tapText(t, 'Preskoči');
+    await tapText(t, 'Preskoči');
+    await tapText(t, 'Pripravljeno');
+    await settle(t);
+    expect(t.takeException(), isNull);
+    expect(find.text('Nekaj ni uspelo. Poskusi znova.'), findsOneWidget);
+    expect(find.text('Pripravljeno'), findsOneWidget);
+    expect(await t.runAsync(() => h.periods.watchAll().first), isEmpty);
+
+    // Ponovni poskus uspe (brez napake »prekriva«).
+    failing.failSave = false;
+    await tapText(t, 'Pripravljeno');
+    await settle(t);
+    final s = (await t.runAsync(h.settings.load))!;
+    expect(s.onboardingDone, isTrue);
+    final periods = (await t.runAsync(() => h.periods.watchAll().first))!;
+    expect(periods.single.start, const Day(2026, 11, 28));
   });
 
   testWidgets('perimenopause preselects hot flashes and sleep', (t) async {

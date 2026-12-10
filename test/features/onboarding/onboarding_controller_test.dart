@@ -148,4 +148,67 @@ void main() {
     final s = await c.read(settingsRepositoryProvider).load();
     expect(s.onboardingDone, isFalse);
   });
+
+  test(
+    'past period without end is closed at start + periodLength - 1',
+    () async {
+      // Today is 2026-12-09; start 8 days ago, default periodLength 5.
+      ctrl().pickDay(const Day(2026, 12, 1));
+      await ctrl().finish();
+      final periods = await c.read(periodRepositoryProvider).watchAll().first;
+      expect(periods.single.start, const Day(2026, 12, 1));
+      expect(periods.single.end, const Day(2026, 12, 5));
+    },
+  );
+
+  test('closing uses the period length from the draft', () async {
+    ctrl()
+      ..setPeriodLength(3)
+      ..pickDay(const Day(2026, 12, 1));
+    await ctrl().finish();
+    final periods = await c.read(periodRepositoryProvider).watchAll().first;
+    expect(periods.single.end, const Day(2026, 12, 3));
+  });
+
+  test('recent period without end stays open', () async {
+    ctrl().pickDay(const Day(2026, 12, 8));
+    await ctrl().finish();
+    final periods = await c.read(periodRepositoryProvider).watchAll().first;
+    expect(periods.single.start, const Day(2026, 12, 8));
+    expect(periods.single.end, isNull);
+  });
+
+  test('period that may end today stays open', () async {
+    ctrl().pickDay(const Day(2026, 12, 5));
+    await ctrl().finish();
+    final periods = await c.read(periodRepositoryProvider).watchAll().first;
+    expect(periods.single.end, isNull);
+  });
+
+  test('failed settings save rolls back the period; retry succeeds', () async {
+    final failing = FailingSettingsRepository(db);
+    final c2 = ProviderContainer(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        clockProvider.overrideWithValue(FakeClock(DateTime(2026, 12, 9, 20))),
+        settingsRepositoryProvider.overrideWithValue(failing),
+      ],
+    );
+    addTearDown(c2.dispose);
+    c2.listen(onboardingControllerProvider, (_, _) {});
+    final ctrl2 = c2.read(onboardingControllerProvider.notifier);
+    ctrl2
+      ..pickDay(const Day(2026, 11, 28))
+      ..pickDay(const Day(2026, 12, 2));
+
+    await expectLater(ctrl2.finish(), throwsA(isA<StateError>()));
+    expect(await c2.read(periodRepositoryProvider).watchAll().first, isEmpty);
+    expect((await failing.load()).onboardingDone, isFalse);
+
+    failing.failSave = false;
+    await ctrl2.finish();
+    final periods = await c2.read(periodRepositoryProvider).watchAll().first;
+    expect(periods.single.start, const Day(2026, 11, 28));
+    expect((await failing.load()).onboardingDone, isTrue);
+  });
 }

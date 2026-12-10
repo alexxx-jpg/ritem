@@ -1,9 +1,11 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/db/period_repository.dart';
 import '../../core/theme/colors.dart';
 import '../../l10n/app_localizations.dart';
+import '../../l10n/labels.dart';
 import 'onboarding_controller.dart';
 import 'steps/categories_step.dart';
 import 'steps/cycle_step.dart';
@@ -62,20 +64,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     try {
       await ref.read(onboardingControllerProvider.notifier).finish();
     } on PeriodError catch (e) {
-      if (!mounted) return;
-      final l = AppLocalizations.of(context)!;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(switch (e) {
-            FutureDate() => l.errFutureDate,
-            EndBeforeStart() => l.errEndBeforeStart,
-            Overlaps() => l.errOverlaps,
-          }),
-        ),
-      );
+      _snack((l) => periodErrorMessage(l, e));
+    } catch (e, st) {
+      if (kDebugMode) debugPrint('Onboarding finish failed: $e\n$st');
+      _snack((l) => l.errGeneric);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  void _snack(String Function(AppLocalizations l) message) {
+    if (!mounted) return;
+    final l = AppLocalizations.of(context)!;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message(l))));
   }
 
   Widget _stepWidget() => switch (_step) {

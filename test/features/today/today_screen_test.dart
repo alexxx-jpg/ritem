@@ -71,6 +71,25 @@ void main() {
     expect(find.text(disclaimer), findsNothing);
   });
 
+  testWidgets('failed disclaimer save does not crash', (t) async {
+    await pumpTestApp(
+      t,
+      settings: done.copyWith(regularity: Regularity.mostly),
+      periods: [const Period(start: Day(2026, 11, 28), end: Day(2026, 12, 2))],
+      overrides: (db) => [
+        settingsRepositoryProvider.overrideWithValue(
+          FailingSettingsRepository(db),
+        ),
+      ],
+    );
+    expect(find.text(disclaimer), findsOneWidget);
+    await t.tap(find.text('Razumem'));
+    await settle(t);
+    expect(t.takeException(), isNull);
+    expect(find.text(disclaimer), findsNothing);
+    expect(find.text('Ocena ovulacije'), findsOneWidget);
+  });
+
   testWidgets(
     'conceiving mode always shows disclaimer line in ovulation phase',
     (t) async {

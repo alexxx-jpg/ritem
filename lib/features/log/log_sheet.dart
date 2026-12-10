@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -83,7 +84,8 @@ class _LogSheetState extends ConsumerState<LogSheet> {
       await action();
     } on PeriodError catch (e) {
       _snack(periodErrorMessage(_l, e));
-    } catch (_) {
+    } catch (e, st) {
+      if (kDebugMode) debugPrint('Log sheet action failed: $e\n$st');
       _snack(_l.errGeneric);
     }
   }

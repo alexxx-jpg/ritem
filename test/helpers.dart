@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -45,6 +46,7 @@ Future<TestHarness> pumpTestApp(
   UserSettings settings = const UserSettings(),
   List<Period> periods = const [],
   DateTime? now,
+  List<Override> Function(AppDatabase db)? overrides,
 }) async {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   t.platformDispatcher.localesTestValue = const [Locale('sl')];
@@ -71,12 +73,27 @@ Future<TestHarness> pumpTestApp(
       overrides: [
         databaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(clock),
+        ...?overrides?.call(db),
       ],
       child: const RitemApp(),
     ),
   );
   await settle(t);
   return h;
+}
+
+/// [SettingsRepository], ki ob [failSave] vrže napako pri shranjevanju
+/// (za preverjanje obravnave napak).
+class FailingSettingsRepository extends SettingsRepository {
+  FailingSettingsRepository(super.db);
+
+  bool failSave = true;
+
+  @override
+  Future<void> save(UserSettings s) async {
+    if (failSave) throw StateError('simulated save failure');
+    return super.save(s);
+  }
 }
 
 /// Drift stream-i potrebujejo pravo asinhronost; pumpAndSettle jih sam ne sproži.

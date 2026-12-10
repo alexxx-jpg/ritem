@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -190,7 +191,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       await action();
     } on PeriodError catch (e) {
       _snack((l) => periodErrorMessage(l, e));
-    } catch (_) {
+    } catch (e, st) {
+      if (kDebugMode) debugPrint('Today action failed: $e\n$st');
       _snack((l) => l.errGeneric);
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -204,6 +206,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         .showSnackBar(SnackBar(content: Text(message(l))));
   }
 
+  /// Pokaže opozorilo o oceni plodnih dni in si zapomni, da je bilo videno.
+  /// Če shranjevanje ne uspe, se opozorilo pokaže znova ob naslednjem odprtju.
   Future<void> _showDisclaimer() async {
     if (!mounted) return;
     final repo = ref.read(settingsRepositoryProvider);
@@ -211,8 +215,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       context: context,
       builder: (context) => const _DisclaimerSheet(),
     );
-    final current = await repo.load();
-    await repo.save(current.copyWith(fertileDisclaimerSeen: true));
+    try {
+      final current = await repo.load();
+      await repo.save(current.copyWith(fertileDisclaimerSeen: true));
+    } catch (e, st) {
+      if (kDebugMode) debugPrint('Saving disclaimer flag failed: $e\n$st');
+    }
   }
 }
 

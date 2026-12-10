@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/day.dart';
 import '../../../core/theme/colors.dart';
+import '../../../core/widgets/month_grid.dart';
 
 /// Preprost mesečni koledar za izbiro dneva ali obsega (ponedeljek prvi).
 ///
@@ -31,110 +32,38 @@ class MonthCalendar extends StatefulWidget {
 }
 
 class _MonthCalendarState extends State<MonthCalendar> {
-  late int _year;
-  late int _month;
+  late Day _month;
 
   @override
   void initState() {
     super.initState();
-    final shown = widget.start ?? widget.today;
-    _year = shown.year;
-    _month = shown.month;
+    _month = (widget.start ?? widget.today).firstOfMonth;
   }
 
-  bool get _atCurrentMonth =>
-      _year == widget.today.year && _month == widget.today.month;
+  bool get _atCurrentMonth => _month == widget.today.firstOfMonth;
 
-  void _shift(int delta) {
-    final d = DateTime.utc(_year, _month + delta, 1);
-    setState(() {
-      _year = d.year;
-      _month = d.month;
-    });
-  }
+  void _shift(int delta) => setState(() => _month = _month.plusMonths(delta));
 
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).extension<RitemColors>()!;
-    final ml = MaterialLocalizations.of(context);
-    final locale = Localizations.localeOf(context).toLanguageTag();
-    final title = DateFormat('LLLL y', locale).format(DateTime(_year, _month));
-    final leading = DateTime.utc(_year, _month, 1).weekday - 1;
-    final daysInMonth = DateTime.utc(_year, _month + 1, 0).day;
-    final cells = leading + daysInMonth;
-    final rows = (cells / 7).ceil();
-    // 2024-01-01 je ponedeljek.
-    final weekdays = [
-      for (var i = 0; i < 7; i++)
-        DateFormat.E(locale).format(DateTime(2024, 1, 1 + i)),
-    ];
-
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          children: [
-            IconButton(
-              key: const Key('cal-prev'),
-              tooltip: ml.previousMonthTooltip,
-              onPressed: () => _shift(-1),
-              icon: const Icon(Icons.chevron_left),
-              color: c.text,
-            ),
-            Expanded(
-              child: Text(
-                title[0].toUpperCase() + title.substring(1),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: c.text,
-                ),
-              ),
-            ),
-            IconButton(
-              key: const Key('cal-next'),
-              tooltip: ml.nextMonthTooltip,
-              onPressed: _atCurrentMonth ? null : () => _shift(1),
-              icon: const Icon(Icons.chevron_right),
-              color: c.text,
-              disabledColor: c.textMuted,
-            ),
-          ],
+        MonthHeader(
+          month: _month,
+          onPrev: () => _shift(-1),
+          onNext: _atCurrentMonth ? null : () => _shift(1),
         ),
-        const SizedBox(height: 4),
-        ExcludeSemantics(
-          child: Row(
-            children: [
-              for (final w in weekdays)
-                Expanded(
-                  child: Text(
-                    w,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 11, color: c.textSecondary),
-                  ),
-                ),
-            ],
-          ),
+        MonthGrid(
+          month: _month,
+          cellBuilder: (context, day) => _cell(context, c, day),
         ),
-        const SizedBox(height: 4),
-        for (var r = 0; r < rows; r++)
-          Row(
-            children: [
-              for (var col = 0; col < 7; col++)
-                Expanded(child: _cell(context, c, r * 7 + col - leading + 1)),
-            ],
-          ),
       ],
     );
   }
 
-  Widget _cell(BuildContext context, RitemColors c, int dayOfMonth) {
-    final daysInMonth = DateTime.utc(_year, _month + 1, 0).day;
-    if (dayOfMonth < 1 || dayOfMonth > daysInMonth) {
-      return const SizedBox(height: 44);
-    }
-    final day = Day(_year, _month, dayOfMonth);
+  Widget _cell(BuildContext context, RitemColors c, Day day) {
     final start = widget.start;
     final end = widget.end;
     final future = day.isAfter(widget.today);
@@ -180,7 +109,7 @@ class _MonthCalendarState extends State<MonthCalendar> {
                       : null,
                 ),
                 child: Text(
-                  '$dayOfMonth',
+                  '${day.day}',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: isEdge ? FontWeight.w700 : FontWeight.w500,

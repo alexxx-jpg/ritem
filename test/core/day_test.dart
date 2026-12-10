@@ -37,4 +37,14 @@ void main() {
     expect(const Day(2026, 5, 1).hashCode, Day.parse('2026-05-01').hashCode);
     expect(const Day(2026, 5, 1) == const Day(2026, 5, 2), isFalse);
   });
+  test('calendar helpers', () {
+    expect(const Day(2026, 12, 7).weekday, 1);
+    expect(const Day(2026, 12, 13).weekday, 7);
+    expect(const Day(2028, 2, 10).daysInMonth, 29);
+    expect(const Day(2026, 2, 10).daysInMonth, 28);
+    expect(const Day(2026, 12, 9).firstOfMonth, const Day(2026, 12, 1));
+    expect(const Day(2026, 1, 31).plusMonths(1), const Day(2026, 2, 28));
+    expect(const Day(2026, 12, 9).plusMonths(1), const Day(2027, 1, 9));
+    expect(const Day(2026, 3, 31).plusMonths(-1), const Day(2026, 2, 28));
+  });
 }

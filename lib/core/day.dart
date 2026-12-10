@@ -41,6 +41,22 @@ class Day implements Comparable<Day> {
     return Day(shifted.year, shifted.month, shifted.day);
   }
 
+  /// Dan v tednu: 1 = ponedeljek … 7 = nedelja.
+  int get weekday => _utc.weekday;
+
+  /// Število dni v tem mesecu.
+  int get daysInMonth => DateTime.utc(year, month + 1, 0).day;
+
+  /// Prvi dan tega meseca.
+  Day get firstOfMonth => Day(year, month, 1);
+
+  /// Isti dan v mesecu [n] mesecev stran, omejen na dolžino ciljnega meseca.
+  Day plusMonths(int n) {
+    final target = DateTime.utc(year, month + n, 1);
+    final last = DateTime.utc(target.year, target.month + 1, 0).day;
+    return Day(target.year, target.month, day > last ? last : day);
+  }
+
   /// Število dni `this − other` (lahko negativno).
   int differenceInDays(Day other) {
     final ms = _utc.difference(other._utc).inMilliseconds;

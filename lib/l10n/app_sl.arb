@@ -112,7 +112,7 @@
   "cat_meds": "Zdravila",
   "cat_ovulationTest": "Test ovulacije",
   "cat_pregnancyTest": "Test nosečnosti",
-  "cat_hotFlashes": "Vročinski valovi",
+  "cat_hotFlashes": "Vročinski oblivi",
   "cat_nightSweats": "Nočno potenje",
   "cat_notes": "Opombe",
   "val_flow_spotting": "Madeži",
@@ -207,5 +207,9 @@
   "errTemperatureRange": "Vnesi temperaturo med 34,0 in 42,0 °C.",
   "temperatureHint": "npr. 36,55",
   "notesHint": "Karkoli o tem dnevu",
-  "markPeriodStartAction": "Označi"
+  "markPeriodStartAction": "Označi",
+  "periodToday": "Menstruacija je pričakovana danes",
+  "periodTodayAccent": "danes",
+  "startupErrorTitle": "Podatkov ni bilo mogoče odpreti.",
+  "startupErrorBody": "Nič ni izbrisano. Zapri aplikacijo in jo odpri znova."
 }

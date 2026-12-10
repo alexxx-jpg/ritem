@@ -134,5 +134,9 @@
   "errTemperatureRange": "Enter a temperature between 34.0 and 42.0 °C.",
   "temperatureHint": "e.g. 36.55",
   "notesHint": "Anything about this day",
-  "markPeriodStartAction": "Mark"
+  "markPeriodStartAction": "Mark",
+  "periodToday": "Period expected today",
+  "periodTodayAccent": "today",
+  "startupErrorTitle": "Your data couldn't be opened.",
+  "startupErrorBody": "Nothing was deleted. Close the app and open it again."
 }

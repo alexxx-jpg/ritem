@@ -463,4 +463,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get markPeriodStartAction => 'Mark';
+
+  @override
+  String get periodToday => 'Period expected today';
+
+  @override
+  String get periodTodayAccent => 'today';
+
+  @override
+  String get startupErrorTitle => 'Your data couldn\'t be opened.';
+
+  @override
+  String get startupErrorBody =>
+      'Nothing was deleted. Close the app and open it again.';
 }

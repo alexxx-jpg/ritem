@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -15,19 +16,36 @@ final _hexKey = RegExp(r'^[0-9a-f]{64}$');
 /// Odpre šifrirano bazo `ritem.db` v `getApplicationSupportDirectory()`.
 ///
 /// Ključ pride iz [DbKeyStore]. Baza se odpre takoj (ne leno), da se napačen
-/// ključ ali manjkajoč SQLCipher pokaže ob zagonu. Na iOS se datoteka izključi
-/// iz varnostnih kopij.
+/// ključ ali manjkajoč SQLCipher pokaže ob zagonu (in jo ob napaki zapre). Na
+/// iOS se datoteka izključi iz varnostnih kopij (neuspeh ni usoden).
 Future<AppDatabase> openEncryptedDatabase({DbKeyStore? keyStore}) async {
   final key = await (keyStore ?? DbKeyStore()).readOrCreate();
   final dir = await getApplicationSupportDirectory();
   final file = File(p.join(dir.path, 'ritem.db'));
   final db = AppDatabase(encryptedExecutor(file, key));
-  // Force open: runs setup (key + cipher check) and migrations now.
-  await db.customSelect('SELECT count(*) FROM sqlite_master').get();
-  if (Platform.isIOS) {
-    await _backupChannel.invokeMethod<void>('exclude', file.path);
+  try {
+    // Force open: runs setup (key + cipher check) and migrations now.
+    await db.customSelect('SELECT count(*) FROM sqlite_master').get();
+  } catch (_) {
+    try {
+      await db.close();
+    } catch (_) {}
+    rethrow;
   }
+  if (Platform.isIOS) await _excludeFromBackup(file.path);
   return db;
+}
+
+/// Izključi [path] iz varnostnih kopij iOS. Napaka ni usodna: baza je
+/// šifrirana, ključ pa je vezan na napravo (»ThisDeviceOnly«).
+Future<void> _excludeFromBackup(String path) async {
+  try {
+    await _backupChannel.invokeMethod<void>('exclude', path);
+  } on PlatformException catch (e) {
+    if (kDebugMode) debugPrint('Backup exclusion failed: $e');
+  } on MissingPluginException catch (e) {
+    if (kDebugMode) debugPrint('Backup exclusion unavailable: $e');
+  }
 }
 
 /// Izvajalec za SQLCipher bazo v [file] s ključem [hexKey] (64 hex znakov).

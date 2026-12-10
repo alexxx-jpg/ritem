@@ -377,7 +377,7 @@ abstract class AppLocalizations {
   /// No description provided for @cat_hotFlashes.
   ///
   /// In sl, this message translates to:
-  /// **'Vročinski valovi'**
+  /// **'Vročinski oblivi'**
   String get cat_hotFlashes;
 
   /// No description provided for @cat_nightSweats.
@@ -907,6 +907,30 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Označi'**
   String get markPeriodStartAction;
+
+  /// No description provided for @periodToday.
+  ///
+  /// In sl, this message translates to:
+  /// **'Menstruacija je pričakovana danes'**
+  String get periodToday;
+
+  /// No description provided for @periodTodayAccent.
+  ///
+  /// In sl, this message translates to:
+  /// **'danes'**
+  String get periodTodayAccent;
+
+  /// No description provided for @startupErrorTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Podatkov ni bilo mogoče odpreti.'**
+  String get startupErrorTitle;
+
+  /// No description provided for @startupErrorBody.
+  ///
+  /// In sl, this message translates to:
+  /// **'Nič ni izbrisano. Zapri aplikacijo in jo odpri znova.'**
+  String get startupErrorBody;
 }
 
 class _AppLocalizationsDelegate

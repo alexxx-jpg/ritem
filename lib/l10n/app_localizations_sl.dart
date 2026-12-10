@@ -199,7 +199,7 @@ class AppLocalizationsSl extends AppLocalizations {
   String get cat_pregnancyTest => 'Test nosečnosti';
 
   @override
-  String get cat_hotFlashes => 'Vročinski valovi';
+  String get cat_hotFlashes => 'Vročinski oblivi';
 
   @override
   String get cat_nightSweats => 'Nočno potenje';
@@ -469,4 +469,17 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get markPeriodStartAction => 'Označi';
+
+  @override
+  String get periodToday => 'Menstruacija je pričakovana danes';
+
+  @override
+  String get periodTodayAccent => 'danes';
+
+  @override
+  String get startupErrorTitle => 'Podatkov ni bilo mogoče odpreti.';
+
+  @override
+  String get startupErrorBody =>
+      'Nič ni izbrisano. Zapri aplikacijo in jo odpri znova.';
 }

@@ -1,4 +1,4 @@
-Source: canonical SQLCipher Community Edition license text (BSD-style, Zetetic LLC); no license file was available in the local pub/gradle caches or build output, which contain only compiled binaries.
+Source: https://github.com/sqlcipher/sqlcipher/blob/master/LICENSE.md (fetched 2026-12-10)
 
 Copyright (c) 2025, ZETETIC LLC
 All rights reserved.

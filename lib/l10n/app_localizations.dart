@@ -1529,7 +1529,7 @@ abstract class AppLocalizations {
   /// No description provided for @infoFollicularBody.
   ///
   /// In sl, this message translates to:
-  /// **'Od prvega dne menstruacije do ovulacije. Njena dolžina se med cikli najbolj spreminja.'**
+  /// **'Od prvega dne menstruacije do ocenjene ovulacije. Njena dolžina se med cikli najbolj spreminja.'**
   String get infoFollicularBody;
 
   /// No description provided for @infoOvulationTitle.
@@ -1553,7 +1553,7 @@ abstract class AppLocalizations {
   /// No description provided for @infoLutealBody.
   ///
   /// In sl, this message translates to:
-  /// **'Od ovulacije do naslednje menstruacije, običajno okoli 14 dni.'**
+  /// **'Od ocenjene ovulacije do naslednje menstruacije, običajno okoli 14 dni.'**
   String get infoLutealBody;
 
   /// No description provided for @infoDoctorTitle.

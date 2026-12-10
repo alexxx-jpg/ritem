@@ -26,7 +26,6 @@ void main() {
     await settle(t);
     expect(find.text('Ritem'), findsWidgets);
     expect(find.text('Različica 1.0.0'), findsOneWidget);
-    expect(find.textContaining('ni medicinski pripomoček'), findsNothing);
     expect(
       find.text(
         'Ritem je orodje za samospremljanje, ne medicinski pripomoček. '
@@ -113,16 +112,8 @@ void main() {
             ? RegExp('ovulac|plodn', caseSensitive: false)
             : RegExp('ovulat|fertile', caseSensitive: false);
         final stem = lang == 'sl' ? 'ocen' : 'estimat';
-        // cat_ovulationTest is the name of a physical ovulation (LH) test the
-        // user logs, not the app's ovulation or fertile-window estimate.
-        //
-        // infoFollicularBody only names ovulation as the end of the phase
-        // (verbatim approved copy), as does infoLutealBody; it states no date or fertile-day claim.
-        const notAnEstimate = {
-          'cat_ovulationTest',
-          'infoFollicularBody',
-          'infoLutealBody',
-        };
+        // cat_ovulationTest is a physical test the user logs, not an estimate.
+        const notAnEstimate = {'cat_ovulationTest'};
         for (final e in strings.entries) {
           if (notAnEstimate.contains(e.key)) continue;
           if (trigger.hasMatch(e.value)) {

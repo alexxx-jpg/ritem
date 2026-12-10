@@ -809,7 +809,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get infoFollicularBody =>
-      'From the first day of your period until ovulation. Its length varies the most between cycles.';
+      'From the first day of your period until the estimated ovulation. Its length varies the most between cycles.';
 
   @override
   String get infoOvulationTitle => 'Ovulation (estimate)';
@@ -823,7 +823,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get infoLutealBody =>
-      'From ovulation until the next period, usually around 14 days.';
+      'From the estimated ovulation until the next period, usually around 14 days.';
 
   @override
   String get infoDoctorTitle => 'When to see a doctor';

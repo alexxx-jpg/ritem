@@ -354,11 +354,11 @@
   "infoMenstruationTitle": "Menstruacija",
   "infoMenstruationBody": "Običajno traja od 2 do 7 dni. Prvi dnevi so pogosto najmočnejši.",
   "infoFollicularTitle": "Folikularna faza",
-  "infoFollicularBody": "Od prvega dne menstruacije do ovulacije. Njena dolžina se med cikli najbolj spreminja.",
+  "infoFollicularBody": "Od prvega dne menstruacije do ocenjene ovulacije. Njena dolžina se med cikli najbolj spreminja.",
   "infoOvulationTitle": "Ovulacija (ocena)",
   "infoOvulationBody": "Jajčece se sprosti približno 12 do 16 dni pred naslednjo menstruacijo. Ritem ta dan samo oceni iz datumov tvojih menstruacij. Ocena plodnih dni ni metoda preprečevanja nosečnosti.",
   "infoLutealTitle": "Lutealna faza",
-  "infoLutealBody": "Od ovulacije do naslednje menstruacije, običajno okoli 14 dni.",
+  "infoLutealBody": "Od ocenjene ovulacije do naslednje menstruacije, običajno okoli 14 dni.",
   "infoDoctorTitle": "Kdaj se posvetovati z zdravnikom",
   "infoDoctorBody": "Pogovor z zdravnikom ali ginekologom je smiseln, če menstruacije ni več kot tri mesece in nisi noseča, če je krvavitev zelo močna ali traja več kot sedem dni, če krvaviš med menstruacijami ali po spolnem odnosu, če te bolečine ovirajo pri vsakdanjih opravilih, če se tvoj cikel nenadoma opazno spremeni ali če krvaviš po menopavzi. Ob nenadni zelo hudi bolečini poišči pomoč takoj.",
   "infoSources": "Viri: NIJZ, ACOG, NHS. Splošne informacije ne nadomestijo nasveta zdravnika."

@@ -817,7 +817,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get infoFollicularBody =>
-      'Od prvega dne menstruacije do ovulacije. Njena dolžina se med cikli najbolj spreminja.';
+      'Od prvega dne menstruacije do ocenjene ovulacije. Njena dolžina se med cikli najbolj spreminja.';
 
   @override
   String get infoOvulationTitle => 'Ovulacija (ocena)';
@@ -831,7 +831,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get infoLutealBody =>
-      'Od ovulacije do naslednje menstruacije, običajno okoli 14 dni.';
+      'Od ocenjene ovulacije do naslednje menstruacije, običajno okoli 14 dni.';
 
   @override
   String get infoDoctorTitle => 'Kdaj se posvetovati z zdravnikom';

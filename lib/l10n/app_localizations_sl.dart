@@ -637,4 +637,26 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get settingsAbout => 'O aplikaciji';
+
+  @override
+  String get settingsBirthDate => 'Datum poroda';
+
+  @override
+  String get removeDate => 'Odstrani datum';
+
+  @override
+  String get settingsShowPredictions => 'Pokaži napovedi';
+
+  @override
+  String get settingsShowPredictionsHint =>
+      'Ko je izklopljeno, Ritem samo beleži.';
+
+  @override
+  String get flowAlwaysOn => 'Pretok je vedno vklopljen.';
+
+  @override
+  String get settingsName => 'Ime';
+
+  @override
+  String get settingsMode => 'Način';
 }

@@ -1207,6 +1207,48 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'O aplikaciji'**
   String get settingsAbout;
+
+  /// No description provided for @settingsBirthDate.
+  ///
+  /// In sl, this message translates to:
+  /// **'Datum poroda'**
+  String get settingsBirthDate;
+
+  /// No description provided for @removeDate.
+  ///
+  /// In sl, this message translates to:
+  /// **'Odstrani datum'**
+  String get removeDate;
+
+  /// No description provided for @settingsShowPredictions.
+  ///
+  /// In sl, this message translates to:
+  /// **'Pokaži napovedi'**
+  String get settingsShowPredictions;
+
+  /// No description provided for @settingsShowPredictionsHint.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ko je izklopljeno, Ritem samo beleži.'**
+  String get settingsShowPredictionsHint;
+
+  /// No description provided for @flowAlwaysOn.
+  ///
+  /// In sl, this message translates to:
+  /// **'Pretok je vedno vklopljen.'**
+  String get flowAlwaysOn;
+
+  /// No description provided for @settingsName.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ime'**
+  String get settingsName;
+
+  /// No description provided for @settingsMode.
+  ///
+  /// In sl, this message translates to:
+  /// **'Način'**
+  String get settingsMode;
 }
 
 class _AppLocalizationsDelegate

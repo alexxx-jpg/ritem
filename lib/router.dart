@@ -7,6 +7,8 @@ import 'features/calendar/calendar_screen.dart';
 import 'features/insights/insights_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/shell/home_shell.dart';
+import 'features/settings/categories_screen.dart';
+import 'features/settings/profile_cycle_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/today/today_screen.dart';
 import 'l10n/app_localizations.dart';
@@ -86,6 +88,16 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/settings',
                 builder: (_, _) => const SettingsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'profile',
+                    builder: (_, _) => const ProfileCycleScreen(),
+                  ),
+                  GoRoute(
+                    path: 'categories',
+                    builder: (_, _) => const CategoriesScreen(),
+                  ),
+                ],
               ),
             ],
           ),

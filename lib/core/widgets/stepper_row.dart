@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/theme/colors.dart';
+import '../theme/colors.dart';
 
 /// Obrobljena vrstica »oznaka   − 29 dni +«.
 class StepperRow extends StatelessWidget {

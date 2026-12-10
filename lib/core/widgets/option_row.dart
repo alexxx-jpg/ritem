@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/theme/colors.dart';
+import '../theme/colors.dart';
 
 /// Obrobljena vrstica z eno možnostjo; izbrana ima koralno obrobo, ozadje
 /// `selectedRow` in kljukico.

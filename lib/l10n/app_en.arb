@@ -184,5 +184,12 @@
   "settingsLanguage": "Language",
   "settingsDataOnDevice": "Your data is only on this phone. Export it before you switch phones.",
   "settingsInfo": "General information",
-  "settingsAbout": "About"
+  "settingsAbout": "About",
+  "settingsBirthDate": "Birth date",
+  "removeDate": "Remove date",
+  "settingsShowPredictions": "Show predictions",
+  "settingsShowPredictionsHint": "When off, Ritem only keeps your log.",
+  "flowAlwaysOn": "Flow is always on.",
+  "settingsName": "Name",
+  "settingsMode": "Mode"
 }

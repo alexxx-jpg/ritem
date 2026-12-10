@@ -7,7 +7,7 @@ import '../../../core/theme/colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../onboarding_controller.dart';
 import '../widgets/month_calendar.dart';
-import '../widgets/option_row.dart';
+import '../../../core/widgets/option_row.dart';
 import '../widgets/step_header.dart';
 
 /// Korak 4: zadnja menstruacija; po porodu najprej vprašanje, ali se je

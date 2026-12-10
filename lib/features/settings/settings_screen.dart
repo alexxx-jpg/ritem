@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/db/providers.dart';
@@ -12,8 +13,8 @@ import 'widgets/settings_tile.dart';
 
 /// Nastavitve: razdelki z vrsticami; videz in jezik se izbereta v spodnjem listu.
 ///
-/// Vrstice za profil, kategorije, opomnike, zaklep, informacije in o aplikaciji
-/// nimajo `onTap`, dokler ustrezne naloge ne dodajo poti.
+/// Vrstice za opomnike, zaklep, informacije in o aplikaciji nimajo `onTap`,
+/// dokler ustrezne naloge ne dodajo poti.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -36,6 +37,7 @@ class SettingsScreen extends ConsumerWidget {
           SettingsTile(
             key: const Key('set-profile'),
             title: l.settingsProfile,
+            onTap: () => context.go('/settings/profile'),
             subtitle:
                 '${(s.name?.trim().isNotEmpty ?? false) ? s.name!.trim() : l.settingsNoName}'
                 ' · ${modeLabel(l, s.mode)}',
@@ -44,6 +46,7 @@ class SettingsScreen extends ConsumerWidget {
             key: const Key('set-categories'),
             title: l.settingsCategories,
             subtitle: l.categoriesCount(s.categories.length),
+            onTap: () => context.go('/settings/categories'),
           ),
           SettingsSectionTitle(l.settingsSectionRemindersPrivacy),
           SettingsTile(

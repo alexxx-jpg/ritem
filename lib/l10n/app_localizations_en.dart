@@ -630,4 +630,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAbout => 'About';
+
+  @override
+  String get settingsBirthDate => 'Birth date';
+
+  @override
+  String get removeDate => 'Remove date';
+
+  @override
+  String get settingsShowPredictions => 'Show predictions';
+
+  @override
+  String get settingsShowPredictionsHint =>
+      'When off, Ritem only keeps your log.';
+
+  @override
+  String get flowAlwaysOn => 'Flow is always on.';
+
+  @override
+  String get settingsName => 'Name';
+
+  @override
+  String get settingsMode => 'Mode';
 }

@@ -278,5 +278,12 @@
   "settingsLanguage": "Jezik",
   "settingsDataOnDevice": "Podatki so samo na tem telefonu. Pred menjavo telefona jih izvozi.",
   "settingsInfo": "Splošne informacije",
-  "settingsAbout": "O aplikaciji"
+  "settingsAbout": "O aplikaciji",
+  "settingsBirthDate": "Datum poroda",
+  "removeDate": "Odstrani datum",
+  "settingsShowPredictions": "Pokaži napovedi",
+  "settingsShowPredictionsHint": "Ko je izklopljeno, Ritem samo beleži.",
+  "flowAlwaysOn": "Pretok je vedno vklopljen.",
+  "settingsName": "Ime",
+  "settingsMode": "Način"
 }

@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/model/enums.dart';
 import '../../../l10n/app_localizations.dart';
 import '../onboarding_controller.dart';
-import '../widgets/option_row.dart';
+import '../../../core/widgets/option_row.dart';
 import '../widgets/step_header.dart';
 
 String modeLabel(AppLocalizations l, LifeMode m) => switch (m) {

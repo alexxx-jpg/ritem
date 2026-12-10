@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/colors.dart';
 
-/// Zaobljen čip; izbran je poln koralni s kljukico.
+/// Zaobljen čip; izbran je poln koralni s kljukico. Brez [onTap] je onemogočen.
 class CategoryChip extends StatelessWidget {
   const CategoryChip({
     super.key,
@@ -13,7 +13,7 @@ class CategoryChip extends StatelessWidget {
 
   final String label;
   final bool selected;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +23,7 @@ class CategoryChip extends StatelessWidget {
     return Semantics(
       selected: selected,
       button: true,
+      enabled: onTap != null,
       child: Material(
         color: selected ? c.accent : c.chip,
         shape: RoundedRectangleBorder(borderRadius: radius),

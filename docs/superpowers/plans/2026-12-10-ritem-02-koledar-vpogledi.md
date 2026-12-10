@@ -194,12 +194,12 @@ test('replaceAllFromDays rejects future days and changes nothing', () async {
 **Interfaces:**
 - Consumes: `computeStatus`, `CycleStatus` (`Upcoming`, `InPeriod`, `DatePrediction`, `RangePrediction`), `coversDay`, `Period`, `UserSettings`, `Day`.
 - Produces:
-  - `class DayMarks { const DayMarks({this.period = false, this.predictedPeriod = false, this.possibleStart = false, this.fertile = false, this.ovulation = false, this.hasEntries = false}); static const none = DayMarks(); bool get isEmpty; }` z vrednostnim `==`.
-  - `Map<Day, DayMarks> calendarMarks({required List<Period> periods, required UserSettings settings, required Day today, required Set<Day> entryDays, required Day from, required Day to})` — vsebuje samo dneve v `[from, to]` z vsaj eno oznako.
+  - `class DayMarks { const DayMarks({this.period = false, this.predictedPeriod = false, this.possibleStart = false, this.fertile = false, this.ovulation = false, this.hasEntries = false, this.sex = false}); static const none = DayMarks(); bool get isEmpty; }` z vrednostnim `==`.
+  - `Map<Day, DayMarks> calendarMarks({required List<Period> periods, required UserSettings settings, required Day today, required Set<Day> entryDays, Set<Day> sexDays = const {}, required Day from, required Day to})` — vsebuje samo dneve v `[from, to]` z vsaj eno oznako.
 
 **Pravila:**
 1. `period`: dan pokriva katera koli menstruacija (`coversDay(p, day, settings.periodLength, today)`).
-2. `hasEntries`: dan je v `entryDays`.
+2. `hasEntries`: dan je v `entryDays`. `sex`: dan je v `sexDays` **in** `settings.categories` vsebuje `LogCategory.sex` (kdor kategorije ne beleži, oznake nikoli ne vidi). Samo dejstvo zapisa — brez razlikovanja z/brez zaščite in brez sklepanja.
 3. Napovedi iz `computeStatus(...)`, samo za `Upcoming` in `InPeriod` z `next != null`. Pri `Late`, `PredictionsOff`, `NoData`, `PostpartumWaiting` napovedi ni.
 4. `DatePrediction(day: s0)`, `L = status.expectedCycleLength`: za `k = 0, 1, 2` je `s = s0 + k·L`; `predictedPeriod` za `s … s + periodLength − 1`, samo dnevi po `today` in ne `period`; `ov = s − 14`; `fertile` za `ov − 5 … ov`, `ovulation` za `ov` — samo dnevi na ali po začetku zadnje menstruacije in ne `period`.
 5. `RangePrediction(from: a, to: b)`: `possibleStart` za `a … b`, samo dnevi po `today`; brez `fertile`/`ovulation`.
@@ -214,6 +214,8 @@ test('replaceAllFromDays rejects future days and changes nothing', () async {
 | d | kot a, `showPredictions: false` | samo `period` |
 | e | odprta menstruacija od 12-07 | `period` 12-07, 12-08, 12-09; 12-10 ni `period` |
 | f | kot a + `entryDays {11-23, 12-02}` | 11-23 `period` in `hasEntries`; 12-02 `fertile` in `hasEntries` |
+| g | kot a + `sexDays {12-03}`, `entryDays {12-03}`; kategorije `{flow, pain, mood, sex}` | 12-03 `fertile`, `hasEntries`, `sex` |
+| h | kot g, kategorije brez `sex` | 12-03 brez `sex` |
 
 ```dart
 test('a: regular history marks predictions and fertile estimate', () {
@@ -239,17 +241,18 @@ test('a: regular history marks predictions and fertile estimate', () {
 
 **Files:**
 - Create: `lib/features/calendar/calendar_screen.dart`, `calendar_day_cell.dart`, `calendar_legend.dart`, `calendar_providers.dart`, `lib/features/disclaimer/fertile_disclaimer.dart`
-- Modify: `lib/router.dart` (`/calendar`), `lib/features/today/today_screen.dart` (uporabi `fertile_disclaimer.dart`), `lib/l10n/app_sl.arb`, `app_en.arb`
-- Test: `test/features/calendar/calendar_screen_test.dart`
+- Modify: `lib/router.dart` (`/calendar`), `lib/features/today/today_screen.dart` (uporabi `fertile_disclaimer.dart`), `lib/core/db/log_repository.dart`, `lib/l10n/app_sl.arb`, `app_en.arb`
+- Test: `test/features/calendar/calendar_screen_test.dart`, `test/core/db/log_repository_test.dart`
 
 **Interfaces:**
 - Consumes: `MonthHeader`, `MonthGrid`, `calendarMarks`, `DayMarks`, `showLogSheet(BuildContext, Day)`, `LogRepository.watchDaysWithEntries()`, `periodsProvider`, `settingsProvider`, `todayProvider`.
 - Produces:
-  - `final entryDaysProvider = StreamProvider<Set<Day>>(...)`.
+  - `final entryDaysProvider = StreamProvider<Set<Day>>(...)`, `final sexDaysProvider = StreamProvider<Set<Day>>(...)`.
+  - `Stream<Set<Day>> LogRepository.watchDaysWithCategory(LogCategory c)` — dnevi z vsaj enim zapisom kategorije `c` (test: po `toggle(…, sex, 'protected')` vrne ta dan, po `toggle(…, pain, …)` na drug dan ga ne).
   - `Future<void> showFertileDisclaimerOnce(BuildContext context, WidgetRef ref)` — če `!settings.fertileDisclaimerSeen`, pokaže list z `fertileDisclaimer` in gumbom `understood`, nato shrani `fertileDisclaimerSeen: true` (tudi ob zaprtju s potegom); napake ujame (ne sesuje). Danes ga kliče namesto `_showDisclaimer`; vedenje Danes se ne spremeni.
   - `class CalendarScreen extends ConsumerStatefulWidget` — ob odprtju prikazan mesec z `today`; nazaj do 120 mesecev, naprej do 12 mesecev (`onNext: null` na meji); gleda `todayProvider`.
   - `class CalendarDayCell extends StatelessWidget { const CalendarDayCell({super.key, required Day day, required DayMarks marks, required bool isToday, required bool isFuture, VoidCallback? onTap, bool editing = false, bool selected = false}); }` — ključ `Key('cal-day-yyyy-MM-dd')`.
-  - Novi nizi (sl / en): `calLegendPeriod` »Menstruacija« / "Period", `calLegendPredicted` »Napovedana menstruacija« / "Predicted period", `calLegendPossibleStart` »Možen začetek (ocena)« / "Possible start (estimate)", `calLegendFertile` »Ocena plodnih dni« / "Fertile days (estimate)", `calLegendOvulation` »Ocena ovulacije« / "Ovulation (estimate)", `calLegendEntries` »Zapis« / "Entry", `calToday` »danes« / "today".
+  - Novi nizi (sl / en): `calLegendPeriod` »Menstruacija« / "Period", `calLegendPredicted` »Napovedana menstruacija« / "Predicted period", `calLegendPossibleStart` »Možen začetek (ocena)« / "Possible start (estimate)", `calLegendFertile` »Ocena plodnih dni« / "Fertile days (estimate)", `calLegendOvulation` »Ocena ovulacije« / "Ovulation (estimate)", `calLegendEntries` »Zapis« / "Entry", `calLegendSex` »Spolni odnos« / "Sex", `calToday` »danes« / "today".
 
 **Videz celice (§9, dostopnost):** številka dneva v sredini, krog ~38 px.
 - `period`: poln `accent` krog, številka `onAccent`.
@@ -257,9 +260,10 @@ test('a: regular history marks predictions and fertile estimate', () {
 - `possibleStart`: obrobljen krog `accent` z 50 % prosojnostjo (1 px).
 - `fertile`: zaobljen kvadrat (radij 8) `violet` z 35 % prosojnostjo; `ovulation`: dodatno obroba `violet` (1,5 px).
 - `hasEntries`: pika 4 px `textSecondary` pod številko.
+- `sex`: obrobljen kvadratek 5 px (`violetLight`, 1 px, radij 1) pod številko, poleg pike za zapis — druga oblika kot pika. Brez srčkov ali drugih motivov.
 - danes: številka krepko + kratka črta `accent` pod pikami.
 - prihodnji dnevi: številka `textMuted` (razen napovedanih oznak); dotik ne naredi ničesar.
-- `Semantics(label: '<DateFormat.yMMMMd(locale)>[, danes][, <oznaka>…]', button: !isFuture)`, oznake v vrstnem redu menstruacija, napovedana menstruacija, možen začetek (ocena), ocena plodnih dni, ocena ovulacije, zapis (iz nizov legende z malo začetnico, kot jih vrne ARB).
+- `Semantics(label: '<DateFormat.yMMMMd(locale)>[, danes][, <oznaka>…]', button: !isFuture)`, oznake v vrstnem redu menstruacija, napovedana menstruacija, možen začetek (ocena), ocena plodnih dni, ocena ovulacije, zapis, spolni odnos (iz nizov legende z malo začetnico, kot jih vrne ARB).
 
 **Postavitev:** `Scaffold` z `AppBar(title: tabCalendar)`, nato `MonthHeader`, `MonthGrid` (celice `CalendarDayCell`), legenda (samo oznake, ki se v prikazanem mesecu pojavijo; vsaka z enako malo obliko kot v celici), pod legendo vrstica `fertileDisclaimer` (12 px, `textSecondary`), kadar ima mesec `fertile` dneve. Vsebina je v `SingleChildScrollView` (velika pisava).
 
@@ -317,6 +321,14 @@ testWidgets('marking a day just before a later period clamps the end', (t) async
   await t.tap(find.byKey(const Key('mark-period-start'))); await settle(t);
   expect(find.text('To se prekriva z drugo menstruacijo.'), findsNothing); // errOverlaps
   expect((await h.periods.watchAll().first).first.end, const Day(2026, 11, 21));
+});
+testWidgets('sex marker only when the category is tracked', (t) async {
+  final h = await openCalendar(t, settings: done.copyWith(fertileDisclaimerSeen: true,
+      categories: {LogCategory.flow, LogCategory.pain, LogCategory.mood, LogCategory.sex}));
+  await t.runAsync(() => h.logs.toggle(const Day(2026, 12, 3), LogCategory.sex, 'protected')); await settle(t);
+  expect(find.bySemanticsLabel(RegExp(r'^3\. december 2026.*spolni odnos')), findsOneWidget);
+  expect(find.text('Spolni odnos'), findsOneWidget);                       // legenda
+  /* drugi test: enako, a kategorije brez sex → ni »spolni odnos« v opisu in ne v legendi (pika »zapis« ostane) */
 });
 testWidgets('future days do not open the sheet; next is disabled after 12 months', (t) async { /* tap cal-day-2026-12-15 → ni lista; 12× cal-next → gumb onemogočen */ });
 testWidgets('large text does not overflow', (t) async { /* textScaler 2.0, brez izjem */ });

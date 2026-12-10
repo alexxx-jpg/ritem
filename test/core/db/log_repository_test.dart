@@ -93,4 +93,13 @@ void main() {
       expect(await logs.watchDaysWithEntries().first, {today});
     },
   );
+
+  test('watchDaysWithCategory lists only days with that category', () async {
+    const other = Day(2026, 12, 8);
+    await logs.toggle(today, LogCategory.sex, 'protected');
+    await logs.toggle(other, LogCategory.pain, 'cramps');
+    expect(await logs.watchDaysWithCategory(LogCategory.sex).first, {today});
+    await logs.toggle(today, LogCategory.sex, 'protected');
+    expect(await logs.watchDaysWithCategory(LogCategory.sex).first, isEmpty);
+  });
 }

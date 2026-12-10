@@ -482,4 +482,28 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get startupErrorBody =>
       'Nič ni izbrisano. Zapri aplikacijo in jo odpri znova.';
+
+  @override
+  String get calLegendPeriod => 'Menstruacija';
+
+  @override
+  String get calLegendPredicted => 'Napovedana menstruacija';
+
+  @override
+  String get calLegendPossibleStart => 'Možen začetek (ocena)';
+
+  @override
+  String get calLegendFertile => 'Ocena plodnih dni';
+
+  @override
+  String get calLegendOvulation => 'Ocena ovulacije';
+
+  @override
+  String get calLegendEntries => 'Zapis';
+
+  @override
+  String get calLegendSex => 'Spolni odnos';
+
+  @override
+  String get calToday => 'danes';
 }

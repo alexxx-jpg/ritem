@@ -138,5 +138,13 @@
   "periodToday": "Period expected today",
   "periodTodayAccent": "today",
   "startupErrorTitle": "Your data couldn't be opened.",
-  "startupErrorBody": "Nothing was deleted. Close the app and open it again."
+  "startupErrorBody": "Nothing was deleted. Close the app and open it again.",
+  "calLegendPeriod": "Period",
+  "calLegendPredicted": "Predicted period",
+  "calLegendPossibleStart": "Possible start (estimate)",
+  "calLegendFertile": "Fertile days (estimate)",
+  "calLegendOvulation": "Ovulation (estimate)",
+  "calLegendEntries": "Entry",
+  "calLegendSex": "Sex",
+  "calToday": "today"
 }

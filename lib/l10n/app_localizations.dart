@@ -931,6 +931,54 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Nič ni izbrisano. Zapri aplikacijo in jo odpri znova.'**
   String get startupErrorBody;
+
+  /// No description provided for @calLegendPeriod.
+  ///
+  /// In sl, this message translates to:
+  /// **'Menstruacija'**
+  String get calLegendPeriod;
+
+  /// No description provided for @calLegendPredicted.
+  ///
+  /// In sl, this message translates to:
+  /// **'Napovedana menstruacija'**
+  String get calLegendPredicted;
+
+  /// No description provided for @calLegendPossibleStart.
+  ///
+  /// In sl, this message translates to:
+  /// **'Možen začetek (ocena)'**
+  String get calLegendPossibleStart;
+
+  /// No description provided for @calLegendFertile.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ocena plodnih dni'**
+  String get calLegendFertile;
+
+  /// No description provided for @calLegendOvulation.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ocena ovulacije'**
+  String get calLegendOvulation;
+
+  /// No description provided for @calLegendEntries.
+  ///
+  /// In sl, this message translates to:
+  /// **'Zapis'**
+  String get calLegendEntries;
+
+  /// No description provided for @calLegendSex.
+  ///
+  /// In sl, this message translates to:
+  /// **'Spolni odnos'**
+  String get calLegendSex;
+
+  /// No description provided for @calToday.
+  ///
+  /// In sl, this message translates to:
+  /// **'danes'**
+  String get calToday;
 }
 
 class _AppLocalizationsDelegate

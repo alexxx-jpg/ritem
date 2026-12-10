@@ -28,6 +28,16 @@ class LogRepository {
     );
   }
 
+  /// Dnevi z vsaj enim zapisom kategorije [c].
+  Stream<Set<Day>> watchDaysWithCategory(LogCategory c) {
+    final q = _db.selectOnly(_db.logEntries, distinct: true)
+      ..addColumns([_db.logEntries.day])
+      ..where(_db.logEntries.category.equals(c.name));
+    return q.watch().map(
+      (rows) => {for (final r in rows) Day.parse(r.read(_db.logEntries.day)!)},
+    );
+  }
+
   /// `single`: nastavi [value] (zamenja prejšnjo) ali jo odstrani, če je že
   /// izbrana. `multi`: doda ali odstrani [value].
   Future<void> toggle(Day day, LogCategory c, String value) async {

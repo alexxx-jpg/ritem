@@ -211,5 +211,13 @@
   "periodToday": "Menstruacija je pričakovana danes",
   "periodTodayAccent": "danes",
   "startupErrorTitle": "Podatkov ni bilo mogoče odpreti.",
-  "startupErrorBody": "Nič ni izbrisano. Zapri aplikacijo in jo odpri znova."
+  "startupErrorBody": "Nič ni izbrisano. Zapri aplikacijo in jo odpri znova.",
+  "calLegendPeriod": "Menstruacija",
+  "calLegendPredicted": "Napovedana menstruacija",
+  "calLegendPossibleStart": "Možen začetek (ocena)",
+  "calLegendFertile": "Ocena plodnih dni",
+  "calLegendOvulation": "Ocena ovulacije",
+  "calLegendEntries": "Zapis",
+  "calLegendSex": "Spolni odnos",
+  "calToday": "danes"
 }

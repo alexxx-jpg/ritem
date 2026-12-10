@@ -476,4 +476,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get startupErrorBody =>
       'Nothing was deleted. Close the app and open it again.';
+
+  @override
+  String get calLegendPeriod => 'Period';
+
+  @override
+  String get calLegendPredicted => 'Predicted period';
+
+  @override
+  String get calLegendPossibleStart => 'Possible start (estimate)';
+
+  @override
+  String get calLegendFertile => 'Fertile days (estimate)';
+
+  @override
+  String get calLegendOvulation => 'Ovulation (estimate)';
+
+  @override
+  String get calLegendEntries => 'Entry';
+
+  @override
+  String get calLegendSex => 'Sex';
+
+  @override
+  String get calToday => 'today';
 }

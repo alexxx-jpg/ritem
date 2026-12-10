@@ -14,6 +14,7 @@ import '../../core/theme/colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/date_format.dart';
 import '../../l10n/labels.dart';
+import '../disclaimer/fertile_disclaimer.dart';
 import '../log/log_sheet.dart';
 import 'cycle_ring.dart';
 import 'status_text.dart';
@@ -50,7 +51,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         status is Upcoming && status.phase == CyclePhase.ovulationEstimate;
     if (ovulation && !settings.fertileDisclaimerSeen && !_disclaimerScheduled) {
       _disclaimerScheduled = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _showDisclaimer());
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => showFertileDisclaimerOnce(context, ref),
+      );
     }
 
     final text = describeStatus(status, l, localeCode);
@@ -205,23 +208,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(message(l))));
   }
-
-  /// Pokaže opozorilo o oceni plodnih dni in si zapomni, da je bilo videno.
-  /// Če shranjevanje ne uspe, se opozorilo pokaže znova ob naslednjem odprtju.
-  Future<void> _showDisclaimer() async {
-    if (!mounted) return;
-    final repo = ref.read(settingsRepositoryProvider);
-    await showModalBottomSheet<void>(
-      context: context,
-      builder: (context) => const _DisclaimerSheet(),
-    );
-    try {
-      final current = await repo.load();
-      await repo.save(current.copyWith(fertileDisclaimerSeen: true));
-    } catch (e, st) {
-      if (kDebugMode) debugPrint('Saving disclaimer flag failed: $e\n$st');
-    }
-  }
 }
 
 class _Headline extends StatelessWidget {
@@ -281,42 +267,6 @@ class _Chip extends StatelessWidget {
           fontSize: 13,
           fontWeight: FontWeight.w600,
           color: c.onChip,
-        ),
-      ),
-    );
-  }
-}
-
-class _DisclaimerSheet extends StatelessWidget {
-  const _DisclaimerSheet();
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context)!;
-    final c = Theme.of(context).extension<RitemColors>()!;
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Icon(Icons.info_outline, color: c.accentText),
-            const SizedBox(height: 16),
-            Text(
-              l.fertileDisclaimer,
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 16, color: c.text),
-            ),
-            const SizedBox(height: 24),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-              ),
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(l.understood),
-            ),
-          ],
         ),
       ),
     );

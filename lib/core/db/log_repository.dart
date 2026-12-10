@@ -5,6 +5,9 @@ import '../model/enums.dart';
 import '../model/log_category.dart';
 import 'database.dart';
 
+/// Vsi zapisi enega dne in kategorije, za vpoglede.
+typedef LogRecord = ({Day day, LogCategory category, String value});
+
 /// Dnevni vnosi (simptomi, temperatura, opombe).
 class LogRepository {
   LogRepository(this._db);
@@ -18,6 +21,20 @@ class LogRepository {
     return (_db.select(
       _db.logEntries,
     )..where((t) => t.day.equals(iso))).watch().map(_group);
+  }
+
+  /// Vsi zapisi, urejeni po dnevu. Neznane kategorije so izpuščene.
+  Stream<List<LogRecord>> watchAll() {
+    final byName = LogCategory.values.asNameMap();
+    return (_db.select(
+      _db.logEntries,
+    )..orderBy([(t) => OrderingTerm.asc(t.day)])).watch().map(
+      (rows) => [
+        for (final r in rows)
+          if (byName[r.category] case final c?)
+            (day: Day.parse(r.day), category: c, value: r.value),
+      ],
+    );
   }
 
   Stream<Set<Day>> watchDaysWithEntries() {

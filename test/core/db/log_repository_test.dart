@@ -102,4 +102,14 @@ void main() {
     await logs.toggle(today, LogCategory.sex, 'protected');
     expect(await logs.watchDaysWithCategory(LogCategory.sex).first, isEmpty);
   });
+
+  test('watchAll returns all records ordered by day', () async {
+    const yesterday = Day(2026, 12, 8);
+    await logs.toggle(today, LogCategory.pain, 'back');
+    await logs.toggle(yesterday, LogCategory.mood, 'calm');
+    await logs.setNote(yesterday, 'x');
+    final all = await logs.watchAll().first;
+    expect(all.length, 3);
+    expect(all.map((r) => r.day).toList(), [yesterday, yesterday, today]);
+  });
 }

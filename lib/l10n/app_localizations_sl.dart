@@ -755,4 +755,24 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get pinConfirm => 'Potrdi';
+
+  @override
+  String get lockEnable => 'Zakleni s PIN-om';
+
+  @override
+  String get lockChange => 'Spremeni PIN';
+
+  @override
+  String get lockBioToggle => 'Odklep z biometrijo';
+
+  @override
+  String get lockExplain =>
+      'Zaklep skrije vsebino aplikacije. Podatki so ves čas šifrirani. Če pozabiš PIN, ga ponastaviš s kodo telefona.';
+
+  @override
+  String get lockNeedsDeviceLock =>
+      'Za zaklep najprej nastavi kodo za odklep telefona. Tako lahko pozabljen PIN vedno ponastaviš.';
+
+  @override
+  String get lockEnterCurrent => 'Vpiši trenutni PIN';
 }

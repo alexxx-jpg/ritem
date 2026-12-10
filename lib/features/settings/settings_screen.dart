@@ -15,7 +15,7 @@ import 'widgets/settings_tile.dart';
 
 /// Nastavitve: razdelki z vrsticami; videz in jezik se izbereta v spodnjem listu.
 ///
-/// Vrstice za zaklep, informacije in o aplikaciji nimajo `onTap`,
+/// Vrstici za informacije in o aplikaciji nimata `onTap`,
 /// dokler ustrezne naloge ne dodajo poti.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -60,6 +60,7 @@ class SettingsScreen extends ConsumerWidget {
             key: const Key('set-lock'),
             title: l.settingsLock,
             subtitle: s.lockEnabled ? l.stateOn : l.stateOff,
+            onTap: () => context.go('/settings/lock'),
           ),
           SettingsSectionTitle(l.settingsSectionAppearance),
           SettingsTile(

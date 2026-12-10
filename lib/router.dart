@@ -7,6 +7,7 @@ import 'features/calendar/calendar_screen.dart';
 import 'features/insights/insights_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/settings/categories_screen.dart';
+import 'features/settings/lock_settings_screen.dart';
 import 'features/settings/profile_cycle_screen.dart';
 import 'features/settings/reminders_screen.dart';
 import 'features/settings/settings_screen.dart';
@@ -101,6 +102,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'reminders',
                     builder: (_, _) => const RemindersScreen(),
+                  ),
+                  GoRoute(
+                    path: 'lock',
+                    builder: (_, _) => const LockSettingsScreen(),
                   ),
                 ],
               ),

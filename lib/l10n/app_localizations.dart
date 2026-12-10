@@ -1423,6 +1423,42 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Potrdi'**
   String get pinConfirm;
+
+  /// No description provided for @lockEnable.
+  ///
+  /// In sl, this message translates to:
+  /// **'Zakleni s PIN-om'**
+  String get lockEnable;
+
+  /// No description provided for @lockChange.
+  ///
+  /// In sl, this message translates to:
+  /// **'Spremeni PIN'**
+  String get lockChange;
+
+  /// No description provided for @lockBioToggle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Odklep z biometrijo'**
+  String get lockBioToggle;
+
+  /// No description provided for @lockExplain.
+  ///
+  /// In sl, this message translates to:
+  /// **'Zaklep skrije vsebino aplikacije. Podatki so ves čas šifrirani. Če pozabiš PIN, ga ponastaviš s kodo telefona.'**
+  String get lockExplain;
+
+  /// No description provided for @lockNeedsDeviceLock.
+  ///
+  /// In sl, this message translates to:
+  /// **'Za zaklep najprej nastavi kodo za odklep telefona. Tako lahko pozabljen PIN vedno ponastaviš.'**
+  String get lockNeedsDeviceLock;
+
+  /// No description provided for @lockEnterCurrent.
+  ///
+  /// In sl, this message translates to:
+  /// **'Vpiši trenutni PIN'**
+  String get lockEnterCurrent;
 }
 
 class _AppLocalizationsDelegate

@@ -88,7 +88,7 @@ class RemindersScreen extends ConsumerWidget {
       body = ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          _ReminderSwitch(
+          SettingsSwitchTile(
             key: const Key('rem-period'),
             title: l.remPeriod,
             value: s.periodReminder,
@@ -122,7 +122,7 @@ class RemindersScreen extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: 8),
-          _ReminderSwitch(
+          SettingsSwitchTile(
             key: const Key('rem-daily'),
             title: l.remDaily,
             value: s.dailyReminder,
@@ -138,7 +138,7 @@ class RemindersScreen extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: 8),
-          _ReminderSwitch(
+          SettingsSwitchTile(
             key: const Key('rem-pill'),
             title: l.remPill,
             value: s.pillReminder,
@@ -154,7 +154,7 @@ class RemindersScreen extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: 8),
-          _ReminderSwitch(
+          SettingsSwitchTile(
             key: const Key('rem-descriptive'),
             title: l.remDescriptive,
             subtitle: l.remDescriptiveHint,
@@ -189,56 +189,3 @@ Widget _force24h(BuildContext context, Widget? child) => MediaQuery(
   data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: _is24h(context)),
   child: child!,
 );
-
-class _ReminderSwitch extends StatelessWidget {
-  const _ReminderSwitch({
-    super.key,
-    required this.title,
-    this.subtitle,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final String title;
-  final String? subtitle;
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = Theme.of(context).extension<RitemColors>()!;
-    final radius = BorderRadius.circular(14);
-    return Material(
-      color: c.surface,
-      shape: RoundedRectangleBorder(borderRadius: radius),
-      clipBehavior: Clip.antiAlias,
-      child: SwitchListTile(
-        value: value,
-        onChanged: onChanged,
-        shape: RoundedRectangleBorder(borderRadius: radius),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        activeThumbColor: c.onAccent,
-        activeTrackColor: c.accent,
-        inactiveThumbColor: c.textSecondary,
-        inactiveTrackColor: c.background,
-        title: Text(
-          title,
-          style: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w500,
-            color: c.text,
-          ),
-        ),
-        subtitle: subtitle == null
-            ? null
-            : Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Text(
-                  subtitle!,
-                  style: TextStyle(fontSize: 13, color: c.textSecondary),
-                ),
-              ),
-      ),
-    );
-  }
-}

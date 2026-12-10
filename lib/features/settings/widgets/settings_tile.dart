@@ -91,3 +91,57 @@ class SettingsTile extends StatelessWidget {
     );
   }
 }
+
+/// Vrstica nastavitev s stikalom, enakega videza kot [SettingsTile].
+class SettingsSwitchTile extends StatelessWidget {
+  const SettingsSwitchTile({
+    super.key,
+    required this.title,
+    this.subtitle,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String title;
+  final String? subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Theme.of(context).extension<RitemColors>()!;
+    final radius = BorderRadius.circular(14);
+    return Material(
+      color: c.surface,
+      shape: RoundedRectangleBorder(borderRadius: radius),
+      clipBehavior: Clip.antiAlias,
+      child: SwitchListTile(
+        value: value,
+        onChanged: onChanged,
+        shape: RoundedRectangleBorder(borderRadius: radius),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        activeThumbColor: c.onAccent,
+        activeTrackColor: c.accent,
+        inactiveThumbColor: c.textSecondary,
+        inactiveTrackColor: c.background,
+        title: Text(
+          title,
+          style: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w500,
+            color: c.text,
+          ),
+        ),
+        subtitle: subtitle == null
+            ? null
+            : Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  subtitle!,
+                  style: TextStyle(fontSize: 13, color: c.textSecondary),
+                ),
+              ),
+      ),
+    );
+  }
+}

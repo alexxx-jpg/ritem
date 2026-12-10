@@ -335,5 +335,11 @@
   "pinRepeat": "Ponovi PIN",
   "pinMismatch": "PIN-a se ne ujemata.",
   "pinDelete": "Izbriši števko",
-  "pinConfirm": "Potrdi"
+  "pinConfirm": "Potrdi",
+  "lockEnable": "Zakleni s PIN-om",
+  "lockChange": "Spremeni PIN",
+  "lockBioToggle": "Odklep z biometrijo",
+  "lockExplain": "Zaklep skrije vsebino aplikacije. Podatki so ves čas šifrirani. Če pozabiš PIN, ga ponastaviš s kodo telefona.",
+  "lockNeedsDeviceLock": "Za zaklep najprej nastavi kodo za odklep telefona. Tako lahko pozabljen PIN vedno ponastaviš.",
+  "lockEnterCurrent": "Vpiši trenutni PIN"
 }

@@ -117,7 +117,7 @@ void main() {
     for (var i = 0; i < 5; i++) {
       await tapText(t, 'Preskoči');
     }
-    await t.tap(find.byType(Switch));
+    await t.tap(find.text('Opomni me pred menstruacijo'));
     await t.pumpAndSettle();
     await tapText(t, 'Pripravljeno');
     await settle(t);

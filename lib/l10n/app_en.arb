@@ -227,5 +227,11 @@
   "pinRepeat": "Repeat your PIN",
   "pinMismatch": "The PINs don't match.",
   "pinDelete": "Delete digit",
-  "pinConfirm": "Confirm"
+  "pinConfirm": "Confirm",
+  "lockEnable": "Lock with a PIN",
+  "lockChange": "Change PIN",
+  "lockBioToggle": "Unlock with biometrics",
+  "lockExplain": "The lock hides the app's content. Your data is always encrypted. If you forget your PIN, reset it with your phone's passcode.",
+  "lockNeedsDeviceLock": "To use a lock, first set a screen lock on your phone. That way you can always reset a forgotten PIN.",
+  "lockEnterCurrent": "Enter your current PIN"
 }

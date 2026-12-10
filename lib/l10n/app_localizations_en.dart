@@ -747,4 +747,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pinConfirm => 'Confirm';
+
+  @override
+  String get lockEnable => 'Lock with a PIN';
+
+  @override
+  String get lockChange => 'Change PIN';
+
+  @override
+  String get lockBioToggle => 'Unlock with biometrics';
+
+  @override
+  String get lockExplain =>
+      'The lock hides the app\'s content. Your data is always encrypted. If you forget your PIN, reset it with your phone\'s passcode.';
+
+  @override
+  String get lockNeedsDeviceLock =>
+      'To use a lock, first set a screen lock on your phone. That way you can always reset a forgotten PIN.';
+
+  @override
+  String get lockEnterCurrent => 'Enter your current PIN';
 }

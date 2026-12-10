@@ -1,0 +1,2 @@
+/* Face ID usage (local_auth). */
+"NSFaceIDUsageDescription" = "Ritem uses Face ID to unlock the app.";

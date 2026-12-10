@@ -716,4 +716,43 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get remPermissionDenied =>
       'Obvestila so izklopljena v nastavitvah telefona.';
+
+  @override
+  String get lockEnterPin => 'Vpiši PIN';
+
+  @override
+  String get lockWrongPin => 'Napačen PIN.';
+
+  @override
+  String lockTooMany(int seconds) {
+    return 'Preveč poskusov. Poskusi znova čez $seconds s.';
+  }
+
+  @override
+  String get lockForgot => 'Pozabila sem PIN';
+
+  @override
+  String get lockBiometric => 'Odkleni z biometrijo';
+
+  @override
+  String get lockReason => 'Odkleni Ritem';
+
+  @override
+  String get lockResetReason =>
+      'Potrdi, da si lastnica telefona, in nastavi nov PIN.';
+
+  @override
+  String get pinChoose => 'Izberi PIN (4–8 številk)';
+
+  @override
+  String get pinRepeat => 'Ponovi PIN';
+
+  @override
+  String get pinMismatch => 'PIN-a se ne ujemata.';
+
+  @override
+  String get pinDelete => 'Izbriši števko';
+
+  @override
+  String get pinConfirm => 'Potrdi';
 }

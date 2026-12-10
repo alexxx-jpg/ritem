@@ -15,6 +15,8 @@ import 'package:ritem/core/db/providers.dart';
 import 'package:ritem/core/db/settings_repository.dart';
 import 'package:ritem/core/model/period.dart';
 import 'package:ritem/core/model/user_settings.dart';
+import 'package:ritem/features/lock/authenticator.dart';
+import 'package:ritem/features/lock/pin_store.dart';
 import 'package:ritem/features/reminders/reminder_plan.dart';
 import 'package:ritem/features/reminders/reminder_scheduler.dart';
 
@@ -45,16 +47,66 @@ class FakeReminderScheduler implements ReminderScheduler {
   }
 }
 
+/// Ponaredek shrambe PIN-a v pomnilniku.
+class FakePinStore implements PinStore {
+  String? pin;
+
+  @override
+  Future<bool> hasPin() async => pin != null;
+
+  @override
+  Future<void> setPin(String pin) async => this.pin = pin;
+
+  @override
+  Future<bool> verify(String pin) async => this.pin != null && this.pin == pin;
+
+  @override
+  Future<void> clear() async => pin = null;
+}
+
+/// Ponaredek preverjanja na napravi. [calls] šteje klice `authenticate`.
+class FakeAuthenticator implements Authenticator {
+  bool deviceSecure = true;
+  bool biometrics = false;
+  bool nextResult = true;
+  int calls = 0;
+  bool? lastBiometricOnly;
+
+  @override
+  Future<bool> isDeviceSecure() async => deviceSecure;
+
+  @override
+  Future<bool> canUseBiometrics() async => biometrics;
+
+  @override
+  Future<bool> authenticate({
+    required String reason,
+    required bool biometricOnly,
+  }) async {
+    calls++;
+    lastBiometricOnly = biometricOnly;
+    return nextResult;
+  }
+}
+
 class TestHarness {
-  TestHarness({required this.db, required this.clock})
-    : settings = SettingsRepository(db),
-      logs = LogRepository(db) {
+  TestHarness({
+    required this.db,
+    required this.clock,
+    FakePinStore? pins,
+    FakeAuthenticator? auth,
+  }) : pins = pins ?? FakePinStore(),
+       auth = auth ?? FakeAuthenticator(),
+       settings = SettingsRepository(db),
+       logs = LogRepository(db) {
     periods = PeriodRepository(db, settings);
   }
 
   final AppDatabase db;
   final FakeClock clock;
   final FakeReminderScheduler reminders = FakeReminderScheduler();
+  final FakePinStore pins;
+  final FakeAuthenticator auth;
   final SettingsRepository settings;
   final LogRepository logs;
   late final PeriodRepository periods;
@@ -64,11 +116,14 @@ class TestHarness {
 
 /// Zgradi `RitemApp` z bazo v pomnilniku, vnaprej shranjenimi nastavitvami in
 /// obdobji ter FakeClock (privzeto 2026-12-09 20:00). Počaka, da se pomiri.
+/// [pins] in [auth] zamenjata privzeta ponaredka (npr. vnaprej nastavljen PIN).
 Future<TestHarness> pumpTestApp(
   WidgetTester t, {
   UserSettings settings = const UserSettings(),
   List<Period> periods = const [],
   DateTime? now,
+  FakePinStore? pins,
+  FakeAuthenticator? auth,
   List<Override> Function(AppDatabase db)? overrides,
 }) async {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -76,7 +131,7 @@ Future<TestHarness> pumpTestApp(
   addTearDown(t.platformDispatcher.clearLocalesTestValue);
   final clock = FakeClock(now ?? DateTime(2026, 12, 9, 20));
   final db = AppDatabase(NativeDatabase.memory());
-  final h = TestHarness(db: db, clock: clock);
+  final h = TestHarness(db: db, clock: clock, pins: pins, auth: auth);
   await t.runAsync(() async {
     await initializeDateFormatting('sl');
     await initializeDateFormatting('en');
@@ -97,6 +152,8 @@ Future<TestHarness> pumpTestApp(
         databaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(clock),
         reminderSchedulerProvider.overrideWithValue(h.reminders),
+        pinStoreProvider.overrideWithValue(h.pins),
+        authenticatorProvider.overrideWithValue(h.auth),
         ...?overrides?.call(db),
       ],
       child: const RitemApp(),

@@ -208,5 +208,24 @@
   "remDescriptive": "Descriptive text",
   "remDescriptiveHint": "By default, notifications don't say what they're about.",
   "remPreview": "Example: {text}",
-  "remPermissionDenied": "Notifications are turned off in your phone's settings."
+  "remPermissionDenied": "Notifications are turned off in your phone's settings.",
+  "lockEnterPin": "Enter PIN",
+  "lockWrongPin": "Wrong PIN.",
+  "lockTooMany": "Too many attempts. Try again in {seconds} s.",
+  "@lockTooMany": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "lockForgot": "Forgot PIN",
+  "lockBiometric": "Unlock with biometrics",
+  "lockReason": "Unlock Ritem",
+  "lockResetReason": "Confirm it's your phone, then set a new PIN.",
+  "pinChoose": "Choose a PIN (4–8 digits)",
+  "pinRepeat": "Repeat your PIN",
+  "pinMismatch": "The PINs don't match.",
+  "pinDelete": "Delete digit",
+  "pinConfirm": "Confirm"
 }

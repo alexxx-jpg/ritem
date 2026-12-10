@@ -709,4 +709,42 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get remPermissionDenied =>
       'Notifications are turned off in your phone\'s settings.';
+
+  @override
+  String get lockEnterPin => 'Enter PIN';
+
+  @override
+  String get lockWrongPin => 'Wrong PIN.';
+
+  @override
+  String lockTooMany(int seconds) {
+    return 'Too many attempts. Try again in $seconds s.';
+  }
+
+  @override
+  String get lockForgot => 'Forgot PIN';
+
+  @override
+  String get lockBiometric => 'Unlock with biometrics';
+
+  @override
+  String get lockReason => 'Unlock Ritem';
+
+  @override
+  String get lockResetReason => 'Confirm it\'s your phone, then set a new PIN.';
+
+  @override
+  String get pinChoose => 'Choose a PIN (4–8 digits)';
+
+  @override
+  String get pinRepeat => 'Repeat your PIN';
+
+  @override
+  String get pinMismatch => 'The PINs don\'t match.';
+
+  @override
+  String get pinDelete => 'Delete digit';
+
+  @override
+  String get pinConfirm => 'Confirm';
 }

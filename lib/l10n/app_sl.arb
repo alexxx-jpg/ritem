@@ -316,5 +316,24 @@
       }
     }
   },
-  "remPermissionDenied": "Obvestila so izklopljena v nastavitvah telefona."
+  "remPermissionDenied": "Obvestila so izklopljena v nastavitvah telefona.",
+  "lockEnterPin": "Vpiši PIN",
+  "lockWrongPin": "Napačen PIN.",
+  "lockTooMany": "Preveč poskusov. Poskusi znova čez {seconds} s.",
+  "@lockTooMany": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "lockForgot": "Pozabila sem PIN",
+  "lockBiometric": "Odkleni z biometrijo",
+  "lockReason": "Odkleni Ritem",
+  "lockResetReason": "Potrdi, da si lastnica telefona, in nastavi nov PIN.",
+  "pinChoose": "Izberi PIN (4–8 številk)",
+  "pinRepeat": "Ponovi PIN",
+  "pinMismatch": "PIN-a se ne ujemata.",
+  "pinDelete": "Izbriši števko",
+  "pinConfirm": "Potrdi"
 }

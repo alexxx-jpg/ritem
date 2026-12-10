@@ -1351,6 +1351,78 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Obvestila so izklopljena v nastavitvah telefona.'**
   String get remPermissionDenied;
+
+  /// No description provided for @lockEnterPin.
+  ///
+  /// In sl, this message translates to:
+  /// **'Vpiši PIN'**
+  String get lockEnterPin;
+
+  /// No description provided for @lockWrongPin.
+  ///
+  /// In sl, this message translates to:
+  /// **'Napačen PIN.'**
+  String get lockWrongPin;
+
+  /// No description provided for @lockTooMany.
+  ///
+  /// In sl, this message translates to:
+  /// **'Preveč poskusov. Poskusi znova čez {seconds} s.'**
+  String lockTooMany(int seconds);
+
+  /// No description provided for @lockForgot.
+  ///
+  /// In sl, this message translates to:
+  /// **'Pozabila sem PIN'**
+  String get lockForgot;
+
+  /// No description provided for @lockBiometric.
+  ///
+  /// In sl, this message translates to:
+  /// **'Odkleni z biometrijo'**
+  String get lockBiometric;
+
+  /// No description provided for @lockReason.
+  ///
+  /// In sl, this message translates to:
+  /// **'Odkleni Ritem'**
+  String get lockReason;
+
+  /// No description provided for @lockResetReason.
+  ///
+  /// In sl, this message translates to:
+  /// **'Potrdi, da si lastnica telefona, in nastavi nov PIN.'**
+  String get lockResetReason;
+
+  /// No description provided for @pinChoose.
+  ///
+  /// In sl, this message translates to:
+  /// **'Izberi PIN (4–8 številk)'**
+  String get pinChoose;
+
+  /// No description provided for @pinRepeat.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ponovi PIN'**
+  String get pinRepeat;
+
+  /// No description provided for @pinMismatch.
+  ///
+  /// In sl, this message translates to:
+  /// **'PIN-a se ne ujemata.'**
+  String get pinMismatch;
+
+  /// No description provided for @pinDelete.
+  ///
+  /// In sl, this message translates to:
+  /// **'Izbriši števko'**
+  String get pinDelete;
+
+  /// No description provided for @pinConfirm.
+  ///
+  /// In sl, this message translates to:
+  /// **'Potrdi'**
+  String get pinConfirm;
 }
 
 class _AppLocalizationsDelegate

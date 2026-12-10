@@ -15,8 +15,8 @@ const kMaxPinAttempts = 5;
 const kPinLockout = Duration(seconds: 30);
 
 @immutable
-class LockState {
-  const LockState({
+class AppLockState {
+  const AppLockState({
     this.locked = false,
     this.failedAttempts = 0,
     this.lockedOutUntil,
@@ -28,7 +28,7 @@ class LockState {
 
   @override
   bool operator ==(Object other) =>
-      other is LockState &&
+      other is AppLockState &&
       other.locked == locked &&
       other.failedAttempts == failedAttempts &&
       other.lockedOutUntil == lockedOutUntil;
@@ -39,39 +39,64 @@ class LockState {
 
 /// Stanje zaklepa aplikacije. Zaklep ščiti samo vmesnik; podatki se nikoli
 /// ne brišejo.
-class LockController extends Notifier<LockState> {
+class LockController extends Notifier<AppLockState> {
   int _unguarded = 0;
+  AppLifecycleState? _lastLifecycle;
+
+  /// Prehod v ozadje je prišel med [runUnguarded] in ni zaklenil.
+  bool _suppressedBackground = false;
   bool _decided = false;
   bool _resetVerified = false;
 
   @override
-  LockState build() {
+  AppLockState build() {
     ref.listen<AsyncValue<UserSettings>>(settingsProvider, (_, next) {
       final s = next.value;
       if (s == null) return;
       if (!_decided) {
         _decided = true;
-        state = LockState(locked: s.lockEnabled);
-      } else if (!s.lockEnabled && state != const LockState()) {
-        state = const LockState();
+        state = AppLockState(locked: s.lockEnabled);
+      } else if (!s.lockEnabled && state != const AppLockState()) {
+        state = const AppLockState();
       }
     });
     final s = ref.read(settingsProvider).value;
-    if (s == null) return const LockState();
+    if (s == null) return const AppLockState();
     _decided = true;
-    return LockState(locked: s.lockEnabled);
+    return AppLockState(locked: s.lockEnabled);
   }
 
   bool get _lockEnabled =>
       ref.read(settingsProvider).value?.lockEnabled ?? false;
 
+  static bool _isBackground(AppLifecycleState? s) =>
+      s == AppLifecycleState.hidden || s == AppLifecycleState.paused;
+
   /// Ob prehodu v ozadje (`hidden`/`paused`) zaklene, če je zaklep vklopljen
   /// in ne teče [runUnguarded]. `inactive` ne zaklene.
+  ///
+  /// Prehod v ozadje med [runUnguarded] se zapomni: če se zaščiteni klic konča,
+  /// ko je aplikacija še v ozadju, ali če se aplikacija vrne (`resumed`) po
+  /// koncu zaščitenega klica, se zaklene.
   void onLifecycle(AppLifecycleState s) {
-    if (s != AppLifecycleState.hidden && s != AppLifecycleState.paused) return;
-    if (_unguarded > 0 || !_lockEnabled || state.locked) return;
+    _lastLifecycle = s;
+    if (_isBackground(s)) {
+      if (_unguarded > 0) {
+        _suppressedBackground = true;
+      } else {
+        _lock();
+      }
+    } else if (s == AppLifecycleState.resumed) {
+      final suppressed = _suppressedBackground;
+      _suppressedBackground = false;
+      if (suppressed && _unguarded == 0) _lock();
+    }
+  }
+
+  void _lock() {
+    if (!_lockEnabled || state.locked) return;
     _resetVerified = false;
-    state = LockState(
+    state = AppLockState(
       locked: true,
       failedAttempts: state.failedAttempts,
       lockedOutUntil: state.lockedOutUntil,
@@ -86,6 +111,13 @@ class LockController extends Notifier<LockState> {
       return await f();
     } finally {
       _unguarded--;
+      if (_unguarded == 0 &&
+          _suppressedBackground &&
+          _isBackground(_lastLifecycle) &&
+          ref.mounted) {
+        _suppressedBackground = false;
+        _lock();
+      }
     }
   }
 
@@ -98,16 +130,16 @@ class LockController extends Notifier<LockState> {
     final ok = await ref.read(pinStoreProvider).verify(pin);
     if (!ref.mounted) return ok;
     if (ok) {
-      state = const LockState();
+      state = const AppLockState();
       return true;
     }
     final failed = state.failedAttempts + 1;
     state = failed >= kMaxPinAttempts
-        ? LockState(
+        ? AppLockState(
             locked: state.locked,
             lockedOutUntil: clock.now().add(kPinLockout),
           )
-        : LockState(
+        : AppLockState(
             locked: state.locked,
             failedAttempts: failed,
             lockedOutUntil: state.lockedOutUntil,
@@ -130,8 +162,10 @@ class LockController extends Notifier<LockState> {
     final ok = await runUnguarded(
       () => auth.authenticate(reason: reason, biometricOnly: true),
     );
-    if (ok && ref.mounted) state = const LockState();
-    return ok;
+    // Če je aplikacija medtem v ozadju, ostane zaklenjena.
+    if (!ok || !ref.mounted || _isBackground(_lastLifecycle)) return false;
+    state = const AppLockState();
+    return true;
   }
 
   /// Za pozabljen PIN: preverjanje s kodo naprave (ali biometrijo). Ob uspehu
@@ -149,10 +183,10 @@ class LockController extends Notifier<LockState> {
   void completeReset() {
     if (!_resetVerified) return;
     _resetVerified = false;
-    state = const LockState();
+    state = const AppLockState();
   }
 }
 
-final lockControllerProvider = NotifierProvider<LockController, LockState>(
+final lockControllerProvider = NotifierProvider<LockController, AppLockState>(
   LockController.new,
 );

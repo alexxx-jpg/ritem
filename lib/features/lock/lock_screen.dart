@@ -25,6 +25,7 @@ class LockScreen extends ConsumerStatefulWidget {
 class _LockScreenState extends ConsumerState<LockScreen> {
   String _digits = '';
   bool _wrong = false;
+  bool _error = false;
   bool _busy = false;
   bool _bio = false;
   bool _prompted = false;
@@ -64,12 +65,26 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     _biometric();
   }
 
-  Future<void> _biometric() async {
+  /// Izvede [action] z zasedenim zaslonom; `_busy` se vedno ponastavi,
+  /// nepričakovana napaka pokaže splošno sporočilo.
+  Future<void> _guarded(Future<void> Function() action) async {
     if (_busy) return;
+    setState(() {
+      _busy = true;
+      _error = false;
+    });
+    try {
+      await action();
+    } catch (_) {
+      if (mounted) setState(() => _error = true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _biometric() {
     final reason = AppLocalizations.of(context)!.lockReason;
-    setState(() => _busy = true);
-    await _controller.unlockWithBiometrics(reason);
-    if (mounted) setState(() => _busy = false);
+    return _guarded(() => _controller.unlockWithBiometrics(reason));
   }
 
   void _digit(String d) {
@@ -77,6 +92,7 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     setState(() {
       _digits += d;
       _wrong = false;
+      _error = false;
     });
   }
 
@@ -88,17 +104,13 @@ class _LockScreenState extends ConsumerState<LockScreen> {
   Future<void> _submit() async {
     if (_busy || _digits.length < kPinMinLength) return;
     final pin = _digits;
-    setState(() {
-      _busy = true;
-      _digits = '';
+    setState(() => _digits = '');
+    await _guarded(() async {
+      final ok = await _controller.unlockWithPin(pin);
+      if (!mounted) return;
+      setState(() => _wrong = !ok);
+      if (!ok) _armLockoutTimer();
     });
-    final ok = await _controller.unlockWithPin(pin);
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      _wrong = !ok;
-    });
-    if (!ok) _armLockoutTimer();
   }
 
   /// Ob koncu zapore osveži besedilo.
@@ -116,11 +128,11 @@ class _LockScreenState extends ConsumerState<LockScreen> {
   Future<void> _forgot() async {
     final reason = AppLocalizations.of(context)!.lockResetReason;
     final controller = _controller;
-    setState(() => _busy = true);
-    final verified = await controller.verifyDeviceForReset(reason);
-    if (!mounted) return;
-    setState(() => _busy = false);
-    if (!verified) return;
+    var verified = false;
+    await _guarded(() async {
+      verified = await controller.verifyDeviceForReset(reason);
+    });
+    if (!verified || !mounted) return;
     final set = await showPinSetupSheet(context, ref, mustSet: true);
     if (set) controller.completeReset();
   }
@@ -136,6 +148,8 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     if (until != null && now.isBefore(until)) {
       final ms = until.difference(now).inMilliseconds;
       message = l.lockTooMany((ms + 999) ~/ 1000);
+    } else if (_error) {
+      message = l.errGeneric;
     } else if (_wrong) {
       message = l.lockWrongPin;
     } else {

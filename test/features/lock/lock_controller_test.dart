@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart' show AppLifecycleState;
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ritem/core/clock.dart';
@@ -22,7 +22,7 @@ void main() {
   late ProviderContainer container;
 
   LockController ctrl() => container.read(lockControllerProvider.notifier);
-  LockState state() => container.read(lockControllerProvider);
+  AppLockState state() => container.read(lockControllerProvider);
 
   Future<void> emit(UserSettings s) async {
     settings.add(s);
@@ -77,18 +77,92 @@ void main() {
     expect(state().locked, isTrue);
   });
 
-  test('runUnguarded suppresses locking while in progress', () async {
+  void lifecycle(List<AppLifecycleState> states) {
+    for (final s in states) {
+      ctrl().onLifecycle(s);
+    }
+  }
+
+  const away = [
+    AppLifecycleState.inactive,
+    AppLifecycleState.hidden,
+    AppLifecycleState.paused,
+  ];
+  const back = [
+    AppLifecycleState.hidden,
+    AppLifecycleState.inactive,
+    AppLifecycleState.resumed,
+  ];
+
+  test('runUnguarded: a round trip inside the guard stays unlocked', () async {
     await emit(_on);
     await ctrl().unlockWithPin('2580');
     final gate = Completer<void>();
     final run = ctrl().runUnguarded(() => gate.future);
-    ctrl().onLifecycle(AppLifecycleState.hidden);
-    ctrl().onLifecycle(AppLifecycleState.paused);
+    lifecycle([...away, ...back]);
     expect(state().locked, isFalse);
     gate.complete();
     await run;
-    ctrl().onLifecycle(AppLifecycleState.paused);
+    expect(state().locked, isFalse);
+
+    ctrl().onLifecycle(AppLifecycleState.inactive);
+    ctrl().onLifecycle(AppLifecycleState.hidden);
     expect(state().locked, isTrue);
+  });
+
+  test('guard ends while still in the background: locks', () async {
+    await emit(_on);
+    await ctrl().unlockWithPin('2580');
+    final gate = Completer<void>();
+    final run = ctrl().runUnguarded(() => gate.future);
+    lifecycle(away);
+    expect(state().locked, isFalse);
+    gate.complete();
+    await run;
+    expect(state().locked, isTrue);
+  });
+
+  test('resumed after the guard ended: locks', () async {
+    await emit(_on);
+    await ctrl().unlockWithPin('2580');
+    final gate = Completer<void>();
+    final run = ctrl().runUnguarded(() => gate.future);
+    lifecycle([...away, AppLifecycleState.hidden, AppLifecycleState.inactive]);
+    gate.complete();
+    await run;
+    expect(state().locked, isFalse);
+    ctrl().onLifecycle(AppLifecycleState.resumed);
+    expect(state().locked, isTrue);
+  });
+
+  test('biometric success while backgrounded does not unlock', () async {
+    await emit(_on.copyWith(biometricUnlock: true));
+    final gate = Completer<bool>();
+    final gated = _GatedAuth(gate.future);
+    final c = ProviderContainer(
+      overrides: [
+        settingsProvider.overrideWith(
+          (ref) => Stream.value(_on.copyWith(biometricUnlock: true)),
+        ),
+        clockProvider.overrideWithValue(clock),
+        pinStoreProvider.overrideWithValue(pins),
+        authenticatorProvider.overrideWithValue(gated),
+      ],
+    );
+    addTearDown(c.dispose);
+    c.listen(lockControllerProvider, (_, _) {});
+    await c.read(settingsProvider.future);
+    await Future<void>.delayed(Duration.zero);
+    final ctl = c.read(lockControllerProvider.notifier);
+    expect(c.read(lockControllerProvider).locked, isTrue);
+    final run = ctl.unlockWithBiometrics('r');
+    await Future<void>.delayed(Duration.zero);
+    for (final s in away) {
+      ctl.onLifecycle(s);
+    }
+    gate.complete(true);
+    expect(await run, isFalse);
+    expect(c.read(lockControllerProvider).locked, isTrue);
   });
 
   test('five wrong PINs lock out for 30 s by the clock', () async {
@@ -107,7 +181,7 @@ void main() {
 
     clock.time = clock.time.add(const Duration(seconds: 30));
     expect(await ctrl().unlockWithPin('2580'), isTrue);
-    expect(state(), const LockState());
+    expect(state(), const AppLockState());
   });
 
   test('biometrics only when enabled and available', () async {
@@ -151,4 +225,21 @@ void main() {
     await emit(_on.copyWith(lockEnabled: false));
     expect(state().locked, isFalse);
   });
+}
+
+class _GatedAuth implements Authenticator {
+  _GatedAuth(this.result);
+  final Future<bool> result;
+
+  @override
+  Future<bool> isDeviceSecure() async => true;
+
+  @override
+  Future<bool> canUseBiometrics() async => true;
+
+  @override
+  Future<bool> authenticate({
+    required String reason,
+    required bool biometricOnly,
+  }) => result;
 }

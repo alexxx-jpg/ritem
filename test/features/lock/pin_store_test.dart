@@ -63,5 +63,23 @@ void main() {
       expect(second, isNot(first));
       expect(await store.verify('2580'), isTrue);
     });
+
+    test('verify returns false when secure storage fails', () async {
+      final store = SecurePinStore(storage: _ThrowingStorage());
+      expect(await store.verify('2580'), isFalse);
+    });
   });
+}
+
+class _ThrowingStorage extends Fake implements FlutterSecureStorage {
+  @override
+  Future<String?> read({
+    required String key,
+    AppleOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    AppleOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async => throw StateError('keystore unavailable');
 }

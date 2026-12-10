@@ -47,21 +47,38 @@ class FakeReminderScheduler implements ReminderScheduler {
   }
 }
 
-/// Ponaredek shrambe PIN-a v pomnilniku.
+/// Ponaredek shrambe PIN-a v pomnilniku. Z [error] vsaka metoda vrže.
 class FakePinStore implements PinStore {
   String? pin;
+  Object? error;
+
+  void _check() {
+    if (error case final e?) throw e;
+  }
 
   @override
-  Future<bool> hasPin() async => pin != null;
+  Future<bool> hasPin() async {
+    _check();
+    return pin != null;
+  }
 
   @override
-  Future<void> setPin(String pin) async => this.pin = pin;
+  Future<void> setPin(String pin) async {
+    _check();
+    this.pin = pin;
+  }
 
   @override
-  Future<bool> verify(String pin) async => this.pin != null && this.pin == pin;
+  Future<bool> verify(String pin) async {
+    _check();
+    return this.pin != null && this.pin == pin;
+  }
 
   @override
-  Future<void> clear() async => pin = null;
+  Future<void> clear() async {
+    _check();
+    pin = null;
+  }
 }
 
 /// Ponaredek preverjanja na napravi. [calls] šteje klice `authenticate`.

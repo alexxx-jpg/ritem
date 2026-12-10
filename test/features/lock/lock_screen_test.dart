@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ritem/core/day.dart';
+import 'package:ritem/core/db/providers.dart';
 import 'package:ritem/core/model/log_category.dart';
 import 'package:ritem/core/model/period.dart';
 import 'package:ritem/core/model/user_settings.dart';
@@ -311,5 +312,61 @@ void main() {
     await enterPin(t, '2580');
     expect(t.takeException(), isNull);
     expect(find.byType(LockScreen), findsNothing);
+  });
+
+  testWidgets('storage failure shows an error and keeps the screen usable', (
+    t,
+  ) async {
+    final pins = _pin()..error = StateError('keystore unavailable');
+    final h = await pumpTestApp(t, settings: _locked, pins: pins);
+    await enterPin(t, '2580');
+    expect(find.text('Nekaj ni uspelo. Poskusi znova.'), findsOneWidget);
+    expect(find.byType(LockScreen), findsOneWidget);
+
+    for (final d in '2580'.split('')) {
+      await t.tap(find.byKey(Key('pin-$d')));
+      await t.pump();
+    }
+    expect(t.widget<InkWell>(find.byKey(const Key('pin-ok'))).onTap, isNotNull);
+    expect(
+      t.widget<TextButton>(find.byKey(const Key('pin-forgot'))).onPressed,
+      isNotNull,
+    );
+
+    pins.error = null;
+    await t.tap(find.byKey(const Key('pin-ok')));
+    await settle(t);
+    expect(find.byType(LockScreen), findsNothing);
+    expect(h.pins, same(pins));
+  });
+
+  testWidgets('content stays covered while settings are pending', (t) async {
+    final semantics = t.ensureSemantics();
+    final pending = StreamController<UserSettings>();
+    addTearDown(pending.close);
+    await pumpTestApp(
+      t,
+      settings: _locked,
+      overrides: (_) => [
+        settingsProvider.overrideWith((ref) => pending.stream),
+      ],
+    );
+    final excluded = t.widget<ExcludeSemantics>(
+      find
+          .descendant(
+            of: find.byType(LockGate),
+            matching: find.byType(ExcludeSemantics),
+          )
+          .first,
+    );
+    expect(excluded.excluding, isTrue);
+    expect(find.byType(LockScreen), findsNothing);
+    expect(find.semantics.byLabel(RegExp('Danes')), findsNothing);
+
+    pending.add(const UserSettings(onboardingDone: true));
+    await settle(t);
+    expect(find.byType(LockScreen), findsNothing);
+    expect(find.semantics.byLabel(RegExp('Danes')), findsWidgets);
+    semantics.dispose();
   });
 }

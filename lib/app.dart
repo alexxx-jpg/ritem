@@ -20,6 +20,11 @@ class RitemApp extends ConsumerWidget {
     final code = settings?.localeCode;
     return MaterialApp.router(
       routerConfig: ref.watch(routerProvider),
+      // LockGate je nad korenskim Navigatorjem, zato prekrije tudi liste in
+      // pogovore. Njegov WidgetsBindingObserver se registrira pred
+      // RootBackButtonDispatcher-jem usmerjevalnika (initState starša pred
+      // otrokom), zato med zaklepom prvi prestreže sistemski »nazaj«. Ne
+      // premikaj ga pod Router.
       builder: (context, child) => LockGate(child: child!),
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),

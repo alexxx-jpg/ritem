@@ -1,8 +1,9 @@
 import 'dart:convert';
+import 'dart:isolate';
 import 'dart:math';
-import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -37,6 +38,11 @@ Uint8List _pbkdf2(String pin, List<int> salt, int iterations) {
   }
   return out;
 }
+
+/// PBKDF2 z [SecurePinStore.iterations] ponovitvami v ločenem izolatu, da
+/// ne zadrži vmesnika.
+Future<Uint8List> _derive(String pin, List<int> salt) =>
+    Isolate.run(() => _pbkdf2(pin, salt, SecurePinStore.iterations));
 
 bool _constantTimeEquals(List<int> a, List<int> b) {
   var diff = a.length ^ b.length;
@@ -76,24 +82,29 @@ class SecurePinStore implements PinStore {
   @override
   Future<void> setPin(String pin) async {
     final salt = List<int>.generate(16, (_) => _random.nextInt(256));
-    final hash = _pbkdf2(pin, salt, iterations);
+    final hash = await _derive(pin, salt);
     await _storage.write(
       key: storageKey,
       value: '${base64.encode(salt)}:${base64.encode(hash)}',
     );
   }
 
+  /// Vsaka napaka (shramba, oblika vrednosti) vrne `false`.
   @override
   Future<bool> verify(String pin) async {
-    final v = await _storage.read(key: storageKey);
-    if (v == null) return false;
-    final parts = v.split(':');
-    if (parts.length != 2) return false;
     try {
+      final v = await _storage.read(key: storageKey);
+      if (v == null) return false;
+      final parts = v.split(':');
+      if (parts.length != 2) return false;
       final salt = base64.decode(parts[0]);
       final expected = base64.decode(parts[1]);
-      return _constantTimeEquals(_pbkdf2(pin, salt, iterations), expected);
-    } on FormatException {
+      return _constantTimeEquals(await _derive(pin, salt), expected);
+    } catch (e) {
+      // Samo tip napake: nikoli PIN ali hash.
+      if (kDebugMode) {
+        debugPrint('SecurePinStore.verify failed: ${e.runtimeType}');
+      }
       return false;
     }
   }

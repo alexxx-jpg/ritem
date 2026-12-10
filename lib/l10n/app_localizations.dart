@@ -1459,6 +1459,120 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Vpiši trenutni PIN'**
   String get lockEnterCurrent;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In sl, this message translates to:
+  /// **'Različica {version}'**
+  String aboutVersion(String version);
+
+  /// No description provided for @aboutDisclaimerTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Izjava'**
+  String get aboutDisclaimerTitle;
+
+  /// No description provided for @aboutDisclaimer.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ritem je orodje za samospremljanje, ne medicinski pripomoček. Napovedi in ocene so izračunane iz tvojih vnosov in so lahko netočne.'**
+  String get aboutDisclaimer;
+
+  /// No description provided for @aboutPrivacyTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Zasebnost'**
+  String get aboutPrivacyTitle;
+
+  /// No description provided for @aboutPrivacy.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ritem ne zbira ničesar. Brez računa, brez oglasov, brez analitike. Podatki so šifrirani in shranjeni samo na tem telefonu.'**
+  String get aboutPrivacy;
+
+  /// No description provided for @aboutLicenses.
+  ///
+  /// In sl, this message translates to:
+  /// **'Licence'**
+  String get aboutLicenses;
+
+  /// No description provided for @infoCycleTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Cikel'**
+  String get infoCycleTitle;
+
+  /// No description provided for @infoCycleBody.
+  ///
+  /// In sl, this message translates to:
+  /// **'Cikel se šteje od prvega dne menstruacije do dneva pred naslednjo. Pri odraslih je pogosto dolg od 21 do 35 dni in se lahko od meseca do meseca nekoliko razlikuje.'**
+  String get infoCycleBody;
+
+  /// No description provided for @infoMenstruationTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Menstruacija'**
+  String get infoMenstruationTitle;
+
+  /// No description provided for @infoMenstruationBody.
+  ///
+  /// In sl, this message translates to:
+  /// **'Običajno traja od 2 do 7 dni. Prvi dnevi so pogosto najmočnejši.'**
+  String get infoMenstruationBody;
+
+  /// No description provided for @infoFollicularTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Folikularna faza'**
+  String get infoFollicularTitle;
+
+  /// No description provided for @infoFollicularBody.
+  ///
+  /// In sl, this message translates to:
+  /// **'Od prvega dne menstruacije do ovulacije. Njena dolžina se med cikli najbolj spreminja.'**
+  String get infoFollicularBody;
+
+  /// No description provided for @infoOvulationTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ovulacija (ocena)'**
+  String get infoOvulationTitle;
+
+  /// No description provided for @infoOvulationBody.
+  ///
+  /// In sl, this message translates to:
+  /// **'Jajčece se sprosti približno 12 do 16 dni pred naslednjo menstruacijo. Ritem ta dan samo oceni iz datumov tvojih menstruacij. Ocena plodnih dni ni metoda preprečevanja nosečnosti.'**
+  String get infoOvulationBody;
+
+  /// No description provided for @infoLutealTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Lutealna faza'**
+  String get infoLutealTitle;
+
+  /// No description provided for @infoLutealBody.
+  ///
+  /// In sl, this message translates to:
+  /// **'Od ovulacije do naslednje menstruacije, običajno okoli 14 dni.'**
+  String get infoLutealBody;
+
+  /// No description provided for @infoDoctorTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Kdaj se posvetovati z zdravnikom'**
+  String get infoDoctorTitle;
+
+  /// No description provided for @infoDoctorBody.
+  ///
+  /// In sl, this message translates to:
+  /// **'Pogovor z zdravnikom ali ginekologom je smiseln, če menstruacije ni več kot tri mesece in nisi noseča, če je krvavitev zelo močna ali traja več kot sedem dni, če krvaviš med menstruacijami ali po spolnem odnosu, če te bolečine ovirajo pri vsakdanjih opravilih, če se tvoj cikel nenadoma opazno spremeni ali če krvaviš po menopavzi. Ob nenadni zelo hudi bolečini poišči pomoč takoj.'**
+  String get infoDoctorBody;
+
+  /// No description provided for @infoSources.
+  ///
+  /// In sl, this message translates to:
+  /// **'Viri: NIJZ, ACOG, NHS. Splošne informacije ne nadomestijo nasveta zdravnika.'**
+  String get infoSources;
 }
 
 class _AppLocalizationsDelegate

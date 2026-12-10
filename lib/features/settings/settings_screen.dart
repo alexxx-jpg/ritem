@@ -14,9 +14,6 @@ import 'update_settings.dart';
 import 'widgets/settings_tile.dart';
 
 /// Nastavitve: razdelki z vrsticami; videz in jezik se izbereta v spodnjem listu.
-///
-/// Vrstici za informacije in o aplikaciji nimata `onTap`,
-/// dokler ustrezne naloge ne dodajo poti.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -106,8 +103,16 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           SettingsSectionTitle(l.settingsSectionMore),
-          SettingsTile(key: const Key('set-info'), title: l.settingsInfo),
-          SettingsTile(key: const Key('set-about'), title: l.settingsAbout),
+          SettingsTile(
+            key: const Key('set-info'),
+            title: l.settingsInfo,
+            onTap: () => context.go('/settings/info'),
+          ),
+          SettingsTile(
+            key: const Key('set-about'),
+            title: l.settingsAbout,
+            onTap: () => context.go('/settings/about'),
+          ),
         ],
       );
     }

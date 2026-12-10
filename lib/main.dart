@@ -7,10 +7,12 @@ import 'app.dart';
 import 'core/db/database.dart';
 import 'core/db/open_database.dart';
 import 'core/db/providers.dart';
+import 'core/licenses.dart';
 import 'startup_error_app.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerNativeLicenses();
   await initializeDateFormatting('sl');
   await initializeDateFormatting('en');
   runApp(await buildRoot(openEncryptedDatabase));

@@ -775,4 +775,72 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get lockEnterCurrent => 'Vpiši trenutni PIN';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Različica $version';
+  }
+
+  @override
+  String get aboutDisclaimerTitle => 'Izjava';
+
+  @override
+  String get aboutDisclaimer =>
+      'Ritem je orodje za samospremljanje, ne medicinski pripomoček. Napovedi in ocene so izračunane iz tvojih vnosov in so lahko netočne.';
+
+  @override
+  String get aboutPrivacyTitle => 'Zasebnost';
+
+  @override
+  String get aboutPrivacy =>
+      'Ritem ne zbira ničesar. Brez računa, brez oglasov, brez analitike. Podatki so šifrirani in shranjeni samo na tem telefonu.';
+
+  @override
+  String get aboutLicenses => 'Licence';
+
+  @override
+  String get infoCycleTitle => 'Cikel';
+
+  @override
+  String get infoCycleBody =>
+      'Cikel se šteje od prvega dne menstruacije do dneva pred naslednjo. Pri odraslih je pogosto dolg od 21 do 35 dni in se lahko od meseca do meseca nekoliko razlikuje.';
+
+  @override
+  String get infoMenstruationTitle => 'Menstruacija';
+
+  @override
+  String get infoMenstruationBody =>
+      'Običajno traja od 2 do 7 dni. Prvi dnevi so pogosto najmočnejši.';
+
+  @override
+  String get infoFollicularTitle => 'Folikularna faza';
+
+  @override
+  String get infoFollicularBody =>
+      'Od prvega dne menstruacije do ovulacije. Njena dolžina se med cikli najbolj spreminja.';
+
+  @override
+  String get infoOvulationTitle => 'Ovulacija (ocena)';
+
+  @override
+  String get infoOvulationBody =>
+      'Jajčece se sprosti približno 12 do 16 dni pred naslednjo menstruacijo. Ritem ta dan samo oceni iz datumov tvojih menstruacij. Ocena plodnih dni ni metoda preprečevanja nosečnosti.';
+
+  @override
+  String get infoLutealTitle => 'Lutealna faza';
+
+  @override
+  String get infoLutealBody =>
+      'Od ovulacije do naslednje menstruacije, običajno okoli 14 dni.';
+
+  @override
+  String get infoDoctorTitle => 'Kdaj se posvetovati z zdravnikom';
+
+  @override
+  String get infoDoctorBody =>
+      'Pogovor z zdravnikom ali ginekologom je smiseln, če menstruacije ni več kot tri mesece in nisi noseča, če je krvavitev zelo močna ali traja več kot sedem dni, če krvaviš med menstruacijami ali po spolnem odnosu, če te bolečine ovirajo pri vsakdanjih opravilih, če se tvoj cikel nenadoma opazno spremeni ali če krvaviš po menopavzi. Ob nenadni zelo hudi bolečini poišči pomoč takoj.';
+
+  @override
+  String get infoSources =>
+      'Viri: NIJZ, ACOG, NHS. Splošne informacije ne nadomestijo nasveta zdravnika.';
 }

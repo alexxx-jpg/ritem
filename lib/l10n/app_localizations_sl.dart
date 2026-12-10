@@ -506,4 +506,16 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get calToday => 'danes';
+
+  @override
+  String get calEditPeriods => 'Uredi menstruacije';
+
+  @override
+  String get calEditHint => 'Tapni dneve menstruacije. Shrani, ko končaš.';
+
+  @override
+  String get save => 'Shrani';
+
+  @override
+  String get cancel => 'Prekliči';
 }

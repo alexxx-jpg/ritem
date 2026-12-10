@@ -979,6 +979,30 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'danes'**
   String get calToday;
+
+  /// No description provided for @calEditPeriods.
+  ///
+  /// In sl, this message translates to:
+  /// **'Uredi menstruacije'**
+  String get calEditPeriods;
+
+  /// No description provided for @calEditHint.
+  ///
+  /// In sl, this message translates to:
+  /// **'Tapni dneve menstruacije. Shrani, ko končaš.'**
+  String get calEditHint;
+
+  /// No description provided for @save.
+  ///
+  /// In sl, this message translates to:
+  /// **'Shrani'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In sl, this message translates to:
+  /// **'Prekliči'**
+  String get cancel;
 }
 
 class _AppLocalizationsDelegate

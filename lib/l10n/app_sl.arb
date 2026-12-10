@@ -219,5 +219,9 @@
   "calLegendOvulation": "Ocena ovulacije",
   "calLegendEntries": "Zapis",
   "calLegendSex": "Spolni odnos",
-  "calToday": "danes"
+  "calToday": "danes",
+  "calEditPeriods": "Uredi menstruacije",
+  "calEditHint": "Tapni dneve menstruacije. Shrani, ko končaš.",
+  "save": "Shrani",
+  "cancel": "Prekliči"
 }

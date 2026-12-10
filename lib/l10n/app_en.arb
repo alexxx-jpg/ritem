@@ -146,5 +146,9 @@
   "calLegendOvulation": "Ovulation (estimate)",
   "calLegendEntries": "Entry",
   "calLegendSex": "Sex",
-  "calToday": "today"
+  "calToday": "today",
+  "calEditPeriods": "Edit periods",
+  "calEditHint": "Tap your period days. Save when you're done.",
+  "save": "Save",
+  "cancel": "Cancel"
 }

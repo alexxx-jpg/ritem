@@ -1,6 +1,8 @@
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ritem/core/day.dart';
+import 'package:ritem/core/db/database.dart';
 import 'package:ritem/core/model/enums.dart';
 import 'package:ritem/core/model/period.dart';
 import 'package:ritem/core/model/user_settings.dart';
@@ -19,11 +21,13 @@ Future<TestHarness> openCalendar(
   WidgetTester t, {
   UserSettings? settings,
   List<Period> periods = const [],
+  List<Override> Function(AppDatabase db)? overrides,
 }) async {
   final h = await pumpTestApp(
     t,
     settings: settings ?? done.copyWith(regularity: Regularity.mostly),
     periods: periods,
+    overrides: overrides,
   );
   await t.tap(find.text('Koledar'));
   await settle(t);

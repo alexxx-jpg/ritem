@@ -31,7 +31,7 @@ class CalendarDayCell extends StatelessWidget {
   /// Način urejanja menstruacij: namesto napovedi kaže izbirnik.
   final bool editing;
 
-  /// Ali je dan izbran v načinu urejanja.
+  /// Ali je dan izbran v načinu urejanja (poln `accent` s kljukico).
   final bool selected;
 
   static const _fontSize = 14.0;
@@ -132,15 +132,26 @@ class CalendarDayCell extends StatelessWidget {
                             padding: const EdgeInsets.all(2),
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
-                              child: Text(
-                                '${day.day}',
-                                style: TextStyle(
-                                  fontSize: _fontSize,
-                                  fontWeight: isToday
-                                      ? FontWeight.w700
-                                      : FontWeight.w400,
-                                  color: numberColor,
-                                ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    '${day.day}',
+                                    style: TextStyle(
+                                      fontSize: _fontSize,
+                                      fontWeight: isToday
+                                          ? FontWeight.w700
+                                          : FontWeight.w400,
+                                      color: numberColor,
+                                    ),
+                                  ),
+                                  if (selectable && selected)
+                                    Icon(
+                                      Icons.check,
+                                      size: 11,
+                                      color: c.onAccent,
+                                    ),
+                                ],
                               ),
                             ),
                           ),

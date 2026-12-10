@@ -500,4 +500,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calToday => 'today';
+
+  @override
+  String get calEditPeriods => 'Edit periods';
+
+  @override
+  String get calEditHint => 'Tap your period days. Save when you\'re done.';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
 }

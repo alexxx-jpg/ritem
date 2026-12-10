@@ -28,6 +28,15 @@ class SettingsRepository {
   static const _theme = 'theme';
   static const _localeCode = 'localeCode';
   static const _fertileDisclaimerSeen = 'fertileDisclaimerSeen';
+  static const _periodReminderDays = 'periodReminderDays';
+  static const _periodReminderMinutes = 'periodReminderMinutes';
+  static const _dailyReminder = 'dailyReminder';
+  static const _dailyReminderMinutes = 'dailyReminderMinutes';
+  static const _pillReminder = 'pillReminder';
+  static const _pillReminderMinutes = 'pillReminderMinutes';
+  static const _descriptiveReminders = 'descriptiveReminders';
+  static const _lockEnabled = 'lockEnabled';
+  static const _biometricUnlock = 'biometricUnlock';
 
   static const _allKeys = [
     _name,
@@ -43,6 +52,15 @@ class SettingsRepository {
     _theme,
     _localeCode,
     _fertileDisclaimerSeen,
+    _periodReminderDays,
+    _periodReminderMinutes,
+    _dailyReminder,
+    _dailyReminderMinutes,
+    _pillReminder,
+    _pillReminderMinutes,
+    _descriptiveReminders,
+    _lockEnabled,
+    _biometricUnlock,
   ];
 
   Stream<UserSettings> watch() =>
@@ -70,6 +88,15 @@ class SettingsRepository {
       _theme: s.theme.name,
       _localeCode: s.localeCode,
       _fertileDisclaimerSeen: '${s.fertileDisclaimerSeen}',
+      _periodReminderDays: '${s.periodReminderDays}',
+      _periodReminderMinutes: '${s.periodReminderMinutes}',
+      _dailyReminder: '${s.dailyReminder}',
+      _dailyReminderMinutes: '${s.dailyReminderMinutes}',
+      _pillReminder: '${s.pillReminder}',
+      _pillReminderMinutes: '${s.pillReminderMinutes}',
+      _descriptiveReminders: '${s.descriptiveReminders}',
+      _lockEnabled: '${s.lockEnabled}',
+      _biometricUnlock: '${s.biometricUnlock}',
     };
     return _db.transaction(() async {
       final toDelete = [
@@ -148,6 +175,38 @@ class SettingsRepository {
         _fertileDisclaimerSeen,
         d.fertileDisclaimerSeen,
       ),
+      periodReminderDays: intOr(
+        _periodReminderDays,
+        d.periodReminderDays,
+        1,
+        7,
+      ),
+      periodReminderMinutes: intOr(
+        _periodReminderMinutes,
+        d.periodReminderMinutes,
+        0,
+        1439,
+      ),
+      dailyReminder: boolOr(_dailyReminder, d.dailyReminder),
+      dailyReminderMinutes: intOr(
+        _dailyReminderMinutes,
+        d.dailyReminderMinutes,
+        0,
+        1439,
+      ),
+      pillReminder: boolOr(_pillReminder, d.pillReminder),
+      pillReminderMinutes: intOr(
+        _pillReminderMinutes,
+        d.pillReminderMinutes,
+        0,
+        1439,
+      ),
+      descriptiveReminders: boolOr(
+        _descriptiveReminders,
+        d.descriptiveReminders,
+      ),
+      lockEnabled: boolOr(_lockEnabled, d.lockEnabled),
+      biometricUnlock: boolOr(_biometricUnlock, d.biometricUnlock),
     );
   }
 }

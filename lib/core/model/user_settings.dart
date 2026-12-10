@@ -25,8 +25,21 @@ class UserSettings {
     this.theme = ThemePref.dark,
     this.localeCode,
     this.fertileDisclaimerSeen = false,
+    this.periodReminderDays = 2,
+    this.periodReminderMinutes = 540,
+    this.dailyReminder = false,
+    this.dailyReminderMinutes = 1200,
+    this.pillReminder = false,
+    this.pillReminderMinutes = 1260,
+    this.descriptiveReminders = false,
+    this.lockEnabled = false,
+    this.biometricUnlock = false,
   }) : assert(cycleLength >= 15 && cycleLength <= 90),
-       assert(periodLength >= 1 && periodLength <= 14);
+       assert(periodLength >= 1 && periodLength <= 14),
+       assert(periodReminderDays >= 1 && periodReminderDays <= 7),
+       assert(periodReminderMinutes >= 0 && periodReminderMinutes <= 1439),
+       assert(dailyReminderMinutes >= 0 && dailyReminderMinutes <= 1439),
+       assert(pillReminderMinutes >= 0 && pillReminderMinutes <= 1439);
 
   final String? name;
   final LifeMode mode;
@@ -41,6 +54,15 @@ class UserSettings {
   final ThemePref theme;
   final String? localeCode;
   final bool fertileDisclaimerSeen;
+  final int periodReminderDays;
+  final int periodReminderMinutes;
+  final bool dailyReminder;
+  final int dailyReminderMinutes;
+  final bool pillReminder;
+  final int pillReminderMinutes;
+  final bool descriptiveReminders;
+  final bool lockEnabled;
+  final bool biometricUnlock;
 
   /// For nullable fields (`name`, `birthDate`, `localeCode`), omitting the
   /// argument keeps the current value; passing `null` clears it.
@@ -58,6 +80,15 @@ class UserSettings {
     ThemePref? theme,
     Object? localeCode = _unset,
     bool? fertileDisclaimerSeen,
+    int? periodReminderDays,
+    int? periodReminderMinutes,
+    bool? dailyReminder,
+    int? dailyReminderMinutes,
+    bool? pillReminder,
+    int? pillReminderMinutes,
+    bool? descriptiveReminders,
+    bool? lockEnabled,
+    bool? biometricUnlock,
   }) => UserSettings(
     name: identical(name, _unset) ? this.name : name as String?,
     mode: mode ?? this.mode,
@@ -76,6 +107,15 @@ class UserSettings {
         ? this.localeCode
         : localeCode as String?,
     fertileDisclaimerSeen: fertileDisclaimerSeen ?? this.fertileDisclaimerSeen,
+    periodReminderDays: periodReminderDays ?? this.periodReminderDays,
+    periodReminderMinutes: periodReminderMinutes ?? this.periodReminderMinutes,
+    dailyReminder: dailyReminder ?? this.dailyReminder,
+    dailyReminderMinutes: dailyReminderMinutes ?? this.dailyReminderMinutes,
+    pillReminder: pillReminder ?? this.pillReminder,
+    pillReminderMinutes: pillReminderMinutes ?? this.pillReminderMinutes,
+    descriptiveReminders: descriptiveReminders ?? this.descriptiveReminders,
+    lockEnabled: lockEnabled ?? this.lockEnabled,
+    biometricUnlock: biometricUnlock ?? this.biometricUnlock,
   );
 
   @override
@@ -93,10 +133,19 @@ class UserSettings {
       other.periodReminder == periodReminder &&
       other.theme == theme &&
       other.localeCode == localeCode &&
-      other.fertileDisclaimerSeen == fertileDisclaimerSeen;
+      other.fertileDisclaimerSeen == fertileDisclaimerSeen &&
+      other.periodReminderDays == periodReminderDays &&
+      other.periodReminderMinutes == periodReminderMinutes &&
+      other.dailyReminder == dailyReminder &&
+      other.dailyReminderMinutes == dailyReminderMinutes &&
+      other.pillReminder == pillReminder &&
+      other.pillReminderMinutes == pillReminderMinutes &&
+      other.descriptiveReminders == descriptiveReminders &&
+      other.lockEnabled == lockEnabled &&
+      other.biometricUnlock == biometricUnlock;
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     name,
     mode,
     cycleLength,
@@ -111,5 +160,14 @@ class UserSettings {
     theme,
     localeCode,
     fertileDisclaimerSeen,
-  );
+    periodReminderDays,
+    periodReminderMinutes,
+    dailyReminder,
+    dailyReminderMinutes,
+    pillReminder,
+    pillReminderMinutes,
+    descriptiveReminders,
+    lockEnabled,
+    biometricUnlock,
+  ]);
 }

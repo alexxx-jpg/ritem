@@ -97,4 +97,29 @@ void main() {
     expect(map.containsKey('name'), isFalse);
     expect(map['mode'], 'tracking');
   });
+
+  test('reminder and lock fields round trip', () async {
+    const s = UserSettings(
+      periodReminderDays: 7,
+      periodReminderMinutes: 0,
+      dailyReminder: true,
+      dailyReminderMinutes: 1439,
+      pillReminder: true,
+      pillReminderMinutes: 600,
+      descriptiveReminders: true,
+      lockEnabled: true,
+      biometricUnlock: true,
+    );
+    await settings.save(s);
+    expect(await settings.load(), s);
+  });
+
+  test('bad reminder values fall back to defaults', () async {
+    await putPref('periodReminderDays', '9');
+    await putPref('periodReminderMinutes', '2000');
+    await putPref('dailyReminderMinutes', 'abc');
+    await putPref('pillReminderMinutes', '-1');
+    await putPref('dailyReminder', 'maybe');
+    expect(await settings.load(), const UserSettings());
+  });
 }

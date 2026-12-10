@@ -4,6 +4,7 @@ Datum preverjanja: 2026-12-10. Naprave: iOS simulator »iPhone 18 Pro« (20BF236
 
 ## Samodejno preverjeno
 
+- [x] Ponovljeno po popravkih končnega pregleda (commit d59ff31): integracijski test zelen na obeh napravah, `check_privacy.sh` (polna release gradnja) → »Privacy check OK«.
 - [x] Integracijski test šifriranja in izključitve iz varnostne kopije: `flutter test integration_test/device_checks_test.dart -d 20BF236F-F9D2-4D92-A35F-42836FE7ACBD` → All tests passed (iOS, vključno z `isExcluded` == true); `-d emulator-5554` → All tests passed (Android).
 - [x] `bash tool/check_privacy.sh` → »Privacy check OK« (release merged manifest brez `INTERNET`).
 - [x] Android: `adb shell bmgr backupnow si.ritem.ritem` → »Package si.ritem.ritem with result: Backup is not allowed« (varnostna kopija podatkov aplikacije ni dovoljena).
@@ -11,7 +12,7 @@ Datum preverjanja: 2026-12-10. Naprave: iOS simulator »iPhone 18 Pro« (20BF236
 
 ## Odprta opomba
 
-- Debug APK, zagnan z `adb shell monkey` v emulatorju, je ostal na Flutter splash zaslonu (brez Dart izpisa v logcatu); release APK deluje. Ni raziskano.
+- Debug APK, zagnan z `adb shell monkey` v emulatorju, je ostal na Flutter splash zaslonu. **Raziskano:** ni napaka. Prvi zagon debug (JIT) gradnje po namestitvi traja na emulatorju ~20–25 s (ustvarjanje ključa, prevajanje); posnetek pri 15 s je bil prezgoden. Drugi hladni zagon pokaže čarovnika v ~6 s, `flutter run -d emulator-5554` brez napak v logcatu.
 
 ## Ročno – za uporabnico
 

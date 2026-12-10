@@ -46,12 +46,15 @@ class CategoryChip extends StatelessWidget {
                     Icon(Icons.check, size: 18, color: fg),
                     const SizedBox(width: 6),
                   ],
-                  Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: fg,
+                  // Pri velikem besedilu se dolga oznaka prelomi.
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: fg,
+                      ),
                     ),
                   ),
                 ],

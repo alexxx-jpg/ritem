@@ -3,11 +3,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/model/enums.dart';
 import '../../../core/theme/colors.dart';
+import '../../../core/widgets/option_row.dart';
+import '../../../core/widgets/stepper_row.dart';
 import '../../../l10n/app_localizations.dart';
 import '../onboarding_controller.dart';
-import '../../../core/widgets/option_row.dart';
 import '../widgets/step_header.dart';
-import '../../../core/widgets/stepper_row.dart';
 
 /// Korak 5: dolžini menstruacije in cikla ter rednost.
 class CycleStep extends ConsumerWidget {

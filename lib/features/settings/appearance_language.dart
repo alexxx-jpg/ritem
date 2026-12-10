@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/colors.dart';
-import '../../l10n/app_localizations.dart';
-import '../../core/widgets/option_row.dart';
 import '../../core/model/enums.dart';
+import '../../core/theme/colors.dart';
+import '../../core/widgets/option_row.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Spodnji list z izbirami (`OptionRow`); ob izbiri se list zapre.
 Future<void> showChoiceSheet<T>(

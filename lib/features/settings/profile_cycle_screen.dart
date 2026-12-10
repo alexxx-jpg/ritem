@@ -1,10 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock.dart';
 import '../../core/day.dart';
 import '../../core/db/providers.dart';
-import '../../core/db/settings_repository.dart';
+import '../../core/db/settings_editor.dart';
 import '../../core/model/enums.dart';
 import '../../core/model/log_category.dart';
 import '../../core/model/user_settings.dart';
@@ -18,6 +19,7 @@ import '../onboarding/onboarding_controller.dart'
 import '../onboarding/steps/mode_step.dart' show modeLabel;
 import '../onboarding/widgets/month_calendar.dart';
 import 'appearance_language.dart';
+import 'update_settings.dart';
 import 'widgets/settings_tile.dart';
 
 /// Kategorije po menjavi načina: obstoječim se dodajo privzete za [mode];
@@ -47,68 +49,48 @@ class ProfileCycleScreen extends ConsumerStatefulWidget {
 }
 
 class _ProfileCycleScreenState extends ConsumerState<ProfileCycleScreen> {
-  late final SettingsRepository _repo;
+  // Urejevalnik se prebere v `initState`, ker `ref` v `dispose` ni uporaben.
+  late final SettingsEditor _editor;
   late final TextEditingController _name = TextEditingController(
     text: ref.read(settingsProvider).value?.name ?? '',
   );
   final FocusNode _nameFocus = FocusNode();
 
-  /// Zadnje znane nastavitve (iz toka ali iz lastnega shranjevanja), da
-  /// zaporedne spremembe ne povozijo ena druge.
-  UserSettings? _latest;
-
   @override
   void initState() {
     super.initState();
-    // Repozitorij se prebere zdaj, ker `ref` v `dispose` ni več uporaben.
-    _repo = ref.read(settingsRepositoryProvider);
-    _latest = ref.read(settingsProvider).value;
+    _editor = ref.read(settingsEditorProvider);
     _nameFocus.addListener(_onFocusChange);
   }
 
   void _onFocusChange() {
-    if (!_nameFocus.hasFocus) _saveName();
+    if (!_nameFocus.hasFocus) _update((s) => s);
   }
 
   @override
   void dispose() {
     _nameFocus.removeListener(_onFocusChange);
-    _saveName();
+    _editor.update(_withName).catchError((Object e) {
+      if (kDebugMode) debugPrint('Saving the name failed: $e');
+    });
     _nameFocus.dispose();
     _name.dispose();
     super.dispose();
   }
 
-  /// Osnova za shranjevanje: zadnje nastavitve z morebitnim neshranjenim imenom.
-  UserSettings? get _base => _latest?.copyWith(name: normalizeName(_name.text));
+  /// Polje imena je vir resnice na tem zaslonu, zato vsaka sprememba nosi
+  /// tudi (morebiti še neshranjeno) ime.
+  UserSettings _withName(UserSettings s) =>
+      s.copyWith(name: normalizeName(_name.text));
 
-  void _saveName() {
-    final latest = _latest;
-    final base = _base;
-    if (latest == null || base == null || base.name == latest.name) return;
-    _write(base);
-  }
-
-  void _save(UserSettings Function(UserSettings s) change) {
-    final base = _base;
-    if (base == null) return;
-    _write(change(base));
-  }
-
-  void _write(UserSettings next) {
-    _latest = next;
-    _repo.save(next);
-  }
+  Future<void> _update(UserSettings Function(UserSettings s) change) =>
+      updateSettings(context, _editor, (s) => change(_withName(s)));
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final c = Theme.of(context).extension<RitemColors>()!;
     final s = ref.watch(settingsProvider).value;
-    ref.listen(settingsProvider, (_, next) {
-      final v = next.value;
-      if (v != null) _latest = v;
-    });
 
     final Widget body;
     if (s == null) {
@@ -129,15 +111,14 @@ class _ProfileCycleScreenState extends ConsumerState<ProfileCycleScreen> {
               title: l.settingsMode,
               options: [for (final m in LifeMode.values) (m, modeLabel(l, m))],
               selected: s.mode,
-              onSelected: (m) {
-                if (m == s.mode) return;
-                _save(
-                  (b) => b.copyWith(
-                    mode: m,
-                    categories: categoriesAfterModeChange(b.categories, m),
-                  ),
-                );
-              },
+              onSelected: (m) => _update(
+                (b) => b.mode == m
+                    ? b
+                    : b.copyWith(
+                        mode: m,
+                        categories: categoriesAfterModeChange(b.categories, m),
+                      ),
+              ),
             ),
           ),
           if (s.mode == LifeMode.postpartum)
@@ -161,7 +142,15 @@ class _ProfileCycleScreenState extends ConsumerState<ProfileCycleScreen> {
             min: kMinPeriodLength,
             max: kMaxPeriodLength,
             format: l.daysCount,
-            onChanged: (v) => _save((b) => b.copyWith(periodLength: v)),
+            // Razlika glede na prikazano vrednost, da se hitri dotiki seštejejo.
+            onChanged: (v) => _update(
+              (b) => b.copyWith(
+                periodLength: (b.periodLength + v - s.periodLength).clamp(
+                  kMinPeriodLength,
+                  kMaxPeriodLength,
+                ),
+              ),
+            ),
           ),
           const SizedBox(height: 10),
           StepperRow(
@@ -171,7 +160,14 @@ class _ProfileCycleScreenState extends ConsumerState<ProfileCycleScreen> {
             min: kMinCycleLength,
             max: kMaxCycleLength,
             format: l.daysCount,
-            onChanged: (v) => _save((b) => b.copyWith(cycleLength: v)),
+            onChanged: (v) => _update(
+              (b) => b.copyWith(
+                cycleLength: (b.cycleLength + v - s.cycleLength).clamp(
+                  kMinCycleLength,
+                  kMaxCycleLength,
+                ),
+              ),
+            ),
           ),
           const SizedBox(height: 20),
           _label(c, l.obRegularQuestion),
@@ -183,7 +179,7 @@ class _ProfileCycleScreenState extends ConsumerState<ProfileCycleScreen> {
             OptionRow(
               label: label,
               selected: s.regularity == r,
-              onTap: () => _save((b) => b.copyWith(regularity: r)),
+              onTap: () => _update((b) => b.copyWith(regularity: r)),
             ),
             const SizedBox(height: 10),
           ],
@@ -232,7 +228,7 @@ class _ProfileCycleScreenState extends ConsumerState<ProfileCycleScreen> {
         enabledBorder: border(c.border),
         focusedBorder: border(c.accent),
       ),
-      onSubmitted: (_) => _saveName(),
+      onSubmitted: (_) => _update((s) => s),
     );
   }
 
@@ -245,7 +241,7 @@ class _ProfileCycleScreenState extends ConsumerState<ProfileCycleScreen> {
       child: SwitchListTile(
         key: const Key('set-predictions'),
         value: on,
-        onChanged: (v) => _save((b) => b.copyWith(showPredictions: v)),
+        onChanged: (v) => _update((b) => b.copyWith(showPredictions: v)),
         shape: RoundedRectangleBorder(borderRadius: radius),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         activeThumbColor: c.onAccent,
@@ -308,7 +304,7 @@ class _ProfileCycleScreenState extends ConsumerState<ProfileCycleScreen> {
                 start: current,
                 onTap: (d) {
                   Navigator.of(sheetContext).pop();
-                  _save((b) => b.copyWith(birthDate: d));
+                  _update((b) => b.copyWith(birthDate: d));
                 },
               ),
               if (current != null) ...[
@@ -316,7 +312,7 @@ class _ProfileCycleScreenState extends ConsumerState<ProfileCycleScreen> {
                 TextButton(
                   onPressed: () {
                     Navigator.of(sheetContext).pop();
-                    _save((b) => b.copyWith(birthDate: null));
+                    _update((b) => b.copyWith(birthDate: null));
                   },
                   style: TextButton.styleFrom(
                     foregroundColor: c.accentText,

@@ -3,12 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/db/providers.dart';
+import '../../core/db/settings_editor.dart';
 import '../../core/model/enums.dart';
 import '../../core/model/user_settings.dart';
 import '../../core/theme/colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../onboarding/steps/mode_step.dart' show modeLabel;
 import 'appearance_language.dart';
+import 'update_settings.dart';
 import 'widgets/settings_tile.dart';
 
 /// Nastavitve: razdelki z vrsticami; videz in jezik se izbereta v spodnjem listu.
@@ -23,8 +25,8 @@ class SettingsScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context)!;
     final c = Theme.of(context).extension<RitemColors>()!;
     final s = ref.watch(settingsProvider).value;
-    Future<void> save(UserSettings next) =>
-        ref.read(settingsRepositoryProvider).save(next);
+    Future<void> update(UserSettings Function(UserSettings s) change) =>
+        updateSettings(context, ref.read(settingsEditorProvider), change);
 
     final Widget body;
     if (s == null) {
@@ -75,7 +77,7 @@ class SettingsScreen extends ConsumerWidget {
                   (t, themeLabel(l, t)),
               ],
               selected: s.theme,
-              onSelected: (t) => save(s.copyWith(theme: t)),
+              onSelected: (t) => update((s) => s.copyWith(theme: t)),
             ),
           ),
           SettingsTile(
@@ -90,7 +92,7 @@ class SettingsScreen extends ConsumerWidget {
                   (code, languageLabel(l, code)),
               ],
               selected: s.localeCode,
-              onSelected: (code) => save(s.copyWith(localeCode: code)),
+              onSelected: (code) => update((s) => s.copyWith(localeCode: code)),
             ),
           ),
           SettingsSectionTitle(l.settingsSectionData),

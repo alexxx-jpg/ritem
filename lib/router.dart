@@ -6,10 +6,10 @@ import 'core/db/providers.dart';
 import 'features/calendar/calendar_screen.dart';
 import 'features/insights/insights_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
-import 'features/shell/home_shell.dart';
 import 'features/settings/categories_screen.dart';
 import 'features/settings/profile_cycle_screen.dart';
 import 'features/settings/settings_screen.dart';
+import 'features/shell/home_shell.dart';
 import 'features/today/today_screen.dart';
 import 'l10n/app_localizations.dart';
 

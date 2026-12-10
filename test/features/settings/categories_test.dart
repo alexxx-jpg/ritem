@@ -59,6 +59,35 @@ void main() {
     expect(find.text('Koža'), findsOneWidget);
   });
 
+  testWidgets('two fast chip taps are both stored', (t) async {
+    final h = await openCategories(t);
+    await t.tap(find.byKey(const Key('chip-skin')));
+    await t.tap(find.byKey(const Key('chip-sleep')));
+    await settle(t);
+    expect(
+      (await current(t, h)).categories,
+      containsAll([LogCategory.skin, LogCategory.sleep]),
+    );
+  });
+
+  testWidgets('large text does not overflow at phone width', (t) async {
+    t.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    t.view.physicalSize = const Size(1080, 2340);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    await pumpTestApp(t, settings: const UserSettings(onboardingDone: true));
+    await t.tap(find.text('Nastavitve'));
+    await settle(t);
+    await t.tap(find.byKey(const Key('set-categories')));
+    await settle(t);
+    expect(t.takeException(), isNull);
+    await t.drag(find.byType(ListView), const Offset(0, -3000));
+    await t.pumpAndSettle();
+    expect(find.text('Pretok je vedno vklopljen.'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('turning off a category saves immediately', (t) async {
     final h = await openCategories(t);
     await t.tap(find.byKey(const Key('chip-pain')));

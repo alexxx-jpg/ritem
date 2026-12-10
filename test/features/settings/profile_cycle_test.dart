@@ -62,6 +62,19 @@ void main() {
     expect(find.textContaining('Menstruacija čez 13 dni'), findsOneWidget);
   });
 
+  testWidgets('two fast + taps on cycle length both count', (t) async {
+    final h = await openProfile(t);
+    final plus = find.descendant(
+      of: find.byKey(const Key('set-cycle-length')),
+      matching: find.byIcon(Icons.add),
+    );
+    await t.tap(plus);
+    await t.tap(plus);
+    await settle(t);
+    expect((await current(t, h)).cycleLength, 30);
+    expect(find.text('30 dni'), findsOneWidget);
+  });
+
   testWidgets('period length stepper saves', (t) async {
     final h = await openProfile(t);
     await t.tap(
@@ -207,6 +220,10 @@ void main() {
     await settle(t);
     await t.tap(find.byKey(const Key('set-profile')));
     await settle(t);
+    expect(t.takeException(), isNull);
+    await t.drag(find.byType(ListView), const Offset(0, -3000));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('set-predictions')), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 }

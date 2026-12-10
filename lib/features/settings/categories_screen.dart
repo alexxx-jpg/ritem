@@ -2,11 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/db/providers.dart';
+import '../../core/db/settings_editor.dart';
 import '../../core/model/log_category.dart';
 import '../../core/theme/colors.dart';
 import '../../core/widgets/category_chip.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/labels.dart';
+import 'update_settings.dart';
 
 /// Nastavitve »Kaj beležim«: čipi kategorij v vrstnem redu enuma, takojšnje
 /// shranjevanje. Pretok je vedno izbran; opombe so vedno na voljo, zato jih ni
@@ -24,12 +26,14 @@ class CategoriesScreen extends ConsumerWidget {
     if (s == null) {
       body = const SizedBox.shrink();
     } else {
-      void toggle(LogCategory cat) {
-        final next = {...s.categories};
-        if (!next.remove(cat)) next.add(cat);
-        next.add(LogCategory.flow);
-        ref.read(settingsRepositoryProvider).save(s.copyWith(categories: next));
-      }
+      // Preklop glede na shranjene kategorije, da se hitri dotiki ne izgubijo.
+      Future<void> toggle(LogCategory cat) =>
+          updateSettings(context, ref.read(settingsEditorProvider), (cur) {
+            final next = {...cur.categories};
+            if (!next.remove(cat)) next.add(cat);
+            next.add(LogCategory.flow);
+            return cur.copyWith(categories: next);
+          });
 
       body = ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),

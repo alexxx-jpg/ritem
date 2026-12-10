@@ -2,9 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/model/enums.dart';
+import '../../../core/widgets/option_row.dart';
 import '../../../l10n/app_localizations.dart';
 import '../onboarding_controller.dart';
-import '../../../core/widgets/option_row.dart';
 import '../widgets/step_header.dart';
 
 String modeLabel(AppLocalizations l, LifeMode m) => switch (m) {

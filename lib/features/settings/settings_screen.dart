@@ -15,7 +15,7 @@ import 'widgets/settings_tile.dart';
 
 /// Nastavitve: razdelki z vrsticami; videz in jezik se izbereta v spodnjem listu.
 ///
-/// Vrstice za opomnike, zaklep, informacije in o aplikaciji nimajo `onTap`,
+/// Vrstice za zaklep, informacije in o aplikaciji nimajo `onTap`,
 /// dokler ustrezne naloge ne dodajo poti.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -54,6 +54,7 @@ class SettingsScreen extends ConsumerWidget {
           SettingsTile(
             key: const Key('set-reminders'),
             title: l.settingsReminders,
+            onTap: () => context.go('/settings/reminders'),
           ),
           SettingsTile(
             key: const Key('set-lock'),

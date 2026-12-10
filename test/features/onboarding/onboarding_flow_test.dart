@@ -94,6 +94,37 @@ void main() {
     expect(find.text('Zabeleži, ko se menstruacija začne'), findsOneWidget);
   });
 
+  testWidgets('finishing with the period reminder on asks for permission', (
+    t,
+  ) async {
+    final h = await pumpOnboarding(t);
+    h.reminders.permissionGranted = false; // zavrnitev ne ustavi čarovnika
+    await tapText(t, 'Začni');
+    for (var i = 0; i < 5; i++) {
+      await tapText(t, 'Preskoči');
+    }
+    await tapText(t, 'Pripravljeno');
+    await settle(t);
+    expect(h.reminders.permissionRequests, 1);
+    final s = (await t.runAsync(h.settings.load))!;
+    expect(s.onboardingDone, isTrue);
+    expect(s.periodReminder, isTrue);
+  });
+
+  testWidgets('finishing with the period reminder off does not ask', (t) async {
+    final h = await pumpOnboarding(t);
+    await tapText(t, 'Začni');
+    for (var i = 0; i < 5; i++) {
+      await tapText(t, 'Preskoči');
+    }
+    await t.tap(find.byType(Switch));
+    await t.pumpAndSettle();
+    await tapText(t, 'Pripravljeno');
+    await settle(t);
+    expect(h.reminders.permissionRequests, 0);
+    expect((await t.runAsync(h.settings.load))!.onboardingDone, isTrue);
+  });
+
   testWidgets('failed save shows a generic error and stays in the wizard', (
     t,
   ) async {

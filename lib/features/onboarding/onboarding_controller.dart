@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/clock.dart';
@@ -7,6 +8,7 @@ import '../../core/model/enums.dart';
 import '../../core/model/log_category.dart';
 import '../../core/model/period.dart';
 import '../../core/prediction/period_rules.dart';
+import '../reminders/reminder_scheduler.dart';
 
 const Object _unset = Object();
 
@@ -177,6 +179,7 @@ class OnboardingController extends Notifier<OnboardingDraft> {
     final db = ref.read(databaseProvider);
     final settingsRepo = ref.read(settingsRepositoryProvider);
     final periodRepo = ref.read(periodRepositoryProvider);
+    final scheduler = ref.read(reminderSchedulerProvider);
     final today = _today;
     final start = d.lastStart;
     await db.transaction(() async {
@@ -202,6 +205,14 @@ class OnboardingController extends Notifier<OnboardingDraft> {
         ),
       );
     });
+    if (d.periodReminder) {
+      // Neuspeh ali zavrnitev ne ustavi čarovnika; nastavitev ostane.
+      try {
+        await scheduler.requestPermission();
+      } catch (e) {
+        if (kDebugMode) debugPrint('Notification permission failed: $e');
+      }
+    }
   }
 }
 

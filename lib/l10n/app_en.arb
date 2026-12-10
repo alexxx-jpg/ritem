@@ -199,5 +199,14 @@
   "notifDailyDescriptive": "How was your day? Log it in a few taps.",
   "notifPillDiscreet": "Time for your reminder.",
   "notifPillDescriptive": "Time for your pill.",
-  "notifChannel": "Reminders"
+  "notifChannel": "Reminders",
+  "remPeriod": "Before your period",
+  "remDaysBefore": "Days before",
+  "remTime": "Time",
+  "remDaily": "Daily log",
+  "remPill": "Pill",
+  "remDescriptive": "Descriptive text",
+  "remDescriptiveHint": "By default, notifications don't say what they're about.",
+  "remPreview": "Example: {text}",
+  "remPermissionDenied": "Notifications are turned off in your phone's settings."
 }

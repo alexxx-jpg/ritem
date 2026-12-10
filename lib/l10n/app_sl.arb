@@ -300,5 +300,21 @@
   "notifDailyDescriptive": "Kako je bil tvoj dan? Zabeleži ga v nekaj dotikih.",
   "notifPillDiscreet": "Čas za tvoj opomnik.",
   "notifPillDescriptive": "Čas za tabletko.",
-  "notifChannel": "Opomniki"
+  "notifChannel": "Opomniki",
+  "remPeriod": "Pred menstruacijo",
+  "remDaysBefore": "Koliko dni prej",
+  "remTime": "Ura",
+  "remDaily": "Dnevno beleženje",
+  "remPill": "Tabletka",
+  "remDescriptive": "Opisna besedila",
+  "remDescriptiveHint": "Privzeto obvestila ne povedo, za kaj gre.",
+  "remPreview": "Primer: {text}",
+  "@remPreview": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "remPermissionDenied": "Obvestila so izklopljena v nastavitvah telefona."
 }

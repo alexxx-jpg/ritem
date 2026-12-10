@@ -8,6 +8,7 @@ import 'features/insights/insights_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/settings/categories_screen.dart';
 import 'features/settings/profile_cycle_screen.dart';
+import 'features/settings/reminders_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/shell/home_shell.dart';
 import 'features/today/today_screen.dart';
@@ -96,6 +97,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'categories',
                     builder: (_, _) => const CategoriesScreen(),
+                  ),
+                  GoRoute(
+                    path: 'reminders',
+                    builder: (_, _) => const RemindersScreen(),
                   ),
                 ],
               ),

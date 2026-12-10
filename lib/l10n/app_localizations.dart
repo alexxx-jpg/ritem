@@ -1297,6 +1297,60 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Opomniki'**
   String get notifChannel;
+
+  /// No description provided for @remPeriod.
+  ///
+  /// In sl, this message translates to:
+  /// **'Pred menstruacijo'**
+  String get remPeriod;
+
+  /// No description provided for @remDaysBefore.
+  ///
+  /// In sl, this message translates to:
+  /// **'Koliko dni prej'**
+  String get remDaysBefore;
+
+  /// No description provided for @remTime.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ura'**
+  String get remTime;
+
+  /// No description provided for @remDaily.
+  ///
+  /// In sl, this message translates to:
+  /// **'Dnevno beleženje'**
+  String get remDaily;
+
+  /// No description provided for @remPill.
+  ///
+  /// In sl, this message translates to:
+  /// **'Tabletka'**
+  String get remPill;
+
+  /// No description provided for @remDescriptive.
+  ///
+  /// In sl, this message translates to:
+  /// **'Opisna besedila'**
+  String get remDescriptive;
+
+  /// No description provided for @remDescriptiveHint.
+  ///
+  /// In sl, this message translates to:
+  /// **'Privzeto obvestila ne povedo, za kaj gre.'**
+  String get remDescriptiveHint;
+
+  /// No description provided for @remPreview.
+  ///
+  /// In sl, this message translates to:
+  /// **'Primer: {text}'**
+  String remPreview(String text);
+
+  /// No description provided for @remPermissionDenied.
+  ///
+  /// In sl, this message translates to:
+  /// **'Obvestila so izklopljena v nastavitvah telefona.'**
+  String get remPermissionDenied;
 }
 
 class _AppLocalizationsDelegate

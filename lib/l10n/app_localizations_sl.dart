@@ -686,4 +686,34 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get notifChannel => 'Opomniki';
+
+  @override
+  String get remPeriod => 'Pred menstruacijo';
+
+  @override
+  String get remDaysBefore => 'Koliko dni prej';
+
+  @override
+  String get remTime => 'Ura';
+
+  @override
+  String get remDaily => 'Dnevno beleženje';
+
+  @override
+  String get remPill => 'Tabletka';
+
+  @override
+  String get remDescriptive => 'Opisna besedila';
+
+  @override
+  String get remDescriptiveHint => 'Privzeto obvestila ne povedo, za kaj gre.';
+
+  @override
+  String remPreview(String text) {
+    return 'Primer: $text';
+  }
+
+  @override
+  String get remPermissionDenied =>
+      'Obvestila so izklopljena v nastavitvah telefona.';
 }

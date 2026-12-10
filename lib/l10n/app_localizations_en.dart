@@ -678,4 +678,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifChannel => 'Reminders';
+
+  @override
+  String get remPeriod => 'Before your period';
+
+  @override
+  String get remDaysBefore => 'Days before';
+
+  @override
+  String get remTime => 'Time';
+
+  @override
+  String get remDaily => 'Daily log';
+
+  @override
+  String get remPill => 'Pill';
+
+  @override
+  String get remDescriptive => 'Descriptive text';
+
+  @override
+  String get remDescriptiveHint =>
+      'By default, notifications don\'t say what they\'re about.';
+
+  @override
+  String remPreview(String text) {
+    return 'Example: $text';
+  }
+
+  @override
+  String get remPermissionDenied =>
+      'Notifications are turned off in your phone\'s settings.';
 }

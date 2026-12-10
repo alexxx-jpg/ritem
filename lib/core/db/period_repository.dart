@@ -144,10 +144,9 @@ class PeriodRepository {
     if (days.any((d) => d.isAfter(today))) throw const FutureDate();
     return _db.transaction(() async {
       final existing = await _all();
-      Day? openStart;
-      for (final p in existing) {
-        if (p.isOpen && !_isStale(p, today)) openStart = p.start;
-      }
+      // Največ ena menstruacija je odprta in sveža; vzamemo prvo.
+      final fresh = existing.where((p) => p.isOpen && !_isStale(p, today));
+      final Day? openStart = fresh.isEmpty ? null : fresh.first.start;
       await _db.delete(_db.periods).go();
       for (final p in periodsFromDays(
         days,

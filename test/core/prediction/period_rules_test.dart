@@ -58,4 +58,14 @@ void main() {
     );
     expect(periodsFromDays({}, today: today), isEmpty);
   });
+  test('periodsFromDays closes a run that would be stale', () {
+    final d = {
+      for (var i = 20; i <= 30; i++) Day(2026, 11, i),
+      for (var i = 1; i <= 9; i++) Day(2026, 12, i),
+    };
+    expect(
+      periodsFromDays(d, today: today, openStart: const Day(2026, 12, 7)),
+      [const Period(start: Day(2026, 11, 20), end: Day(2026, 12, 9))],
+    );
+  });
 }

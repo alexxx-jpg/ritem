@@ -60,7 +60,7 @@ void main() {
   });
 
   test('open period blocks a new start within 14 days only', () async {
-    await repo.startPeriod(const Day(2026, 11, 1), today: today);
+    await repo.upsert(const Period(start: Day(2026, 11, 1)), today: today);
     await repo.startPeriod(
       const Day(2026, 11, 29),
       today: today,

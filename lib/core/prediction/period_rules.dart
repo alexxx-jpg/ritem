@@ -1,5 +1,6 @@
 import '../day.dart';
 import '../model/period.dart';
+import 'predictor.dart';
 
 /// Predpostavljen konec menstruacije, ki se začne na [start].
 ///
@@ -36,6 +37,7 @@ List<Period> periodsFromDays(
     final isOpen =
         openStart != null &&
         end == today &&
+        today.differenceInDays(start) < kOpenPeriodMaxDays &&
         !openStart.isBefore(start) &&
         !openStart.isAfter(end);
     result.add(Period(start: start, end: isOpen ? null : end));

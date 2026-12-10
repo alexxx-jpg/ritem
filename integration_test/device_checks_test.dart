@@ -13,8 +13,9 @@ import 'package:sqlite3/sqlite3.dart' as plain;
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('database is SQLCipher-encrypted and excluded from backup',
-      (t) async {
+  testWidgets('database is SQLCipher-encrypted and excluded from backup', (
+    t,
+  ) async {
     // Tests the real open path; remember what pre-existed so that user data
     // is never deleted and only test-created artifacts are cleaned up.
     const storage = FlutterSecureStorage();

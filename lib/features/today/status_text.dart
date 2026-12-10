@@ -33,6 +33,12 @@ import '../../l10n/labels.dart';
     case Upcoming(:final next, :final phase):
       final chip = phase == null ? null : phaseLabel(l, phase);
       switch (next) {
+        case DatePrediction(:final daysUntil) when daysUntil == 0:
+          return (
+            headline: l.periodToday,
+            accentPart: l.periodTodayAccent,
+            chip: chip,
+          );
         case DatePrediction(:final daysUntil):
           return (
             headline: l.periodInDays(daysUntil),

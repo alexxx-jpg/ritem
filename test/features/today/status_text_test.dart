@@ -12,6 +12,34 @@ void main() {
     await initializeDateFormatting('en');
   });
 
+  test('predicted day itself reads "today", not "in 0 days"', () {
+    const s = Upcoming(
+      cycleDay: 28,
+      expectedCycleLength: 28,
+      next: DatePrediction(Day(2026, 12, 9), 0),
+      phase: CyclePhase.luteal,
+    );
+    final sl = describeStatus(
+      s,
+      lookupAppLocalizations(const Locale('sl')),
+      'sl',
+    );
+    expect(sl, (
+      headline: 'Menstruacija je pričakovana danes',
+      accentPart: 'danes',
+      chip: 'Lutealna faza',
+    ));
+    expect(sl.headline, contains(sl.accentPart!));
+    final en = describeStatus(
+      s,
+      lookupAppLocalizations(const Locale('en')),
+      'en',
+    );
+    expect(en.headline, 'Period expected today');
+    expect(en.accentPart, 'today');
+    expect(en.headline, contains(en.accentPart!));
+  });
+
   test('describeStatus covers every status type', () {
     final l = lookupAppLocalizations(const Locale('sl'));
     expect(

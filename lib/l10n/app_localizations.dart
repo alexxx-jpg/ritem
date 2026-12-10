@@ -1081,6 +1081,132 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Cikel od {start}, {days}, menstruacija {period}'**
   String insightsCycleA11y(String start, String days, String period);
+
+  /// No description provided for @settingsSectionYou.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ti'**
+  String get settingsSectionYou;
+
+  /// No description provided for @settingsSectionRemindersPrivacy.
+  ///
+  /// In sl, this message translates to:
+  /// **'Opomniki in zasebnost'**
+  String get settingsSectionRemindersPrivacy;
+
+  /// No description provided for @settingsSectionAppearance.
+  ///
+  /// In sl, this message translates to:
+  /// **'Videz'**
+  String get settingsSectionAppearance;
+
+  /// No description provided for @settingsSectionData.
+  ///
+  /// In sl, this message translates to:
+  /// **'Podatki'**
+  String get settingsSectionData;
+
+  /// No description provided for @settingsSectionMore.
+  ///
+  /// In sl, this message translates to:
+  /// **'Več'**
+  String get settingsSectionMore;
+
+  /// No description provided for @settingsProfile.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ime in cikel'**
+  String get settingsProfile;
+
+  /// No description provided for @settingsNoName.
+  ///
+  /// In sl, this message translates to:
+  /// **'Brez imena'**
+  String get settingsNoName;
+
+  /// No description provided for @settingsCategories.
+  ///
+  /// In sl, this message translates to:
+  /// **'Kaj beležim'**
+  String get settingsCategories;
+
+  /// No description provided for @categoriesCount.
+  ///
+  /// In sl, this message translates to:
+  /// **'{count, plural, one{{count} kategorija} two{{count} kategoriji} few{{count} kategorije} other{{count} kategorij}}'**
+  String categoriesCount(num count);
+
+  /// No description provided for @settingsReminders.
+  ///
+  /// In sl, this message translates to:
+  /// **'Opomniki'**
+  String get settingsReminders;
+
+  /// No description provided for @settingsLock.
+  ///
+  /// In sl, this message translates to:
+  /// **'Zaklep'**
+  String get settingsLock;
+
+  /// No description provided for @stateOn.
+  ///
+  /// In sl, this message translates to:
+  /// **'Vklopljen'**
+  String get stateOn;
+
+  /// No description provided for @stateOff.
+  ///
+  /// In sl, this message translates to:
+  /// **'Izklopljen'**
+  String get stateOff;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In sl, this message translates to:
+  /// **'Videz'**
+  String get settingsTheme;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In sl, this message translates to:
+  /// **'Temen'**
+  String get themeDark;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In sl, this message translates to:
+  /// **'Svetel'**
+  String get themeLight;
+
+  /// No description provided for @followSystem.
+  ///
+  /// In sl, this message translates to:
+  /// **'Kot sistem'**
+  String get followSystem;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In sl, this message translates to:
+  /// **'Jezik'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsDataOnDevice.
+  ///
+  /// In sl, this message translates to:
+  /// **'Podatki so samo na tem telefonu. Pred menjavo telefona jih izvozi.'**
+  String get settingsDataOnDevice;
+
+  /// No description provided for @settingsInfo.
+  ///
+  /// In sl, this message translates to:
+  /// **'Splošne informacije'**
+  String get settingsInfo;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In sl, this message translates to:
+  /// **'O aplikaciji'**
+  String get settingsAbout;
 }
 
 class _AppLocalizationsDelegate

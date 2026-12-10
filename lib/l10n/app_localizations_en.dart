@@ -558,4 +558,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String insightsCycleA11y(String start, String days, String period) {
     return 'Cycle from $start, $days, period $period';
   }
+
+  @override
+  String get settingsSectionYou => 'You';
+
+  @override
+  String get settingsSectionRemindersPrivacy => 'Reminders and privacy';
+
+  @override
+  String get settingsSectionAppearance => 'Appearance';
+
+  @override
+  String get settingsSectionData => 'Data';
+
+  @override
+  String get settingsSectionMore => 'More';
+
+  @override
+  String get settingsProfile => 'Name and cycle';
+
+  @override
+  String get settingsNoName => 'No name';
+
+  @override
+  String get settingsCategories => 'What I track';
+
+  @override
+  String categoriesCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count categories',
+      one: '$count category',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsReminders => 'Reminders';
+
+  @override
+  String get settingsLock => 'App lock';
+
+  @override
+  String get stateOn => 'On';
+
+  @override
+  String get stateOff => 'Off';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get followSystem => 'System default';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsDataOnDevice =>
+      'Your data is only on this phone. Export it before you switch phones.';
+
+  @override
+  String get settingsInfo => 'General information';
+
+  @override
+  String get settingsAbout => 'About';
 }

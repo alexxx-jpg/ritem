@@ -563,4 +563,78 @@ class AppLocalizationsSl extends AppLocalizations {
   String insightsCycleA11y(String start, String days, String period) {
     return 'Cikel od $start, $days, menstruacija $period';
   }
+
+  @override
+  String get settingsSectionYou => 'Ti';
+
+  @override
+  String get settingsSectionRemindersPrivacy => 'Opomniki in zasebnost';
+
+  @override
+  String get settingsSectionAppearance => 'Videz';
+
+  @override
+  String get settingsSectionData => 'Podatki';
+
+  @override
+  String get settingsSectionMore => 'Več';
+
+  @override
+  String get settingsProfile => 'Ime in cikel';
+
+  @override
+  String get settingsNoName => 'Brez imena';
+
+  @override
+  String get settingsCategories => 'Kaj beležim';
+
+  @override
+  String categoriesCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kategorij',
+      few: '$count kategorije',
+      two: '$count kategoriji',
+      one: '$count kategorija',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsReminders => 'Opomniki';
+
+  @override
+  String get settingsLock => 'Zaklep';
+
+  @override
+  String get stateOn => 'Vklopljen';
+
+  @override
+  String get stateOff => 'Izklopljen';
+
+  @override
+  String get settingsTheme => 'Videz';
+
+  @override
+  String get themeDark => 'Temen';
+
+  @override
+  String get themeLight => 'Svetel';
+
+  @override
+  String get followSystem => 'Kot sistem';
+
+  @override
+  String get settingsLanguage => 'Jezik';
+
+  @override
+  String get settingsDataOnDevice =>
+      'Podatki so samo na tem telefonu. Pred menjavo telefona jih izvozi.';
+
+  @override
+  String get settingsInfo => 'Splošne informacije';
+
+  @override
+  String get settingsAbout => 'O aplikaciji';
 }

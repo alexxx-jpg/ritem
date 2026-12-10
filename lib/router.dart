@@ -7,7 +7,7 @@ import 'features/calendar/calendar_screen.dart';
 import 'features/insights/insights_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/shell/home_shell.dart';
-import 'features/shell/placeholder_screen.dart';
+import 'features/settings/settings_screen.dart';
 import 'features/today/today_screen.dart';
 import 'l10n/app_localizations.dart';
 
@@ -85,9 +85,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/settings',
-                builder: (c, _) => PlaceholderScreen(
-                  title: AppLocalizations.of(c)!.tabSettings,
-                ),
+                builder: (_, _) => const SettingsScreen(),
               ),
             ],
           ),

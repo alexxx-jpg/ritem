@@ -257,5 +257,26 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsSectionYou": "Ti",
+  "settingsSectionRemindersPrivacy": "Opomniki in zasebnost",
+  "settingsSectionAppearance": "Videz",
+  "settingsSectionData": "Podatki",
+  "settingsSectionMore": "Več",
+  "settingsProfile": "Ime in cikel",
+  "settingsNoName": "Brez imena",
+  "settingsCategories": "Kaj beležim",
+  "categoriesCount": "{count, plural, one{{count} kategorija} two{{count} kategoriji} few{{count} kategorije} other{{count} kategorij}}",
+  "settingsReminders": "Opomniki",
+  "settingsLock": "Zaklep",
+  "stateOn": "Vklopljen",
+  "stateOff": "Izklopljen",
+  "settingsTheme": "Videz",
+  "themeDark": "Temen",
+  "themeLight": "Svetel",
+  "followSystem": "Kot sistem",
+  "settingsLanguage": "Jezik",
+  "settingsDataOnDevice": "Podatki so samo na tem telefonu. Pred menjavo telefona jih izvozi.",
+  "settingsInfo": "Splošne informacije",
+  "settingsAbout": "O aplikaciji"
 }

@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../day.dart';
 import '../model/period.dart';
+import '../prediction/period_rules.dart';
 import '../prediction/predictor.dart';
 import 'database.dart';
 import 'settings_repository.dart';
@@ -51,7 +52,10 @@ class PeriodRepository {
           .watch()
           .map((rows) => rows.map(_toPeriod).toList());
 
-  /// Začne novo (odprto) menstruacijo na dan [day].
+  /// Začne novo menstruacijo na dan [day].
+  ///
+  /// Konec je [assumedEnd], omejen pred najzgodnejšo kasnejšo menstruacijo;
+  /// za današnji dan brez kasnejše menstruacije ostane odprta.
   ///
   /// Stare odprte menstruacije (≥ [kOpenPeriodMaxDays] dni) se ob tem zaprejo
   /// na `start + periodLength − 1`.
@@ -60,7 +64,14 @@ class PeriodRepository {
     return _db.transaction(() async {
       final periodLength = (await _settings.load()).periodLength;
       final existing = await _all();
-      final candidate = Period(start: day);
+      final later = existing
+          .where((p) => p.start.isAfter(day))
+          .map((p) => p.start);
+      final nextStart = later.isEmpty
+          ? null
+          : later.reduce((a, b) => a.isBefore(b) ? a : b);
+      final end = assumedEnd(day, periodLength, today, nextStart: nextStart);
+      final candidate = Period(start: day, end: end);
       _checkOverlap(candidate, existing, periodLength, today);
       for (final p in existing) {
         if (p.isOpen && _isStale(p, today)) {
@@ -69,7 +80,12 @@ class PeriodRepository {
       }
       final id = await _db
           .into(_db.periods)
-          .insert(PeriodsCompanion.insert(start: day.toIso()));
+          .insert(
+            PeriodsCompanion.insert(
+              start: day.toIso(),
+              end: Value(end?.toIso()),
+            ),
+          );
       return candidate.copyWith(id: id);
     });
   }
@@ -116,6 +132,36 @@ class PeriodRepository {
             );
       } else {
         await _update(p);
+      }
+    });
+  }
+
+  /// Zamenja vse menstruacije z nizi dni iz [days] ([periodsFromDays]).
+  ///
+  /// Sveža odprta menstruacija ostane odprta, če njen niz seže do [today].
+  /// Zapisov (`LogEntries`) ne spreminja. Zavrnitev pusti bazo nespremenjeno.
+  Future<void> replaceAllFromDays(Set<Day> days, {required Day today}) async {
+    if (days.any((d) => d.isAfter(today))) throw const FutureDate();
+    return _db.transaction(() async {
+      final existing = await _all();
+      Day? openStart;
+      for (final p in existing) {
+        if (p.isOpen && !_isStale(p, today)) openStart = p.start;
+      }
+      await _db.delete(_db.periods).go();
+      for (final p in periodsFromDays(
+        days,
+        today: today,
+        openStart: openStart,
+      )) {
+        await _db
+            .into(_db.periods)
+            .insert(
+              PeriodsCompanion.insert(
+                start: p.start.toIso(),
+                end: Value(p.end?.toIso()),
+              ),
+            );
       }
     });
   }

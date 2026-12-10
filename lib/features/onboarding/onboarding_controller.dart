@@ -6,6 +6,7 @@ import '../../core/db/providers.dart';
 import '../../core/model/enums.dart';
 import '../../core/model/log_category.dart';
 import '../../core/model/period.dart';
+import '../../core/prediction/period_rules.dart';
 
 const Object _unset = Object();
 
@@ -180,11 +181,7 @@ class OnboardingController extends Notifier<OnboardingDraft> {
     final start = d.lastStart;
     await db.transaction(() async {
       if (start != null && !d.skipsCycleStep) {
-        var end = d.lastEnd;
-        if (end == null) {
-          final assumedEnd = start.addDays(d.periodLength - 1);
-          if (assumedEnd.isBefore(today)) end = assumedEnd;
-        }
+        final end = d.lastEnd ?? assumedEnd(start, d.periodLength, today);
         await periodRepo.upsert(
           Period(start: start, end: end),
           today: today,

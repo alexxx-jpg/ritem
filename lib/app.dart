@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'core/db/providers.dart';
 import 'core/model/enums.dart';
 import 'core/theme/theme.dart';
+import 'features/reminders/reminder_sync.dart';
+import 'l10n/app_locale.dart';
 import 'l10n/app_localizations.dart';
 import 'router.dart';
 
@@ -12,6 +14,7 @@ class RitemApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(reminderSyncProvider);
     final settings = ref.watch(settingsProvider).value;
     final code = settings?.localeCode;
     return MaterialApp.router(
@@ -24,17 +27,12 @@ class RitemApp extends ConsumerWidget {
         ThemePref.light => ThemeMode.light,
       },
       locale: code == null ? null : Locale(code),
-      supportedLocales: const [Locale('sl'), Locale('en')],
+      supportedLocales: kSupportedLocales,
       localizationsDelegates: [
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
       ],
-      localeResolutionCallback: (locale, supported) {
-        for (final s in supported) {
-          if (s.languageCode == locale?.languageCode) return s;
-        }
-        return const Locale('sl');
-      },
+      localeResolutionCallback: (locale, _) => resolveAppLocale(locale),
     );
   }
 }

@@ -15,12 +15,34 @@ import 'package:ritem/core/db/providers.dart';
 import 'package:ritem/core/db/settings_repository.dart';
 import 'package:ritem/core/model/period.dart';
 import 'package:ritem/core/model/user_settings.dart';
+import 'package:ritem/features/reminders/reminder_plan.dart';
+import 'package:ritem/features/reminders/reminder_scheduler.dart';
 
 class FakeClock implements Clock {
   FakeClock(this.time);
   DateTime time;
   @override
   DateTime now() => time;
+}
+
+/// Ponaredek razporejevalnika: hrani zadnji razporejeni seznam opomnikov.
+class FakeReminderScheduler implements ReminderScheduler {
+  List<PlannedReminder> current = const [];
+  bool permissionGranted = true;
+  int permissionRequests = 0;
+  int syncCalls = 0;
+
+  @override
+  Future<bool> requestPermission() async {
+    permissionRequests++;
+    return permissionGranted;
+  }
+
+  @override
+  Future<void> sync(List<PlannedReminder> reminders) async {
+    syncCalls++;
+    current = List.unmodifiable(reminders);
+  }
 }
 
 class TestHarness {
@@ -32,6 +54,7 @@ class TestHarness {
 
   final AppDatabase db;
   final FakeClock clock;
+  final FakeReminderScheduler reminders = FakeReminderScheduler();
   final SettingsRepository settings;
   final LogRepository logs;
   late final PeriodRepository periods;
@@ -73,6 +96,7 @@ Future<TestHarness> pumpTestApp(
       overrides: [
         databaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(clock),
+        reminderSchedulerProvider.overrideWithValue(h.reminders),
         ...?overrides?.call(db),
       ],
       child: const RitemApp(),

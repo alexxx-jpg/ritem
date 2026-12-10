@@ -659,4 +659,31 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get settingsMode => 'Način';
+
+  @override
+  String get notifTitle => 'Ritem';
+
+  @override
+  String get notifPeriodDiscreet => 'Poglej svoj koledar.';
+
+  @override
+  String notifPeriodDescriptive(String days) {
+    return 'Menstruacija je pričakovana čez $days.';
+  }
+
+  @override
+  String get notifDailyDiscreet => 'Nov dan je tu.';
+
+  @override
+  String get notifDailyDescriptive =>
+      'Kako je bil tvoj dan? Zabeleži ga v nekaj dotikih.';
+
+  @override
+  String get notifPillDiscreet => 'Čas za tvoj opomnik.';
+
+  @override
+  String get notifPillDescriptive => 'Čas za tabletko.';
+
+  @override
+  String get notifChannel => 'Opomniki';
 }

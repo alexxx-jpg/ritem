@@ -1249,6 +1249,54 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Način'**
   String get settingsMode;
+
+  /// No description provided for @notifTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Ritem'**
+  String get notifTitle;
+
+  /// No description provided for @notifPeriodDiscreet.
+  ///
+  /// In sl, this message translates to:
+  /// **'Poglej svoj koledar.'**
+  String get notifPeriodDiscreet;
+
+  /// No description provided for @notifPeriodDescriptive.
+  ///
+  /// In sl, this message translates to:
+  /// **'Menstruacija je pričakovana čez {days}.'**
+  String notifPeriodDescriptive(String days);
+
+  /// No description provided for @notifDailyDiscreet.
+  ///
+  /// In sl, this message translates to:
+  /// **'Nov dan je tu.'**
+  String get notifDailyDiscreet;
+
+  /// No description provided for @notifDailyDescriptive.
+  ///
+  /// In sl, this message translates to:
+  /// **'Kako je bil tvoj dan? Zabeleži ga v nekaj dotikih.'**
+  String get notifDailyDescriptive;
+
+  /// No description provided for @notifPillDiscreet.
+  ///
+  /// In sl, this message translates to:
+  /// **'Čas za tvoj opomnik.'**
+  String get notifPillDiscreet;
+
+  /// No description provided for @notifPillDescriptive.
+  ///
+  /// In sl, this message translates to:
+  /// **'Čas za tabletko.'**
+  String get notifPillDescriptive;
+
+  /// No description provided for @notifChannel.
+  ///
+  /// In sl, this message translates to:
+  /// **'Opomniki'**
+  String get notifChannel;
 }
 
 class _AppLocalizationsDelegate

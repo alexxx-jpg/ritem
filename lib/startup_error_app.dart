@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/colors.dart';
 import 'core/theme/theme.dart';
+import 'l10n/app_locale.dart';
 import 'l10n/app_localizations.dart';
 
 /// Minimalna aplikacija, ki se pokaže, ko baze ob zagonu ni mogoče odpreti.
@@ -17,17 +18,12 @@ class StartupErrorApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.dark),
       themeMode: ThemeMode.dark,
-      supportedLocales: const [Locale('sl'), Locale('en')],
+      supportedLocales: kSupportedLocales,
       localizationsDelegates: [
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
       ],
-      localeResolutionCallback: (locale, supported) {
-        for (final s in supported) {
-          if (s.languageCode == locale?.languageCode) return s;
-        }
-        return const Locale('sl');
-      },
+      localeResolutionCallback: (locale, _) => resolveAppLocale(locale),
       home: const _StartupErrorScreen(),
     );
   }

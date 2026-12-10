@@ -191,5 +191,13 @@
   "settingsShowPredictionsHint": "When off, Ritem only keeps your log.",
   "flowAlwaysOn": "Flow is always on.",
   "settingsName": "Name",
-  "settingsMode": "Mode"
+  "settingsMode": "Mode",
+  "notifTitle": "Ritem",
+  "notifPeriodDiscreet": "Take a look at your calendar.",
+  "notifPeriodDescriptive": "Your period is expected in {days}.",
+  "notifDailyDiscreet": "A new day is here.",
+  "notifDailyDescriptive": "How was your day? Log it in a few taps.",
+  "notifPillDiscreet": "Time for your reminder.",
+  "notifPillDescriptive": "Time for your pill.",
+  "notifChannel": "Reminders"
 }

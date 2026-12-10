@@ -9,6 +9,7 @@ import 'package:ritem/core/model/enums.dart';
 import 'package:ritem/core/model/log_category.dart';
 import 'package:ritem/core/model/period.dart';
 import 'package:ritem/core/model/user_settings.dart';
+import 'package:ritem/features/reminders/reminder_scheduler.dart';
 import 'package:ritem/features/today/today_screen.dart';
 
 import '../../helpers.dart';
@@ -62,6 +63,7 @@ void main() {
         overrides: [
           databaseProvider.overrideWithValue(h.db),
           clockProvider.overrideWithValue(h.clock),
+          reminderSchedulerProvider.overrideWithValue(h.reminders),
         ],
         child: const RitemApp(),
       ),

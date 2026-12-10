@@ -44,6 +44,10 @@ dependencies:
   intl: ^0.20.3
   flutter_localizations:
     sdk: flutter
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+  crypto: ^3.0.8
 
 dev_dependencies:
   flutter_test:

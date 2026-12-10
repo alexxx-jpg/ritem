@@ -652,4 +652,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsMode => 'Mode';
+
+  @override
+  String get notifTitle => 'Ritem';
+
+  @override
+  String get notifPeriodDiscreet => 'Take a look at your calendar.';
+
+  @override
+  String notifPeriodDescriptive(String days) {
+    return 'Your period is expected in $days.';
+  }
+
+  @override
+  String get notifDailyDiscreet => 'A new day is here.';
+
+  @override
+  String get notifDailyDescriptive => 'How was your day? Log it in a few taps.';
+
+  @override
+  String get notifPillDiscreet => 'Time for your reminder.';
+
+  @override
+  String get notifPillDescriptive => 'Time for your pill.';
+
+  @override
+  String get notifChannel => 'Reminders';
 }

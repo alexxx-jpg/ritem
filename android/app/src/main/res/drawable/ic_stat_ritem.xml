@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar icon for reminders: a plain crescent moon (monochrome; the
+     system tints it). Referenced by name from Dart, kept via raw/keep.xml. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M9.94,3.24A9,9 0,1 0,20.76 14.06A8,8 0,0 1,9.94 3.24Z" />
+</vector>

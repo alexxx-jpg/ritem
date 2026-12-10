@@ -6,14 +6,18 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 fail=0
-FORBIDDEN='google_fonts|firebase_|sentry|^http$|^dio$|analytics|admob|crashlytics|amplitude|mixpanel'
+FORBIDDEN='google_fonts|firebase_|sentry|^dio$|analytics|admob|crashlytics|amplitude|mixpanel'
 
 # 1. Forbidden packages. Scan the packages that can SHIP in the app (runtime
 #    graph, dev dependencies excluded). A plain pubspec.lock grep would also hit
 #    dev-only tooling (e.g. `http` pulled in by build_runner/drift_dev), which is
 #    never bundled into the app.
+#    `http` is special: never a direct dependency, and in the runtime graph only
+#    allowed when every package that requires it is `timezone` (needed by
+#    flutter_local_notifications; the app never calls http).
 echo "[1/3] Forbidden packages (runtime dependency graph)"
-runtime_pkgs=$(flutter pub deps --no-dev --style=list 2>/dev/null \
+deps_list=$(flutter pub deps --no-dev --style=list 2>/dev/null)
+runtime_pkgs=$(printf '%s\n' "$deps_list" \
   | sed -n 's/^ *- \([a-z0-9_]*\) .*/\1/p' | sort -u)
 if [ -z "$runtime_pkgs" ]; then
   echo "FAIL: could not read runtime dependency list" >&2
@@ -22,6 +26,24 @@ fi
 if hits=$(printf '%s\n' "$runtime_pkgs" | grep -E "$FORBIDDEN"); then
   echo "FAIL: forbidden package(s) in runtime dependencies:" >&2
   printf '%s\n' "$hits" >&2
+  fail=1
+fi
+# Direct runtime dependencies = top-level entries of the "dependencies:" section.
+direct_pkgs=$(printf '%s\n' "$deps_list" | awk '
+  /^dependencies:/ { s = 1; next }
+  /^[a-z ]*dependencies:/ { s = 0; next }
+  s && /^- / { print $2 }')
+if printf '%s\n' "$direct_pkgs" | grep -qx 'http'; then
+  echo "FAIL: http must not be a direct dependency" >&2
+  fail=1
+fi
+# Packages in the runtime graph that require http (edge lines "  - http ...").
+http_parents=$(printf '%s\n' "$deps_list" | awk '
+  /^- / { cur = $2; next }
+  /^  - http / { print cur }' | sort -u)
+if bad=$(printf '%s\n' "$http_parents" | grep -v -x -e 'timezone' -e ''); then
+  echo "FAIL: http is required by a package other than timezone:" >&2
+  printf '%s\n' "$bad" >&2
   fail=1
 fi
 

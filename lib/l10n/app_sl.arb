@@ -285,5 +285,20 @@
   "settingsShowPredictionsHint": "Ko je izklopljeno, Ritem samo beleži.",
   "flowAlwaysOn": "Pretok je vedno vklopljen.",
   "settingsName": "Ime",
-  "settingsMode": "Način"
+  "settingsMode": "Način",
+  "notifTitle": "Ritem",
+  "notifPeriodDiscreet": "Poglej svoj koledar.",
+  "notifPeriodDescriptive": "Menstruacija je pričakovana čez {days}.",
+  "@notifPeriodDescriptive": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDailyDiscreet": "Nov dan je tu.",
+  "notifDailyDescriptive": "Kako je bil tvoj dan? Zabeleži ga v nekaj dotikih.",
+  "notifPillDiscreet": "Čas za tvoj opomnik.",
+  "notifPillDescriptive": "Čas za tabletko.",
+  "notifChannel": "Opomniki"
 }

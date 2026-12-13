@@ -34,7 +34,7 @@ Dodatni zgled za interakcijo je figurica tipa »Talking Tom«: lik, ki se na dot
 
 - **Dnevi menstruacije:** rakunček je **doma na toplem**, s termoforjem in čajem. Je buden in včasih kaj reče, za razliko od mirnih dni.
 - **Fun je brezplačen** za vse in ni del Plusa.
-- **Novi in obstoječi uporabniki:** novi izberejo slog v čarovniku. Obstoječi po posodobitvi ostanejo na Classic in Fun najdejo v nastavitvah, brez presenečenja.
+- **Novi in obstoječi uporabniki** *(odločila uporabnica)*: novi izberejo slog v čarovniku. Kdor po posodobitvi slog še nima shranjenega (namestitve iz sej 1–3), dobi **Fun**; Classic izbere v nastavitvah. (Aplikacija še ni objavljena, zato to zadeva le preizkusne telefone.)
 - **»Zmanjšaj gibanje«:** Fun upošteva sistemsko nastavitev `MediaQuery.disableAnimations`. Rakunček in scena takrat mirujeta, sneg ne pada, oblački z besedilom pa se še vedno pokažejo.
 - **Zvoki so v tej seji izpuščeni.** Dogovorjeni so bili kot izbirni in privzeto izklopljeni. Vsak predvajalnik zvoka je nova odvisnost z lastnimi dovoljenji, zato pridejo v ločeni seji, ko se preveri, da ne doda omrežja.
 - **Kje se Fun v tej seji pojavi:**
@@ -68,7 +68,7 @@ Dodatni zgled za interakcijo je figurica tipa »Talking Tom«: lik, ki se na dot
 
 ### 5.1 Nastavitev sloga
 
-- `UserSettings` dobi novo polje `style` z naštevnim tipom `VisualStyle { classic, fun }`. Privzeta vrednost je `classic`. Shranjuje se kot ostale nastavitve, pisanje gre prek `settingsEditorProvider`.
+- `UserSettings` dobi novo polje `style` z naštevnim tipom `VisualStyle { classic, fun }`. Privzeta vrednost (tudi za shranjene nastavitve brez tega polja) je `fun`; čarovnik pa slog vedno zahteva izrecno (nobena kartica ni vnaprej izbrana). Shranjuje se kot ostale nastavitve, pisanje gre prek `settingsEditorProvider`.
 - **Nastavitve → Videz** (`appearance_language.dart`): nova vrstica »Slog« z izbiro Classic / Fun (`showChoiceSheet`, kot pri temi). Opis vrstice: Classic »miren videz«, Fun »z rakunčkom«.
 - Slog Fun deluje v temni in svetli temi. Scena je vedno nočna oziroma večerna paleta (glej §5.4), zato je v svetli temi scena temna kartica na svetlem ozadju.
 

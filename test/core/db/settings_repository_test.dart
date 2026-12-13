@@ -21,6 +21,17 @@ void main() {
       .into(db.prefs)
       .insertOnConflictUpdate(PrefsCompanion.insert(key: key, value: value));
 
+  test('style round-trips and a missing key loads as fun', () async {
+    await settings.save(
+      const UserSettings().copyWith(style: VisualStyle.classic),
+    );
+    expect((await settings.load()).style, VisualStyle.classic);
+    await settings.save(const UserSettings().copyWith(style: VisualStyle.fun));
+    expect((await settings.load()).style, VisualStyle.fun);
+    await (db.delete(db.prefs)..where((t) => t.key.equals('style'))).go();
+    expect((await settings.load()).style, VisualStyle.fun);
+  });
+
   test('settings round trip keeps all fields', () async {
     final s = const UserSettings().copyWith(
       name: 'Ana',
@@ -58,7 +69,7 @@ void main() {
   });
 
   test('empty store yields defaults', () async {
-    expect(await settings.load(), const UserSettings());
+    expect(await settings.load(), const UserSettings(style: VisualStyle.fun));
   });
 
   test('unknown keys ignored, bad values fall back to defaults', () async {
@@ -76,13 +87,14 @@ void main() {
       const UserSettings(
         name: 'Eva',
         categories: {LogCategory.flow, LogCategory.sleep},
+        style: VisualStyle.fun,
       ),
     );
   });
 
   test('watch emits updates', () async {
     final stream = settings.watch();
-    expect(await stream.first, const UserSettings());
+    expect(await stream.first, const UserSettings(style: VisualStyle.fun));
     await settings.save(const UserSettings(cycleLength: 30));
     expect((await settings.watch().first).cycleLength, 30);
   });
@@ -120,6 +132,6 @@ void main() {
     await putPref('dailyReminderMinutes', 'abc');
     await putPref('pillReminderMinutes', '-1');
     await putPref('dailyReminder', 'maybe');
-    expect(await settings.load(), const UserSettings());
+    expect(await settings.load(), const UserSettings(style: VisualStyle.fun));
   });
 }

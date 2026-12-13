@@ -37,6 +37,7 @@ class SettingsRepository {
   static const _descriptiveReminders = 'descriptiveReminders';
   static const _lockEnabled = 'lockEnabled';
   static const _biometricUnlock = 'biometricUnlock';
+  static const _style = 'style';
 
   static const _allKeys = [
     _name,
@@ -61,6 +62,7 @@ class SettingsRepository {
     _descriptiveReminders,
     _lockEnabled,
     _biometricUnlock,
+    _style,
   ];
 
   Stream<UserSettings> watch() =>
@@ -97,6 +99,7 @@ class SettingsRepository {
       _descriptiveReminders: '${s.descriptiveReminders}',
       _lockEnabled: '${s.lockEnabled}',
       _biometricUnlock: '${s.biometricUnlock}',
+      _style: s.style.name,
     };
     return _db.transaction(() async {
       final toDelete = [
@@ -207,6 +210,8 @@ class SettingsRepository {
       ),
       lockEnabled: boolOr(_lockEnabled, d.lockEnabled),
       biometricUnlock: boolOr(_biometricUnlock, d.biometricUnlock),
+      // Existing and fresh installs without the key get the Fun style.
+      style: enumOr(VisualStyle.values, _style, VisualStyle.fun),
     );
   }
 }

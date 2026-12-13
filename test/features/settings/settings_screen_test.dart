@@ -74,6 +74,38 @@ void main() {
     expect(Theme.of(ctx).brightness, Brightness.light);
   });
 
+  testWidgets('settings: Slog shows current style and switches to Classic', (
+    t,
+  ) async {
+    final h = await openSettings(
+      t,
+      settings: const UserSettings(
+        onboardingDone: true,
+        style: VisualStyle.fun,
+      ),
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('set-style')),
+        matching: find.text('Fun'),
+      ),
+      findsOneWidget,
+    );
+    await t.tap(find.byKey(const Key('set-style')));
+    await t.pumpAndSettle();
+    expect(find.text('Classic'), findsOneWidget);
+    await t.tap(find.text('Classic'));
+    await settle(t);
+    expect((await current(t, h)).style, VisualStyle.classic);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('set-style')),
+        matching: find.text('Classic'),
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('language choice switches the UI and back to system', (t) async {
     final h = await openSettings(t);
     await t.tap(find.byKey(const Key('set-language')));

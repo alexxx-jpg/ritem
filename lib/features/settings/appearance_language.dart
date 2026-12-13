@@ -66,6 +66,11 @@ String themeLabel(AppLocalizations l, ThemePref t) => switch (t) {
   ThemePref.system => l.followSystem,
 };
 
+String styleLabel(AppLocalizations l, VisualStyle s) => switch (s) {
+  VisualStyle.classic => l.styleClassic,
+  VisualStyle.fun => l.styleFun,
+};
+
 /// `null` pomeni »kot sistem«.
 String languageLabel(AppLocalizations l, String? code) => switch (code) {
   'sl' => 'Slovenščina',

@@ -614,6 +614,21 @@ class AppLocalizationsSl extends AppLocalizations {
   String get settingsTheme => 'Videz';
 
   @override
+  String get settingsStyle => 'Slog';
+
+  @override
+  String get styleClassic => 'Classic';
+
+  @override
+  String get styleFun => 'Fun';
+
+  @override
+  String get styleClassicHint => 'Miren videz';
+
+  @override
+  String get styleFunHint => 'Z rakunčkom';
+
+  @override
   String get themeDark => 'Temen';
 
   @override

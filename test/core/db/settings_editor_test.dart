@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ritem/core/db/database.dart';
 import 'package:ritem/core/db/settings_editor.dart';
 import 'package:ritem/core/db/settings_repository.dart';
+import 'package:ritem/core/model/enums.dart';
 import 'package:ritem/core/model/user_settings.dart';
 
 void main() {
@@ -50,6 +51,9 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 50));
     await sub.cancel();
     expect(writes, 0);
-    expect((await repo.load()), const UserSettings(cycleLength: 29));
+    expect(
+      (await repo.load()),
+      const UserSettings(cycleLength: 29, style: VisualStyle.fun),
+    );
   });
 }

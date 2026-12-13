@@ -1160,6 +1160,36 @@ abstract class AppLocalizations {
   /// **'Videz'**
   String get settingsTheme;
 
+  /// No description provided for @settingsStyle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Slog'**
+  String get settingsStyle;
+
+  /// No description provided for @styleClassic.
+  ///
+  /// In sl, this message translates to:
+  /// **'Classic'**
+  String get styleClassic;
+
+  /// No description provided for @styleFun.
+  ///
+  /// In sl, this message translates to:
+  /// **'Fun'**
+  String get styleFun;
+
+  /// No description provided for @styleClassicHint.
+  ///
+  /// In sl, this message translates to:
+  /// **'Miren videz'**
+  String get styleClassicHint;
+
+  /// No description provided for @styleFunHint.
+  ///
+  /// In sl, this message translates to:
+  /// **'Z rakunčkom'**
+  String get styleFunHint;
+
   /// No description provided for @themeDark.
   ///
   /// In sl, this message translates to:

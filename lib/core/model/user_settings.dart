@@ -34,6 +34,7 @@ class UserSettings {
     this.descriptiveReminders = false,
     this.lockEnabled = false,
     this.biometricUnlock = false,
+    this.style = VisualStyle.classic,
   }) : assert(cycleLength >= 15 && cycleLength <= 90),
        assert(periodLength >= 1 && periodLength <= 14),
        assert(periodReminderDays >= 1 && periodReminderDays <= 7),
@@ -63,6 +64,7 @@ class UserSettings {
   final bool descriptiveReminders;
   final bool lockEnabled;
   final bool biometricUnlock;
+  final VisualStyle style;
 
   /// For nullable fields (`name`, `birthDate`, `localeCode`), omitting the
   /// argument keeps the current value; passing `null` clears it.
@@ -89,6 +91,7 @@ class UserSettings {
     bool? descriptiveReminders,
     bool? lockEnabled,
     bool? biometricUnlock,
+    VisualStyle? style,
   }) => UserSettings(
     name: identical(name, _unset) ? this.name : name as String?,
     mode: mode ?? this.mode,
@@ -116,6 +119,7 @@ class UserSettings {
     descriptiveReminders: descriptiveReminders ?? this.descriptiveReminders,
     lockEnabled: lockEnabled ?? this.lockEnabled,
     biometricUnlock: biometricUnlock ?? this.biometricUnlock,
+    style: style ?? this.style,
   );
 
   @override
@@ -142,7 +146,8 @@ class UserSettings {
       other.pillReminderMinutes == pillReminderMinutes &&
       other.descriptiveReminders == descriptiveReminders &&
       other.lockEnabled == lockEnabled &&
-      other.biometricUnlock == biometricUnlock;
+      other.biometricUnlock == biometricUnlock &&
+      other.style == style;
 
   @override
   int get hashCode => Object.hashAll([
@@ -169,5 +174,6 @@ class UserSettings {
     descriptiveReminders,
     lockEnabled,
     biometricUnlock,
+    style,
   ]);
 }

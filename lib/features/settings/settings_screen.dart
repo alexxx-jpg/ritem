@@ -80,6 +80,21 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           SettingsTile(
+            key: const Key('set-style'),
+            title: l.settingsStyle,
+            subtitle: styleLabel(l, s.style),
+            onTap: () => showChoiceSheet<VisualStyle>(
+              context,
+              title: l.settingsStyle,
+              options: [
+                for (final v in [VisualStyle.classic, VisualStyle.fun])
+                  (v, styleLabel(l, v)),
+              ],
+              selected: s.style,
+              onSelected: (v) => update((s) => s.copyWith(style: v)),
+            ),
+          ),
+          SettingsTile(
             key: const Key('set-language'),
             title: l.settingsLanguage,
             subtitle: languageLabel(l, s.localeCode),

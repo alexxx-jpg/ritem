@@ -1,0 +1,193 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ritem/features/fun/raccoon/raccoon_frames.dart';
+import 'package:ritem/features/fun/raccoon/raccoon_motion.dart';
+import 'package:ritem/features/fun/raccoon/raccoon_sprite.dart';
+
+import '../../fakes/fake_raccoon_frames.dart';
+
+Widget host(
+  FakeRaccoonFrames fake, {
+  RaccoonMotion loop = RaccoonMotion.idle,
+  bool outfit = true,
+  required RaccoonSpriteController controller,
+  void Function(RaccoonZone?)? onTapZone,
+  void Function(RaccoonMotion)? onMotionEnd,
+  bool reduce = false,
+  bool tickers = true,
+  Random? random,
+}) {
+  return ProviderScope(
+    overrides: [raccoonFramesProvider.overrideWithValue(fake)],
+    child: Directionality(
+      textDirection: TextDirection.ltr,
+      child: MediaQuery(
+        data: MediaQueryData(disableAnimations: reduce),
+        child: TickerMode(
+          enabled: tickers,
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: RaccoonSprite(
+              loop: loop,
+              outfit: outfit,
+              controller: controller,
+              onTapZone: onTapZone,
+              onMotionEnd: onMotionEnd,
+              random: random,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+Future<void> run(WidgetTester t, int ms) async {
+  for (var i = 0; i < ms ~/ 50; i++) {
+    await t.pump(const Duration(milliseconds: 50));
+  }
+}
+
+void main() {
+  testWidgets('plays the loop and returns to it after a played motion', (
+    t,
+  ) async {
+    final fake = FakeRaccoonFrames();
+    final c = RaccoonSpriteController();
+    final ended = <RaccoonMotion>[];
+    await t.pumpWidget(host(fake, controller: c, onMotionEnd: ended.add));
+    await run(t, 200);
+    c.play(RaccoonMotion.head);
+    expect(c.playing, RaccoonMotion.head);
+    await run(t, 600);
+    expect(ended, [RaccoonMotion.head]);
+    expect(c.playing, isNull);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('tap maps to zones; nose wins over head', (t) async {
+    final fake = FakeRaccoonFrames();
+    final c = RaccoonSpriteController();
+    final zones = <RaccoonZone?>[];
+    await t.pumpWidget(host(fake, controller: c, onTapZone: zones.add));
+    await run(t, 200);
+    const w = 145.0;
+    await t.tapAt(const Offset(0.4315 * w, 0.6205 * w));
+    await t.tapAt(const Offset(0.02 * w, 0.02 * w));
+    await t.tapAt(const Offset(0.3 * w, 0.3 * w));
+    expect(zones, [RaccoonZone.nose, null, RaccoonZone.head]);
+  });
+
+  testWidgets('reduce motion: still frame, no ticker, motion ends at once', (
+    t,
+  ) async {
+    final fake = FakeRaccoonFrames();
+    final c = RaccoonSpriteController();
+    final ended = <RaccoonMotion>[];
+    await t.pumpWidget(
+      host(fake, controller: c, reduce: true, onMotionEnd: ended.add),
+    );
+    await t.pumpAndSettle();
+    expect(find.byType(RawImage), findsWidgets);
+    c.play(RaccoonMotion.head);
+    expect(ended, [RaccoonMotion.head]);
+    expect(c.playing, isNull);
+    await t.pump();
+    expect(t.binding.transientCallbackCount, 0);
+  });
+
+  testWidgets('hidden tab (TickerMode false) stops frame changes', (t) async {
+    final fake = FakeRaccoonFrames();
+    final c = RaccoonSpriteController();
+    await t.pumpWidget(host(fake, controller: c, tickers: false));
+    await run(t, 200);
+    final before = fake.loads;
+    await t.pump(const Duration(seconds: 2));
+    expect(fake.loads, before);
+    expect(t.binding.transientCallbackCount, 0);
+  });
+
+  testWidgets('broken manifest renders an empty box without throwing', (
+    t,
+  ) async {
+    final fake = FakeRaccoonFrames(failManifest: true);
+    await t.pumpWidget(host(fake, controller: RaccoonSpriteController()));
+    await run(t, 200);
+    expect(t.takeException(), isNull);
+    expect(find.byType(RawImage), findsNothing);
+    expect(t.getSize(find.byType(RaccoonSprite)), const Size(145, 145));
+  });
+
+  testWidgets('outfit layer only when requested; loop swap does not throw', (
+    t,
+  ) async {
+    final fake = FakeRaccoonFrames();
+    final c = RaccoonSpriteController();
+    await t.pumpWidget(host(fake, controller: c, outfit: false));
+    await run(t, 200);
+    expect(fake.requested.any((r) => r.endsWith('/outfit')), isFalse);
+    await t.pumpWidget(host(fake, controller: c, outfit: true));
+    await run(t, 200);
+    expect(fake.requested.any((r) => r.endsWith('/outfit')), isTrue);
+    await t.pumpWidget(
+      host(fake, controller: c, outfit: true, loop: RaccoonMotion.bedIdle),
+    );
+    await run(t, 200);
+    expect(t.takeException(), isNull);
+    expect(fake.requested.last, startsWith('bedIdle/'));
+  });
+
+  testWidgets('idle blinks on its own within 3-6 s', (t) async {
+    final fake = FakeRaccoonFrames();
+    final ended = <RaccoonMotion>[];
+    await t.pumpWidget(
+      host(
+        fake,
+        controller: RaccoonSpriteController(),
+        onMotionEnd: ended.add,
+        random: Random(1),
+      ),
+    );
+    await run(t, 2800);
+    expect(fake.requested.any((r) => r.startsWith('blink/')), isFalse);
+    await run(t, 3400);
+    expect(fake.requested.any((r) => r.startsWith('blink/')), isTrue);
+    expect(ended, isEmpty);
+    expect(t.takeException(), isNull);
+  });
+
+  group('manifest', () {
+    test('parses the real asset file', () {
+      final json = jsonDecode(
+        File('assets/raccoon/manifest.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final m = RaccoonManifest.fromJson(json);
+      expect(m.motions.keys.toSet(), RaccoonMotion.values.toSet());
+      expect(m.fps, 15);
+      expect(m.motions[RaccoonMotion.idle]!.hasOutfit, isTrue);
+      expect(m.motions[RaccoonMotion.bedIdle]!.hasOutfit, isFalse);
+      expect(m.motions[RaccoonMotion.idle]!.pingPong, isTrue);
+      expect(m.hitboxes.keys.toSet(), RaccoonZone.values.toSet());
+    });
+
+    test('zoneAt tests nose, belly, tail, head in that order', () {
+      final json = jsonDecode(
+        File('assets/raccoon/manifest.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final m = RaccoonManifest.fromJson(json);
+      // nos leži znotraj glave
+      expect(m.zoneAt(const Offset(0.43, 0.62)), RaccoonZone.nose);
+      // trebuh in rep se prekrivata: trebuh prej
+      expect(m.zoneAt(const Offset(0.53, 0.8)), RaccoonZone.belly);
+      // rep in glava se prekrivata: rep prej
+      expect(m.zoneAt(const Offset(0.7, 0.5)), RaccoonZone.tail);
+      expect(m.zoneAt(const Offset(0.3, 0.3)), RaccoonZone.head);
+      expect(m.zoneAt(const Offset(0.01, 0.01)), isNull);
+    });
+  });
+}

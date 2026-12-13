@@ -65,8 +65,12 @@ Posebej odpri te točke:
   ilustracije)«, §9 pa mirno smer »Mirna noč«. Želja po zabavi je s tem delno v nasprotju.
   Pokaži mi, kako bi bilo lahko igrivo, a ne otročje ali dekliško, in mi daj izbrati; nato
   zavestno posodobi §4 in §9 zasnove.
-- Ali želim lik (maskoto) in kakšnega — izviren, ne podoben Flojevemu. Kako se spreminja s
-  fazo cikla, z letnim časom, z mojimi zapisi.
+- Že odločeno (uporabnica, 13. 12. 2026): na zaslonu Danes je IZVIREN, ANIMIRAN lik, postavljen
+  malenkost bolj v ozadje scene (manjši, del pokrajine, ne velik junak v ospredju). Tudi ozadje je
+  animirano scena, zdaj zimska s padajočim snegom. Odpri z mano: kakšen je lik (izviren, ne
+  podoben Flojevemu), kakšna je scena, kako se lik in scena spreminjata s fazo cikla, letnim
+  časom in mojimi zapisi, ter kaj se zgodi ob dotiku lika. Sneg in animacije se ustavijo pri
+  »zmanjšaj gibanje« in v mirnejšem videzu; animacija ne sme opazno trošiti baterije.
 - Kje se zabava pojavi (Danes, čarovnik, beleženje, koledar, praznična stanja) in kje NE.
 - Stikalo za mirnejši videz in spoštovanje sistemske nastavitve »zmanjšaj gibanje«.
 

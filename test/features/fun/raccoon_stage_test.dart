@@ -388,4 +388,60 @@ void main() {
     expect(seen, [RaccoonMotion.cozySip]);
     expect(_anyOf(_lines(RaccoonReaction.cozyLogged)), findsOneWidget);
   });
+
+  testWidgets('Fun Today: raccoon semantics are reachable and Pobožaj works', (
+    t,
+  ) async {
+    final sem = t.ensureSemantics();
+    await _pumpFun(t);
+    expect(find.bySemanticsLabel('Rakunček'), findsOneWidget);
+    expect(
+      t.getSemantics(find.bySemanticsLabel('Rakunček')),
+      isSemantics(isButton: true, hasTapAction: true, onTapHint: 'Pobožaj'),
+    );
+    final seen = _record(_controllerOf(t));
+    t.semantics.tap(find.semantics.byLabel('Rakunček'));
+    await t.pump();
+    expect(seen, [RaccoonMotion.head]);
+    expect(_anyOf(_lines(RaccoonReaction.head)), findsOneWidget);
+    sem.dispose();
+  });
+
+  testWidgets('logging a sad mood turns calm: sip only, no line, no hop', (
+    t,
+  ) async {
+    await _pumpFun(t);
+    final seen = _record(_controllerOf(t));
+    await t.tap(find.text('Zabeleži dan'));
+    await settle(t);
+    await t.ensureVisible(find.text('Žalostno'));
+    await settle(t);
+    await t.tap(find.text('Žalostno'));
+    await settle(t);
+    t.takeAnnouncements();
+    await t.tapAt(const Offset(20, 20));
+    await settle(t);
+    expect(seen, [RaccoonMotion.bedSip]);
+    expect(_anyOf(_allLines), findsNothing);
+    expect(t.takeAnnouncements(), isEmpty);
+  });
+
+  testWidgets('bubble text scaling is capped at 1.5', (t) async {
+    t.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    final c = RaccoonSpriteController();
+    addTearDown(c.dispose);
+    await t.pumpWidget(_host(scene: RaccoonScene.outdoor, controller: c));
+    await _run(t, 200);
+    await t.tapAt(_nose(t));
+    await t.pump();
+    final text = find.descendant(
+      of: find.byType(RaccoonStage),
+      matching: _anyOf(_allLines),
+    );
+    expect(text, findsOneWidget);
+    expect(MediaQuery.textScalerOf(t.element(text)).scale(10), 15);
+    expect(t.takeAnnouncements().single.message, t.widget<Text>(text).data);
+    await _run(t, 2000);
+  });
 }

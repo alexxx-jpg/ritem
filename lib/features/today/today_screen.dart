@@ -206,6 +206,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final before = _snapshot(day);
     await showLogSheet(context, day);
     final b = await before;
+    // Znana omejitev: opomba, shranjena šele v dispose lista, lahko zamudi.
     final a = await _snapshot(day);
     if (!mounted || b == null || a == null) return;
     if (!_sameLogs(b, a)) _raccoon.celebrate();

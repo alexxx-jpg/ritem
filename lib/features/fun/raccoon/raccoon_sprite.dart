@@ -23,9 +23,11 @@ class RaccoonSpriteController extends ChangeNotifier {
 
   /// Zadnji zahtevani gib, tudi ko je že končan (ali ga je »zmanjšaj
   /// gibanje« takoj zaključil).
+  @visibleForTesting
   RaccoonMotion? get lastRequested => _lastRequested;
 
   /// Število zahtev [play] doslej.
+  @visibleForTesting
   int get requests => _requests;
 
   /// Prekine trenutni gib in enkrat odigra [m].

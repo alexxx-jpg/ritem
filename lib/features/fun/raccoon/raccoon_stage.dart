@@ -218,7 +218,12 @@ class _RaccoonStageState extends State<RaccoonStage>
                       constraints: BoxConstraints(
                         maxWidth: math.max(120, math.min(260, w - 24)),
                       ),
-                      child: _Bubble(text: line),
+                      // Oblaček raste navzgor; pri velikem besedilu bi segel
+                      // v pas s tednom. Bralnik prebere celoten stavek.
+                      child: MediaQuery.withClampedTextScaling(
+                        maxScaleFactor: 1.5,
+                        child: _Bubble(text: line),
+                      ),
                     ),
                   ),
                 ),

@@ -1,0 +1,153 @@
+{
+  "fps": 15,
+  "size": 440,
+  "motions": {
+    "idle": {
+      "frames": 24,
+      "loop": true,
+      "pingPong": true,
+      "layers": [
+        "body",
+        "outfit"
+      ]
+    },
+    "blink": {
+      "frames": 8,
+      "loop": false,
+      "pingPong": false,
+      "layers": [
+        "body",
+        "outfit"
+      ]
+    },
+    "wave": {
+      "frames": 20,
+      "loop": false,
+      "pingPong": false,
+      "layers": [
+        "body",
+        "outfit"
+      ]
+    },
+    "head": {
+      "frames": 16,
+      "loop": false,
+      "pingPong": false,
+      "layers": [
+        "body",
+        "outfit"
+      ]
+    },
+    "nose": {
+      "frames": 18,
+      "loop": false,
+      "pingPong": false,
+      "layers": [
+        "body",
+        "outfit"
+      ]
+    },
+    "belly": {
+      "frames": 18,
+      "loop": false,
+      "pingPong": false,
+      "layers": [
+        "body",
+        "outfit"
+      ]
+    },
+    "tail": {
+      "frames": 18,
+      "loop": false,
+      "pingPong": false,
+      "layers": [
+        "body",
+        "outfit"
+      ]
+    },
+    "hop": {
+      "frames": 18,
+      "loop": false,
+      "pingPong": false,
+      "layers": [
+        "body",
+        "outfit"
+      ]
+    },
+    "hit": {
+      "frames": 18,
+      "loop": false,
+      "pingPong": false,
+      "layers": [
+        "body",
+        "outfit"
+      ]
+    },
+    "bedIdle": {
+      "frames": 24,
+      "loop": true,
+      "pingPong": true,
+      "layers": [
+        "body"
+      ]
+    },
+    "bedSip": {
+      "frames": 22,
+      "loop": false,
+      "pingPong": false,
+      "layers": [
+        "body"
+      ]
+    },
+    "cozyIdle": {
+      "frames": 24,
+      "loop": true,
+      "pingPong": true,
+      "layers": [
+        "body"
+      ]
+    },
+    "cozySip": {
+      "frames": 22,
+      "loop": false,
+      "pingPong": false,
+      "layers": [
+        "body"
+      ]
+    },
+    "cozyWave": {
+      "frames": 20,
+      "loop": false,
+      "pingPong": false,
+      "layers": [
+        "body"
+      ]
+    }
+  },
+  "hitboxes": {
+    "head": [
+      0.17,
+      0.188,
+      0.562,
+      0.53
+    ],
+    "nose": [
+      0.358,
+      0.571,
+      0.147,
+      0.099
+    ],
+    "belly": [
+      0.321,
+      0.663,
+      0.242,
+      0.256
+    ],
+    "tail": [
+      0.506,
+      0.48,
+      0.252,
+      0.422
+    ]
+  }
+}

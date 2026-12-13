@@ -82,6 +82,22 @@ flutter:
 
   assets:
     - assets/licenses/
+    # Rakunček (Fun): Flutter ne vključi podimenikov samodejno.
+    - assets/raccoon/
+    - assets/raccoon/idle/
+    - assets/raccoon/blink/
+    - assets/raccoon/wave/
+    - assets/raccoon/head/
+    - assets/raccoon/nose/
+    - assets/raccoon/belly/
+    - assets/raccoon/tail/
+    - assets/raccoon/hop/
+    - assets/raccoon/hit/
+    - assets/raccoon/bedIdle/
+    - assets/raccoon/bedSip/
+    - assets/raccoon/cozyIdle/
+    - assets/raccoon/cozySip/
+    - assets/raccoon/cozyWave/
 
   fonts:
     - family: Manrope

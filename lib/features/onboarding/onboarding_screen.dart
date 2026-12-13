@@ -3,9 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/db/period_repository.dart';
+import '../../core/clock.dart';
 import '../../core/theme/colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/labels.dart';
+import '../../core/model/enums.dart';
+import '../fun/raccoon/raccoon_motion.dart';
+import '../fun/raccoon/raccoon_sprite.dart';
+import '../fun/scene/scene_rules.dart';
 import 'onboarding_controller.dart';
 import 'steps/categories_step.dart';
 import 'steps/cycle_step.dart';
@@ -32,12 +37,22 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   int _step = 0;
   bool _busy = false;
+  final _hop = RaccoonSpriteController();
+
+  @override
+  void dispose() {
+    _hop.dispose();
+    super.dispose();
+  }
 
   bool get _skipsCycle => ref.read(onboardingControllerProvider).skipsCycleStep;
 
   void _next() {
     FocusScope.of(context).unfocus();
     if (_step == _stepCount - 1) {
+      if (ref.read(onboardingControllerProvider).style == VisualStyle.fun) {
+        _hop.play(RaccoonMotion.hop);
+      }
       _finish();
       return;
     }
@@ -80,6 +95,25 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         .showSnackBar(SnackBar(content: Text(message(l))));
   }
 
+  Widget _lastStep() {
+    final today = ref.read(todayProvider);
+    return Column(
+      children: [
+        const RemindersStep(),
+        if (ref.read(onboardingControllerProvider).style ==
+            VisualStyle.fun) ...[
+          const SizedBox(height: 24),
+          RaccoonSprite(
+            loop: RaccoonMotion.idle,
+            width: 96,
+            outfit: outfitFor(RaccoonScene.outdoor, seasonOf(today)),
+            controller: _hop,
+          ),
+        ],
+      ],
+    );
+  }
+
   Widget _stepWidget() => switch (_step) {
     0 => const WelcomeStep(),
     1 => const NameStep(),
@@ -87,7 +121,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     3 => const LastPeriodStep(),
     4 => const CycleStep(),
     5 => const CategoriesStep(),
-    _ => const RemindersStep(),
+    _ => _lastStep(),
   };
 
   @override
@@ -96,6 +130,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final c = Theme.of(context).extension<RitemColors>()!;
     // Osnutek mora živeti, dokler je čarovnik odprt.
     ref.watch(onboardingControllerProvider.select((_) => null));
+    final styleChosen =
+        ref.watch(onboardingControllerProvider.select((d) => d.style)) != null;
 
     final isFirst = _step == 0;
     final isLast = _step == _stepCount - 1;
@@ -165,7 +201,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      onPressed: _busy ? null : _next,
+                      onPressed: _busy || (isFirst && !styleChosen)
+                          ? null
+                          : _next,
                       child: Text(primaryLabel),
                     ),
                     if (!isFirst) ...[

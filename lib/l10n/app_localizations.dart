@@ -668,6 +668,36 @@ abstract class AppLocalizations {
   /// **'Vse ostane na tem telefonu. Brez računa, brez oglasov.'**
   String get obWelcomeBody;
 
+  /// No description provided for @obStyleClassicTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Classic'**
+  String get obStyleClassicTitle;
+
+  /// No description provided for @obStyleClassicBody.
+  ///
+  /// In sl, this message translates to:
+  /// **'Miren videz, brez lika.'**
+  String get obStyleClassicBody;
+
+  /// No description provided for @obStyleFunTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Fun'**
+  String get obStyleFunTitle;
+
+  /// No description provided for @obStyleFunBody.
+  ///
+  /// In sl, this message translates to:
+  /// **'Z rakunčkom, ki se odziva na dotik.'**
+  String get obStyleFunBody;
+
+  /// No description provided for @obStyleHint.
+  ///
+  /// In sl, this message translates to:
+  /// **'Izberi slog. Kasneje ga lahko spremeniš v nastavitvah.'**
+  String get obStyleHint;
+
   /// No description provided for @obStart.
   ///
   /// In sl, this message translates to:

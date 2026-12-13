@@ -7,6 +7,7 @@ import 'package:ritem/core/model/log_category.dart';
 import 'package:ritem/core/widgets/category_chip.dart';
 
 import '../../helpers.dart';
+import 'reduce_motion.dart';
 
 /// Testna aplikacija s privzetimi (nedokončanimi) nastavitvami.
 Future<TestHarness> pumpOnboarding(WidgetTester t) => pumpTestApp(t);
@@ -47,8 +48,12 @@ const modes = {
 };
 
 void main() {
+  reduceMotionForWizardTests();
+
   testWidgets('happy path saves settings and last period', (t) async {
     final h = await pumpOnboarding(t);
+    await tapText(t, 'Classic');
+    await tapText(t, 'Classic');
     await tapText(t, 'Začni');
     await t.enterText(find.byType(TextField), 'Ana');
     await tapText(t, 'Naprej');
@@ -74,6 +79,8 @@ void main() {
 
   testWidgets('skipping every step keeps defaults and no period', (t) async {
     final h = await pumpOnboarding(t);
+    await tapText(t, 'Classic');
+    await tapText(t, 'Classic');
     await tapText(t, 'Začni');
     for (var i = 0; i < 5; i++) {
       await tapText(t, 'Preskoči');
@@ -99,6 +106,8 @@ void main() {
   ) async {
     final h = await pumpOnboarding(t);
     h.reminders.permissionGranted = false; // zavrnitev ne ustavi čarovnika
+    await tapText(t, 'Classic');
+    await tapText(t, 'Classic');
     await tapText(t, 'Začni');
     for (var i = 0; i < 5; i++) {
       await tapText(t, 'Preskoči');
@@ -113,6 +122,8 @@ void main() {
 
   testWidgets('finishing with the period reminder off does not ask', (t) async {
     final h = await pumpOnboarding(t);
+    await tapText(t, 'Classic');
+    await tapText(t, 'Classic');
     await tapText(t, 'Začni');
     for (var i = 0; i < 5; i++) {
       await tapText(t, 'Preskoči');
@@ -137,6 +148,8 @@ void main() {
         ),
       ],
     );
+    await tapText(t, 'Classic');
+    await tapText(t, 'Classic');
     await tapText(t, 'Začni');
     await tapText(t, 'Preskoči');
     await tapText(t, 'Preskoči');
@@ -163,6 +176,8 @@ void main() {
 
   testWidgets('perimenopause preselects hot flashes and sleep', (t) async {
     final h = await pumpOnboarding(t);
+    await tapText(t, 'Classic');
+    await tapText(t, 'Classic');
     await tapText(t, 'Začni');
     await tapText(t, 'Preskoči');
     await tapText(t, 'Perimenopavza');
@@ -186,6 +201,8 @@ void main() {
   testWidgets('postpartum without return skips cycle step and stores birth '
       'date', (t) async {
     final h = await pumpOnboarding(t);
+    await tapText(t, 'Classic');
+    await tapText(t, 'Classic');
     await tapText(t, 'Začni');
     await tapText(t, 'Preskoči');
     await tapText(t, 'Po porodu ali dojim');
@@ -217,6 +234,8 @@ void main() {
 
   testWidgets('sex chip is never preselected', (t) async {
     await pumpOnboarding(t);
+    await tapText(t, 'Classic');
+    await tapText(t, 'Classic');
     await tapText(t, 'Začni');
     await tapText(t, 'Preskoči');
     for (final entry in modes.entries) {

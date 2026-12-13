@@ -6,6 +6,7 @@ import 'package:ritem/core/model/user_settings.dart';
 import 'package:ritem/features/reminders/reminder_plan.dart';
 
 import '../../helpers.dart';
+import '../onboarding/reduce_motion.dart';
 
 const a = [
   Day(2026, 8, 1),
@@ -22,6 +23,8 @@ List<Period> closed(List<Day> starts) => [
 const done = UserSettings(onboardingDone: true, regularity: Regularity.mostly);
 
 void main() {
+  reduceMotionForWizardTests();
+
   testWidgets('app syncs period reminder and drops it once period starts', (
     t,
   ) async {

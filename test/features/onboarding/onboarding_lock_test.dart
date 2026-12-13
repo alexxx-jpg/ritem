@@ -6,6 +6,7 @@ import 'package:ritem/features/lock/lock_gate.dart';
 import 'package:ritem/features/lock/lock_screen.dart';
 
 import '../../helpers.dart';
+import 'reduce_motion.dart';
 
 const _needsDeviceLock =
     'Za zaklep najprej nastavi kodo za odklep telefona. '
@@ -43,6 +44,7 @@ Future<TestHarness> toLastStep(
     t,
     auth: FakeAuthenticator()..deviceSecure = deviceSecure,
   );
+  await tapText(t, 'Classic');
   await tapText(t, 'Začni');
   for (var i = 0; i < 5; i++) {
     await tapText(t, 'Preskoči');
@@ -60,6 +62,8 @@ bool lockSwitch(WidgetTester t) => t
     .value;
 
 void main() {
+  reduceMotionForWizardTests();
+
   testWidgets('step 7 lock: PIN, finish, locked on the next start', (t) async {
     final h = await toLastStep(t);
     expect(find.text('Zakleni s PIN-om'), findsOneWidget);

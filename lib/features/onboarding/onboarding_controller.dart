@@ -34,6 +34,7 @@ class OnboardingDraft {
     this.categoriesTouched = false,
     this.periodReminder = true,
     this.lockEnabled = false,
+    this.style,
   });
 
   final String? name;
@@ -58,6 +59,9 @@ class OnboardingDraft {
   /// Zaklep s PIN-om; PIN se v shrambo PIN-a shrani že v koraku 7.
   final bool lockEnabled;
 
+  /// Izbran slog; `null`, dokler uporabnica še ni izbrala.
+  final VisualStyle? style;
+
   /// Po porodu brez vrnjene menstruacije: ni koledarja menstruacije in
   /// korak 5 se preskoči.
   bool get skipsCycleStep =>
@@ -78,6 +82,7 @@ class OnboardingDraft {
     bool? categoriesTouched,
     bool? periodReminder,
     bool? lockEnabled,
+    VisualStyle? style,
   }) => OnboardingDraft(
     name: identical(name, _unset) ? this.name : name as String?,
     mode: mode ?? this.mode,
@@ -99,6 +104,7 @@ class OnboardingDraft {
     categoriesTouched: categoriesTouched ?? this.categoriesTouched,
     periodReminder: periodReminder ?? this.periodReminder,
     lockEnabled: lockEnabled ?? this.lockEnabled,
+    style: style ?? this.style,
   );
 }
 
@@ -173,6 +179,8 @@ class OnboardingController extends Notifier<OnboardingDraft> {
   void setPeriodReminder(bool value) =>
       state = state.copyWith(periodReminder: value);
 
+  void setStyle(VisualStyle s) => state = state.copyWith(style: s);
+
   void setLockEnabled(bool value) => state = state.copyWith(lockEnabled: value);
 
   /// Shrani zadnjo menstruacijo (če je izbrana) in nato nastavitve z
@@ -210,6 +218,7 @@ class OnboardingController extends Notifier<OnboardingDraft> {
           birthDate: d.mode == LifeMode.postpartum ? d.birthDate : null,
           periodReminder: d.periodReminder,
           lockEnabled: d.lockEnabled,
+          style: d.style ?? VisualStyle.classic,
           onboardingDone: true,
         ),
       );

@@ -349,6 +349,22 @@ class AppLocalizationsSl extends AppLocalizations {
       'Vse ostane na tem telefonu. Brez računa, brez oglasov.';
 
   @override
+  String get obStyleClassicTitle => 'Classic';
+
+  @override
+  String get obStyleClassicBody => 'Miren videz, brez lika.';
+
+  @override
+  String get obStyleFunTitle => 'Fun';
+
+  @override
+  String get obStyleFunBody => 'Z rakunčkom, ki se odziva na dotik.';
+
+  @override
+  String get obStyleHint =>
+      'Izberi slog. Kasneje ga lahko spremeniš v nastavitvah.';
+
+  @override
   String get obStart => 'Začni';
 
   @override

@@ -341,6 +341,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Everything stays on this phone. No account, no ads.';
 
   @override
+  String get obStyleClassicTitle => 'Classic';
+
+  @override
+  String get obStyleClassicBody => 'A calm look, no character.';
+
+  @override
+  String get obStyleFunTitle => 'Fun';
+
+  @override
+  String get obStyleFunBody => 'With a raccoon that reacts to your touch.';
+
+  @override
+  String get obStyleHint =>
+      'Choose a style. You can change it later in settings.';
+
+  @override
   String get obStart => 'Start';
 
   @override

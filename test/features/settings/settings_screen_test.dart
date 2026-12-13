@@ -1,21 +1,26 @@
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ritem/core/model/enums.dart';
+import 'package:ritem/core/db/database.dart';
 import 'package:ritem/core/model/user_settings.dart';
+import 'package:ritem/features/fun/raccoon/raccoon_frames.dart';
 
+import '../../fakes/fake_raccoon_frames.dart';
 import '../../helpers.dart';
 
 Future<TestHarness> openSettings(
   WidgetTester t, {
   UserSettings settings = const UserSettings(onboardingDone: true),
   bool tall = true,
+  List<Override> Function(AppDatabase db)? overrides,
 }) async {
   if (tall) {
     t.view.physicalSize = const Size(1080, 3600);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
   }
-  final h = await pumpTestApp(t, settings: settings);
+  final h = await pumpTestApp(t, settings: settings, overrides: overrides);
   await t.tap(find.text('Nastavitve'));
   await settle(t);
   return h;
@@ -77,12 +82,20 @@ void main() {
   testWidgets('settings: Slog shows current style and switches to Classic', (
     t,
   ) async {
+    // Danes v slogu Fun: brez »zmanjšaj gibanje« zanka rakunčka in sneg
+    // tečeta ves čas in pumpAndSettle se ne konča.
+    t.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
     final h = await openSettings(
       t,
       settings: const UserSettings(
         onboardingDone: true,
         style: VisualStyle.fun,
       ),
+      overrides: (_) => [
+        raccoonFramesProvider.overrideWithValue(FakeRaccoonFrames()),
+      ],
     );
     expect(
       find.descendant(

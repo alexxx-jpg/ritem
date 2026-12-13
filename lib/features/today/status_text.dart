@@ -126,3 +126,11 @@ String logSummary(
   }
   return parts.take(max).join(' · ');
 }
+
+/// Pozdrav glede na uro in ime (jutro 5–9, dan 10–17, sicer večer).
+String greetingFor(int hour, String? name, AppLocalizations l) =>
+    hour >= 5 && hour < 10
+    ? (name == null ? l.greetingMorning : l.greetingMorningName(name))
+    : hour >= 10 && hour < 18
+    ? (name == null ? l.greetingDay : l.greetingDayName(name))
+    : (name == null ? l.greetingEvening : l.greetingEveningName(name));

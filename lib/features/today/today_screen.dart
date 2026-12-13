@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock.dart';
+import '../../core/day.dart';
 import '../../core/db/period_repository.dart';
 import '../../core/db/providers.dart';
 import '../../core/model/enums.dart';
@@ -15,8 +16,11 @@ import '../../l10n/app_localizations.dart';
 import '../../l10n/date_format.dart';
 import '../../l10n/labels.dart';
 import '../disclaimer/fertile_disclaimer.dart';
+import '../fun/fun_today.dart';
+import '../fun/raccoon/raccoon_sprite.dart';
 import '../log/log_sheet.dart';
 import 'cycle_ring.dart';
+import 'phase_chip.dart';
 import 'status_text.dart';
 import 'today_providers.dart';
 
@@ -31,6 +35,13 @@ class TodayScreen extends ConsumerStatefulWidget {
 class _TodayScreenState extends ConsumerState<TodayScreen> {
   bool _disclaimerScheduled = false;
   bool _busy = false;
+  final _raccoon = RaccoonSpriteController();
+
+  @override
+  void dispose() {
+    _raccoon.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,19 +71,29 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       );
     }
 
+    final open = _openPeriod(settings);
+    final actions = TodayActions(
+      openLog: _openLog,
+      openLogFor: _openLogFor,
+      startOrEnd: _busy
+          ? null
+          : open == null
+          ? _startPeriod
+          : () => _endPeriod(open),
+      startOrEndLabel: open == null ? l.periodStarted : l.periodEnded,
+      raccoon: _raccoon,
+    );
+    if (settings.style == VisualStyle.fun) {
+      return FunTodayBody(actions: actions);
+    }
+
     final text = describeStatus(status, l, localeCode);
     final since = daysSinceLastStartOf(status);
     final logs = ref.watch(todayLogsProvider).value ?? const {};
     final summary = logSummary(logs, l, localeCode);
-    final open = _openPeriod(settings);
 
     final hour = ref.watch(clockProvider).now().hour;
-    final name = settings.name;
-    final greeting = hour >= 5 && hour < 10
-        ? (name == null ? l.greetingMorning : l.greetingMorningName(name))
-        : hour >= 10 && hour < 18
-        ? (name == null ? l.greetingDay : l.greetingDayName(name))
-        : (name == null ? l.greetingEvening : l.greetingEveningName(name));
+    final greeting = greetingFor(hour, settings.name, l);
 
     return SafeArea(
       child: SingleChildScrollView(
@@ -113,7 +134,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             ],
             if (text.chip case final chip?) ...[
               const SizedBox(height: 10),
-              _Chip(label: chip),
+              PhaseChip(label: chip),
             ],
             if (ovulation && settings.mode == LifeMode.conceiving) ...[
               const SizedBox(height: 8),
@@ -130,7 +151,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
-                onPressed: _openLog,
+                onPressed: actions.openLog,
                 child: Text(l.logDay, textAlign: TextAlign.center),
               ),
             ),
@@ -141,13 +162,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
-                onPressed: _busy
-                    ? null
-                    : open == null
-                    ? _startPeriod
-                    : () => _endPeriod(open),
+                onPressed: actions.startOrEnd,
                 child: Text(
-                  open == null ? l.periodStarted : l.periodEnded,
+                  actions.startOrEndLabel,
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -178,7 +195,9 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     return null;
   }
 
-  void _openLog() => showLogSheet(context, ref.read(todayProvider));
+  void _openLog() => _openLogFor(ref.read(todayProvider));
+
+  void _openLogFor(Day day) => showLogSheet(context, day);
 
   Future<void> _startPeriod() {
     final today = ref.read(todayProvider);
@@ -246,33 +265,6 @@ class _Headline extends StatelessWidget {
       ),
       textAlign: TextAlign.center,
       style: style,
-    );
-  }
-}
-
-class _Chip extends StatelessWidget {
-  const _Chip({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = Theme.of(context).extension<RitemColors>()!;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-      decoration: BoxDecoration(
-        color: c.chip,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        label,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w600,
-          color: c.onChip,
-        ),
-      ),
     );
   }
 }

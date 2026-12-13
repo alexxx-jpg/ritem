@@ -23,4 +23,10 @@ abstract final class FunPalette {
   static const Color roomWallCalm = Color(0xFF2F2A55);
   static const Color lavenderLight = Color(0xFFC9C0E6);
   static const Color lightsWire = Color(0xFF6F6890);
+
+  /// Podlaga ploščice dneva v tedenskem traku: rgba(30,27,46,.45).
+  static const Color tileBacking = Color(0x73 << 24 | 0x1E1B2E);
+
+  /// Besedilo na zapolnjeni (današnji) ploščici.
+  static const Color tileInk = Color(0xFF1E1B2E);
 }

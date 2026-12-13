@@ -204,6 +204,13 @@ void main() {
     expect(w('bar-2026-10-25'), closeTo(w('bar-2026-03-01'), 0.01));
     expect(w('bar-2026-09-01'), closeTo(w('bar-2026-10-25') / 2, 0.01));
     expect(find.text('153 dni'), findsOneWidget);
+    // Preostanek cikla (vijolični del) mora biti viden v polni višini stolpca.
+    final rest = find.descendant(
+      of: find.byKey(const Key('bar-2026-10-25')),
+      matching: find.byType(ColoredBox),
+    );
+    expect(t.getSize(rest.last).height, 10);
+    expect(t.getSize(rest.last).width, greaterThan(w('bar-2026-10-25') / 2));
     expect(
       find.bySemanticsLabel('Cikel od 25. 10., 28 dni, menstruacija 5 dni'),
       findsOneWidget,

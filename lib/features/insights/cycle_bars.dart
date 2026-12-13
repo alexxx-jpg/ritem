@@ -200,6 +200,7 @@ class _Bar extends StatelessWidget {
                 width: width,
                 height: 10,
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Container(width: periodWidth, color: c.accent),
                     Expanded(

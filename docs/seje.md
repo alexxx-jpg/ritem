@@ -11,8 +11,8 @@ dejanske kode, ne predvidevanj. Ob koncu vsake seje: commit, push in posodobi ta
 |---|---|---|---|
 | 1 | Temelji (načrt že napisan) — izvedi | Mac | ✅ končano 10. 12. 2026 (veja `plan-01`, ni še združena v `main`) |
 | 2 | Koledar + Vpogledi — napiši načrt, izvedi | Mac | ✅ končano 10. 12. 2026 (veja `plan-02` iz `plan-01`, ni še združena v `main`) |
-| 3 | Nastavitve, opomniki, zaklep — napiši načrt, izvedi | **Mac** | ⏳ naslednja |
-| 4 | Izvoz/uvoz, PDF, izbris podatkov — napiši načrt, izvedi | Mac | čaka na 3 |
+| 3 | Nastavitve, opomniki, zaklep — napiši načrt, izvedi | Mac | ✅ končano 13. 12. 2026 (veja `plan-03` iz `plan-02`, ni še združena v `main`) |
+| 4 | Izvoz/uvoz, PDF, izbris podatkov — napiši načrt, izvedi | **Mac** | ⏳ naslednja |
 | 5 | Plus + priprava objave — napiši načrt, izvedi | Mac | čaka na 4 in P |
 | P | Pravna besedila in besedila za trgovine | oblak ali Mac | kadarkoli, vzporedno |
 
@@ -151,7 +151,55 @@ zahteve Apple/Google preveri na spletu. Posodobi docs/seje.md, commit in push.
   `settle(t)`. Skupni pomočniki koledarja: `test/features/calendar/calendar_test_utils.dart`
   (`closed`, `done`, `openCalendar`, `tapDay`).
 
+### Stanje po seji 3 (13. 12. 2026)
+
+- Načrt: `docs/superpowers/plans/2026-12-10-ritem-03-nastavitve-opomniki-zaklep.md` (9 nalog +
+  popravki končnega pregleda). Veja `plan-03` (iz `plan-02`). **Nobena veja še ni v `main`.**
+- `flutter test`: 324/324 zelenih. `flutter analyze`: brez opozoril. `check_privacy.sh`: OK.
+- Ročni kontrolni seznam `docs/checklists/plan-03-device-checks.md`: na Android emulatorju preverjen
+  zakrit predogled opravil; ostalo (Face ID, prstni odtis, prihod obvestil, ponovni zagon, API ≤ 32
+  za `FLAG_SECURE`, iOS pokrov) čaka na napravo.
+- Po seji popravljeno: v Vpogledih je bil vijolični del stolpca cikla nevidne višine (0 px).
+
+### Kje se koda razlikuje od načrta 3
+
+- **Novi paketi:** `flutter_local_notifications` 23, `timezone`, `flutter_timezone`, `local_auth` 3
+  (+ neposredno `local_auth_android`/`local_auth_darwin` zaradi lokaliziranih besedil pogovora),
+  `crypto`. `http` pride prehodno prek `timezone`; `check_privacy.sh` dovoli `http` samo, če ga
+  zahteva izključno `timezone` (neposredna odvisnost pade). Vtičnik doda še `VIBRATE`; `INTERNET` ni.
+  `compileSdk` = 37 (zahteva vtičnika), core library desugaring vklopljen.
+- **Vsa pisanja nastavitev gredo prek `settingsEditorProvider`** (`lib/core/db/settings_editor.dart`):
+  zaporedno, vsaka sprememba se uporabi na sveže naloženih nastavitvah (prej so hitri dotiki izgubljali
+  spremembe). Izjema: čarovnik (`finish` v transakciji z menstruacijo). Napaka → `errGeneric` SnackBar
+  (`lib/features/settings/update_settings.dart`).
+- `OptionRow`, `StepperRow` so v `lib/core/widgets/`. `CategoryChip` ima onemogočeno stanje in besedilo
+  se lomi (prej preliv pri veliki pisavi). »Kaj beležim« nima čipa za opombe (kot čarovnik).
+- Opomniki: besedilo »čez 2 dneva« (pravilna dvojina). Jezik obvestil iz `localeCode` ali sistemskega
+  (`lib/l10n/app_locale.dart`). Obvestila `NotificationVisibility.private`. Če časovni pas ni znan:
+  `Etc/GMT±N` ali UTC. Ob odklonjenem dovoljenju v čarovniku opomnik ostane vklopljen (telefon ga ne
+  prikaže).
+- **Zaklep:** PIN (PBKDF2, v izolatu) v `flutter_secure_storage` (`pin_v1`). Zapora po 5 napakah je
+  **samo v pomnilniku** (po ponovnem zagonu se ponastavi) — zaklep ščiti vmesnik, podatke ščiti
+  šifriranje. Izklop/sprememba PIN-a v nastavitvah zahteva trenutni PIN (pozabljen PIN se ponastavi na
+  zaklepnem zaslonu s kodo telefona). Koda telefona se preveri samo ob vklopu: če jo uporabnica pozneje
+  odstrani in pozabi PIN, vmesnika ni mogoče odkleniti (podatki ostanejo). Ob `inactive` (ko je zaklep
+  vklopljen) LockGate pokaže neprozoren pokrov, da ob vrnitvi ni vidna vsebina; pokrov se pokaže tudi ob
+  potegu obvestil/razdeljenem zaslonu. Pogovor za biometrijo je lokaliziran (`authTitle`, `authHint`).
+- `MainActivity` je `FlutterFragmentActivity` (AppCompat temi). Predogled opravil: Android 13+
+  `setRecentsScreenshotEnabled(false)`, starejši `FLAG_SECURE` (prepreči tudi posnetke zaslona);
+  iOS pokrov v `SceneDelegate`. `sl.lproj/InfoPlist.strings` za Face ID.
+- Splošne informacije: folikularna/lutealna kartica govorita o »ocenjeni ovulaciji« (pravilo »ocena«).
+  Test nad ARB preverja pravila besedil. Licence: SQLCipher (uradni LICENSE.md), OpenSSL, Manrope.
+
 ### Odprto za naslednje načrte
+
+- Iz seje 3: opomniki se ne osvežijo ob spremembi časovnega pasu ali sistemskega jezika (dokler se ne
+  spremeni kaj drugega); en neuspešen `zonedSchedule` ustavi ostale v istem `sync`; zaslon Opomniki
+  ne preveri, ali so obvestila v telefonu dovoljena; ni testa za napake razporejevalnika.
+- Načrt 4: `LockController.runUnguarded` okoli menija za deljenje in izbirnika datotek; ID 4 za
+  mesečni opomnik za izvoz (`planReminders`); razdelek »Podatki« v Nastavitvah za izvoz/uvoz/izbris.
+
+#### Starejše
 
 - Iz seje 2 (manjše): povprečna menstruacija v vpogledih šteje tudi privzete konce (pretekli
   začetek dobi `periodLength`); če se shranjevanje »videno« ne posreči, se opozorilo pokaže šele ob

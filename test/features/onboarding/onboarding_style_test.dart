@@ -162,5 +162,31 @@ void main() {
       s = (await t.runAsync(h.settings.load))!;
       expect(s.onboardingDone, isTrue);
     });
+
+    testWidgets('leaving mid-hop leaves no pending timer', (t) async {
+      await pumpLive(t);
+      await tapLive(t, find.byKey(const Key('style-fun')));
+      await tapLive(t, find.text('Začni'));
+      for (var i = 0; i < 5; i++) {
+        await tapLive(t, find.text('Preskoči'));
+      }
+      await t.tap(find.text('Pripravljeno'));
+      await t.pump(const Duration(milliseconds: 50));
+      await t.pumpWidget(const SizedBox.shrink());
+      // Test se konča brez "Timer is still pending".
+    });
+  });
+
+  testWidgets('reduce motion: Fun finishes at once, no pending timer', (
+    t,
+  ) async {
+    final h = await _pump(t);
+    await _tap(t, find.byKey(const Key('style-fun')));
+    await _toEnd(t);
+    await t.tap(find.text('Pripravljeno'));
+    await t.pump();
+    await settle(t);
+    final s = (await t.runAsync(h.settings.load))!;
+    expect(s.onboardingDone, isTrue);
   });
 }

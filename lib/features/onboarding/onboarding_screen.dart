@@ -41,9 +41,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   bool _busy = false;
   bool _hopping = false;
   final _hop = RaccoonSpriteController();
+  Timer? _hopTimer;
+  Completer<void>? _hopDone;
+  VoidCallback? _hopListener;
 
   @override
   void dispose() {
+    _cancelHopWait();
+    _endHopWait();
     _hop.dispose();
     super.dispose();
   }
@@ -86,19 +91,29 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   /// Pusti rakunčku poskočiti, preden se čarovnik zapre (največ 600 ms).
   Future<void> _playHop() async {
     setState(() => _hopping = true);
-    final done = Completer<void>();
-    void listener() {
-      if (_hop.playing == null && !done.isCompleted) done.complete();
-    }
-
-    _hop.addListener(listener);
+    final done = _hopDone = Completer<void>();
+    _hopListener = () {
+      if (_hop.playing == null) _endHopWait();
+    };
+    _hop.addListener(_hopListener!);
+    _hopTimer = Timer(const Duration(milliseconds: 600), _endHopWait);
     _hop.play(RaccoonMotion.hop);
-    await Future.any([
-      done.future,
-      Future<void>.delayed(const Duration(milliseconds: 600)),
-    ]);
-    _hop.removeListener(listener);
+    await done.future;
+    _cancelHopWait();
     if (mounted) setState(() => _hopping = false);
+  }
+
+  void _endHopWait() {
+    final d = _hopDone;
+    if (d != null && !d.isCompleted) d.complete();
+  }
+
+  void _cancelHopWait() {
+    _hopTimer?.cancel();
+    _hopTimer = null;
+    final l = _hopListener;
+    if (l != null) _hop.removeListener(l);
+    _hopListener = null;
   }
 
   Future<void> _finish() async {

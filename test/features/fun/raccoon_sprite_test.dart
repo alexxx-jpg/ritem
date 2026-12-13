@@ -161,6 +161,37 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('second blink reuses the cached extra motion', (t) async {
+    final fake = FakeRaccoonFrames();
+    await t.pumpWidget(
+      host(fake, controller: RaccoonSpriteController(), random: Random(1)),
+    );
+    await run(t, 6200);
+    final blinkLoads = fake.requested.where((r) => r.startsWith('blink/'));
+    expect(blinkLoads, isNotEmpty);
+    final n = blinkLoads.length;
+    final loads = fake.loads;
+    await run(t, 7000);
+    expect(fake.loads, loads);
+    expect(fake.requested.where((r) => r.startsWith('blink/')).length, n);
+  });
+
+  testWidgets('outfit change mid-motion clears playing and ends it', (t) async {
+    final fake = FakeRaccoonFrames();
+    final c = RaccoonSpriteController();
+    final ended = <RaccoonMotion>[];
+    await t.pumpWidget(host(fake, controller: c, onMotionEnd: ended.add));
+    await run(t, 200);
+    c.play(RaccoonMotion.head);
+    await t.pumpWidget(
+      host(fake, controller: c, outfit: false, onMotionEnd: ended.add),
+    );
+    await run(t, 300);
+    expect(c.playing, isNull);
+    expect(ended, [RaccoonMotion.head]);
+    expect(t.takeException(), isNull);
+  });
+
   group('manifest', () {
     test('parses the real asset file', () {
       final json = jsonDecode(

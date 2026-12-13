@@ -98,6 +98,7 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
   RaccoonMotion? _current;
   bool _oneShot = false;
   RaccoonMotion? _userMotion;
+  RaccoonMotion? _extra; // zadnji dodatni gib ostane dekodiran
   int _frame = 0;
   int _handledRequest = 0;
   Duration _now = Duration.zero;
@@ -185,9 +186,20 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
     _clips.clear();
     _loading.clear();
     _current = null;
+    _extra = null;
     _oneShot = false;
     _frame = 0;
     _disposeLater(old);
+    final pending = _userMotion ?? _controller.playing;
+    _userMotion = null;
+    if (pending != null) {
+      // Ne obveščaj sredi gradnje; gib je bil prekinjen, zato ga zaključi.
+      scheduleMicrotask(() {
+        if (!mounted) return;
+        _controller._finish(pending);
+        widget.onMotionEnd?.call(pending);
+      });
+    }
   }
 
   void _disposeLater(List<_Clip> clips) {
@@ -201,7 +213,7 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
 
   /// Obdrži samo trenutno zanko in prikazani gib.
   void _evict() {
-    final keep = {widget.loop, _current};
+    final keep = {widget.loop, _current, _extra};
     final drop = _clips.keys.where((m) => !keep.contains(m)).toList();
     final gone = <_Clip>[];
     for (final m in drop) {
@@ -319,6 +331,7 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
     }
     setState(() {
       _current = m;
+      if (m != widget.loop) _extra = m;
       _oneShot = true;
       _frame = 0;
       _start = _now;
@@ -395,9 +408,18 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
     }
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTapUp: (d) => widget.onTapZone?.call(
-        manifest.zoneAt(Offset(d.localPosition.dx / w, d.localPosition.dy / w)),
-      ),
+      onTapUp: (d) {
+        final size = context.size;
+        if (size == null || size.isEmpty) return;
+        widget.onTapZone?.call(
+          manifest.zoneAt(
+            Offset(
+              d.localPosition.dx / size.width,
+              d.localPosition.dy / size.height,
+            ),
+          ),
+        );
+      },
       child: SizedBox(
         width: w,
         height: w,

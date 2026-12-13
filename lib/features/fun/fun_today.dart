@@ -99,9 +99,9 @@ class FunTodayBody extends ConsumerWidget {
                   if (text.headline.isNotEmpty) ...[
                     const SizedBox(height: 10),
                     _FunHeadline(
+                      status: status,
                       headline: text.headline,
                       accent: text.accentPart,
-                      cycleDay: cycleDayOf(status),
                     ),
                   ],
                   if (text.chip case final chip?) ...[
@@ -254,36 +254,46 @@ class _RaccoonSlot extends StatelessWidget {
   }
 }
 
-/// Velik napis stanja. Poudarek je velik, ostanek napisa je podnapis.
+/// Velik napis stanja. Poudarek je velik, ostanek napisa je podnapis. Med
+/// menstruacijo (samo Fun) je poudarek »N. dan«, podnapis »menstruacije«.
 class _FunHeadline extends StatelessWidget {
   const _FunHeadline({
+    required this.status,
     required this.headline,
     required this.accent,
-    required this.cycleDay,
   });
 
+  final CycleStatus status;
   final String headline;
   final String? accent;
-  final int? cycleDay;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final c = Theme.of(context).extension<RitemColors>()!;
-    final day = cycleDay;
-    final label =
-        headline +
-        (day != null && !headline.contains('$day')
-            ? ', ${l.cycleDayA11y(day)}'
-            : '');
+    // Krog v Fun ni prikazan, zato dan cikla dodamo oznaki. Med menstruacijo
+    // je dan cikla že v napisu (»N. dan menstruacije«).
+    final day = cycleDayOf(status);
+    final label = status is InPeriod || day == null
+        ? headline
+        : '$headline, ${l.cycleDayA11y(day)}';
 
-    final a = accent;
+    final (String? a, String rest) = switch (status) {
+      InPeriod(:final dayOfPeriod) => (
+        l.periodDayAccent(dayOfPeriod),
+        l.periodDaySubtitle,
+      ),
+      _ when accent != null && headline.contains(accent!) => (
+        accent,
+        headline
+            .replaceFirst(accent!, '')
+            .replaceAll(RegExp(r'\s+'), ' ')
+            .trim(),
+      ),
+      _ => (null, headline),
+    };
     final Widget visual;
-    if (a != null && headline.contains(a)) {
-      final rest = headline
-          .replaceFirst(a, '')
-          .replaceAll(RegExp(r'\s+'), ' ')
-          .trim();
+    if (a != null) {
       visual = Column(
         mainAxisSize: MainAxisSize.min,
         children: [

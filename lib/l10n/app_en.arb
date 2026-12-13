@@ -16,6 +16,15 @@
   "periodInDays": "{count, plural, one{Period in {count} day} other{Period in {count} days}}",
   "periodExpectedBetween": "Period expected between {from} and {to}",
   "roughEstimate": "rough estimate",
+  "periodDayAccent": "Day {n}",
+  "@periodDayAccent": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "periodDaySubtitle": "of your period",
   "periodDay": "Day {n} of your period",
   "periodLate": "{count, plural, one{Period is {count} day late} other{Period is {count} days late}}",
   "daysSinceLastPeriod": "{count, plural, one{{count} day since your last period} other{{count} days since your last period}}",

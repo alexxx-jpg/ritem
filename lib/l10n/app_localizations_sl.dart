@@ -86,6 +86,14 @@ class AppLocalizationsSl extends AppLocalizations {
   String get roughEstimate => 'groba ocena';
 
   @override
+  String periodDayAccent(int n) {
+    return '$n. dan';
+  }
+
+  @override
+  String get periodDaySubtitle => 'menstruacije';
+
+  @override
   String periodDay(int n) {
     return '$n. dan menstruacije';
   }

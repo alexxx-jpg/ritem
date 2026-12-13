@@ -82,6 +82,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roughEstimate => 'rough estimate';
 
   @override
+  String periodDayAccent(int n) {
+    return 'Day $n';
+  }
+
+  @override
+  String get periodDaySubtitle => 'of your period';
+
+  @override
   String periodDay(int n) {
     return 'Day $n of your period';
   }

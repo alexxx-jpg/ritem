@@ -13,6 +13,7 @@ import 'package:ritem/features/fun/scene/fun_scene.dart';
 import 'package:ritem/features/fun/scene/scene_rules.dart';
 import 'package:ritem/features/log/log_sheet.dart';
 import 'package:ritem/features/today/cycle_ring.dart';
+import 'package:ritem/l10n/app_localizations.dart';
 
 import '../../fakes/fake_raccoon_frames.dart';
 import '../../helpers.dart';
@@ -52,8 +53,9 @@ Future<TestHarness> _pumpFun(
   );
 }
 
+/// Celotna oznaka, ne le začetek.
 Finder _semantics(String label) =>
-    find.bySemanticsLabel(RegExp('^${RegExp.escape(label)}'));
+    find.bySemanticsLabel(RegExp('^${RegExp.escape(label)}\$'));
 
 void main() {
   testWidgets('Fun Today shows the same information and actions as Classic', (
@@ -90,9 +92,9 @@ void main() {
             settings: _seen,
             periods: const [Period(start: Day(2026, 12, 6))],
             headline: '4. dan menstruacije',
-            accent: null,
+            accent: '4. dan',
             chip: 'Menstruacija',
-            extra: const [],
+            extra: const ['menstruacije'],
             button: 'Menstruacija se je končala',
           ),
           // Late.
@@ -112,7 +114,8 @@ void main() {
             settings: _seen.copyWith(mode: LifeMode.perimenopause),
             periods: _known,
             headline:
-                'Menstruacija pričakovana med 19. 12. in 2. 1. · groba ocena',
+                'Menstruacija pričakovana med 19. 12. in 2. 1. · groba ocena, '
+                'dan cikla 12',
             accent: null,
             chip: null,
             extra: const ['11 dni od zadnje menstruacije'],
@@ -125,7 +128,7 @@ void main() {
               regularity: Regularity.mostly,
             ),
             periods: _known,
-            headline: 'Menstruacija čez 17 dni',
+            headline: 'Menstruacija čez 17 dni, dan cikla 12',
             accent: '17 dni',
             chip: 'Ocena ovulacije',
             extra: const [_disclaimer],
@@ -140,7 +143,11 @@ void main() {
       if (c.accent case final a?) {
         expect(find.text(a), findsOneWidget, reason: c.headline);
       } else {
-        expect(find.text(c.headline.split(',').first), findsOneWidget);
+        expect(
+          find.text(c.headline.split(', dan cikla').first),
+          findsOneWidget,
+          reason: c.headline,
+        );
       }
       if (c.chip case final chip?) {
         expect(find.text(chip), findsOneWidget, reason: c.headline);
@@ -169,10 +176,14 @@ void main() {
   });
 
   testWidgets('Fun start/end button toggles a period', (t) async {
+    final sem = t.ensureSemantics();
     await _pumpFun(t);
     await t.tap(find.text('Menstruacija se je začela'));
     await settle(t);
-    expect(find.text('1. dan menstruacije'), findsOneWidget);
+    expect(find.text('1. dan'), findsOneWidget);
+    expect(find.text('menstruacije'), findsOneWidget);
+    expect(_semantics('1. dan menstruacije'), findsOneWidget);
+    sem.dispose();
     expect(find.text('Menstruacija se je končala'), findsOneWidget);
   });
 
@@ -315,13 +326,31 @@ void main() {
       );
       await t.pumpWidget(const SizedBox.shrink());
 
-      // Brez poudarka: celoten napis v barvi text.
+      // Menstruacija (samo Fun): »4. dan« velik, »menstruacije« podnapis.
       await _pumpFun(
         t,
         settings: _seen.copyWith(theme: pref),
         periods: const [Period(start: Day(2026, 12, 6))],
       );
-      final plain = t.widget<Text>(find.text('4. dan menstruacije')).style!;
+      final day = t.widget<Text>(find.text('4. dan')).style!;
+      expect(day.color, colors.accentText);
+      expect(day.fontSize, 28);
+      expect(day.fontWeight, FontWeight.w800);
+      final ofPeriod = t.widget<Text>(find.text('menstruacije')).style!;
+      expect(ofPeriod.color, colors.textSecondary);
+      expect(ofPeriod.fontSize, 14);
+      expect(find.text('4. dan menstruacije'), findsNothing);
+      await t.pumpWidget(const SizedBox.shrink());
+
+      // Brez poudarka: celoten napis v barvi text.
+      await _pumpFun(
+        t,
+        settings: _seen.copyWith(theme: pref, regularity: Regularity.mostly),
+        periods: const [Period(start: Day(2026, 11, 1), end: Day(2026, 11, 5))],
+      );
+      final plain = t
+          .widget<Text>(find.text('Menstruacija zamuja 10 dni'))
+          .style!;
       expect(plain.color, colors.text);
       expect(plain.fontSize, 20);
       expect(plain.fontWeight, FontWeight.w700);
@@ -331,5 +360,12 @@ void main() {
       );
       await t.pumpWidget(const SizedBox.shrink());
     }
+  });
+
+  test('period day accent and subtitle read naturally in sl and en', () {
+    final sl = lookupAppLocalizations(const Locale('sl'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    expect('${sl.periodDayAccent(4)} ${sl.periodDaySubtitle}', sl.periodDay(4));
+    expect('${en.periodDayAccent(4)} ${en.periodDaySubtitle}', en.periodDay(4));
   });
 }

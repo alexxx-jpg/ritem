@@ -61,6 +61,15 @@
     }
   },
   "roughEstimate": "groba ocena",
+  "periodDayAccent": "{n}. dan",
+  "@periodDayAccent": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "periodDaySubtitle": "menstruacije",
   "periodDay": "{n}. dan menstruacije",
   "@periodDay": {
     "placeholders": {

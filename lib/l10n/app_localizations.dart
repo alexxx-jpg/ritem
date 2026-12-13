@@ -194,6 +194,18 @@ abstract class AppLocalizations {
   /// **'groba ocena'**
   String get roughEstimate;
 
+  /// No description provided for @periodDayAccent.
+  ///
+  /// In sl, this message translates to:
+  /// **'{n}. dan'**
+  String periodDayAccent(int n);
+
+  /// No description provided for @periodDaySubtitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'menstruacije'**
+  String get periodDaySubtitle;
+
   /// No description provided for @periodDay.
   ///
   /// In sl, this message translates to:

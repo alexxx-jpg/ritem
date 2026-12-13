@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:ritem/core/model/enums.dart';
 import 'package:ritem/core/db/database.dart';
+import 'package:ritem/core/model/enums.dart';
 import 'package:ritem/core/model/user_settings.dart';
 import 'package:ritem/features/fun/raccoon/raccoon_frames.dart';
 

@@ -23,8 +23,6 @@ List<Period> closed(List<Day> starts) => [
 const done = UserSettings(onboardingDone: true, regularity: Regularity.mostly);
 
 void main() {
-  reduceMotionForWizardTests();
-
   testWidgets('app syncs period reminder and drops it once period starts', (
     t,
   ) async {
@@ -76,6 +74,7 @@ void main() {
   });
 
   testWidgets('before onboarding sync is not called', (t) async {
+    reduceMotion(t); // korak 1 kaže rakunčka, ki brez tega teče ves čas
     final h = await pumpTestApp(t, periods: closed(a));
     expect(h.reminders.syncCalls, 0);
     expect(h.reminders.current, isEmpty);

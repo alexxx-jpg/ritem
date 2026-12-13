@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -37,6 +39,7 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   int _step = 0;
   bool _busy = false;
+  bool _hopping = false;
   final _hop = RaccoonSpriteController();
 
   @override
@@ -47,13 +50,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   bool get _skipsCycle => ref.read(onboardingControllerProvider).skipsCycleStep;
 
-  void _next() {
+  Future<void> _next() async {
     FocusScope.of(context).unfocus();
     if (_step == _stepCount - 1) {
-      if (ref.read(onboardingControllerProvider).style == VisualStyle.fun) {
-        _hop.play(RaccoonMotion.hop);
+      final fun =
+          ref.read(onboardingControllerProvider).style == VisualStyle.fun;
+      if (fun) {
+        if (MediaQuery.disableAnimationsOf(context)) {
+          _hop.play(RaccoonMotion.hop); // brez gibanja: konča takoj
+        } else {
+          await _playHop();
+          if (!mounted) return;
+        }
       }
-      _finish();
+      await _finish();
       return;
     }
     setState(() {
@@ -71,6 +81,24 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ? _lastPeriodStep
           : _step - 1;
     });
+  }
+
+  /// Pusti rakunčku poskočiti, preden se čarovnik zapre (največ 600 ms).
+  Future<void> _playHop() async {
+    setState(() => _hopping = true);
+    final done = Completer<void>();
+    void listener() {
+      if (_hop.playing == null && !done.isCompleted) done.complete();
+    }
+
+    _hop.addListener(listener);
+    _hop.play(RaccoonMotion.hop);
+    await Future.any([
+      done.future,
+      Future<void>.delayed(const Duration(milliseconds: 600)),
+    ]);
+    _hop.removeListener(listener);
+    if (mounted) setState(() => _hopping = false);
   }
 
   Future<void> _finish() async {
@@ -96,12 +124,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   Widget _lastStep() {
-    final today = ref.read(todayProvider);
+    final today = ref.watch(todayProvider);
+    final fun =
+        ref.watch(onboardingControllerProvider.select((d) => d.style)) ==
+        VisualStyle.fun;
     return Column(
       children: [
         const RemindersStep(),
-        if (ref.read(onboardingControllerProvider).style ==
-            VisualStyle.fun) ...[
+        if (fun) ...[
           const SizedBox(height: 24),
           RaccoonSprite(
             loop: RaccoonMotion.idle,
@@ -201,7 +231,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      onPressed: _busy || (isFirst && !styleChosen)
+                      onPressed: _busy || _hopping || (isFirst && !styleChosen)
                           ? null
                           : _next,
                       child: Text(primaryLabel),
@@ -213,7 +243,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           foregroundColor: c.textSecondary,
                           padding: const EdgeInsets.symmetric(vertical: 12),
                         ),
-                        onPressed: _busy ? null : _next,
+                        onPressed: _busy || _hopping ? null : _next,
                         child: Text(l.obSkip),
                       ),
                     ],

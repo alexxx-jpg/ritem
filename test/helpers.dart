@@ -144,6 +144,7 @@ Future<TestHarness> pumpTestApp(
   FakePinStore? pins,
   FakeAuthenticator? auth,
   List<Override> Function(AppDatabase db)? overrides,
+  bool settleAfterPump = true,
 }) async {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   t.platformDispatcher.localesTestValue = const [Locale('sl')];
@@ -178,7 +179,12 @@ Future<TestHarness> pumpTestApp(
       child: const RitemApp(),
     ),
   );
-  await settle(t);
+  // Z živo animacijo (rakunček) se pumpAndSettle ne konča; test sam črpa.
+  if (settleAfterPump) {
+    await settle(t);
+  } else {
+    await t.pump(const Duration(milliseconds: 100));
+  }
   return h;
 }
 

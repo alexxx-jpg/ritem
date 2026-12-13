@@ -1220,18 +1220,6 @@ abstract class AppLocalizations {
   /// **'Fun'**
   String get styleFun;
 
-  /// No description provided for @styleClassicHint.
-  ///
-  /// In sl, this message translates to:
-  /// **'Miren videz'**
-  String get styleClassicHint;
-
-  /// No description provided for @styleFunHint.
-  ///
-  /// In sl, this message translates to:
-  /// **'Z rakunčkom'**
-  String get styleFunHint;
-
   /// No description provided for @themeDark.
   ///
   /// In sl, this message translates to:

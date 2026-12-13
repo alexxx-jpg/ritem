@@ -9,9 +9,8 @@ import '../helpers.dart';
 import '../features/onboarding/reduce_motion.dart';
 
 void main() {
-  reduceMotionForWizardTests();
-
   testWidgets('fresh install goes to onboarding', (t) async {
+    reduceMotion(t); // korak 1 kaže rakunčka, ki brez tega teče ves čas
     await pumpTestApp(t);
     expect(find.text('Tvoj cikel, tvoja pravila.'), findsOneWidget);
   });

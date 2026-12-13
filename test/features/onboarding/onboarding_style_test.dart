@@ -110,4 +110,57 @@ void main() {
     await _pump(t);
     expect(t.takeException(), isNull);
   });
+
+  group('motion on', () {
+    Future<TestHarness> pumpLive(WidgetTester t) async {
+      final h = await pumpTestApp(
+        t,
+        settleAfterPump: false,
+        overrides: (_) => [
+          raccoonFramesProvider.overrideWithValue(FakeRaccoonFrames()),
+        ],
+      );
+      await t.pump(const Duration(milliseconds: 300));
+      return h;
+    }
+
+    Future<void> tapLive(WidgetTester t, Finder f) async {
+      await t.tap(f);
+      await t.pump(const Duration(milliseconds: 300));
+    }
+
+    testWidgets('step 1 sprite ticker stops after leaving step 1', (t) async {
+      await pumpLive(t);
+      await tapLive(t, find.byKey(const Key('style-fun')));
+      await tapLive(t, find.text('Začni'));
+      expect(find.text('Kako ti je ime?'), findsOneWidget);
+      // Polje za ime ima utripajoč kurzor, zato gremo še en korak naprej.
+      await tapLive(t, find.text('Preskoči'));
+      expect(find.byType(RaccoonSprite), findsNothing);
+      await t.pump(const Duration(seconds: 3));
+      expect(t.binding.hasScheduledFrame, isFalse);
+    });
+
+    testWidgets('Fun hops first, then finishes', (t) async {
+      final h = await pumpLive(t);
+      await tapLive(t, find.byKey(const Key('style-fun')));
+      await tapLive(t, find.text('Začni'));
+      for (var i = 0; i < 5; i++) {
+        await tapLive(t, find.text('Preskoči'));
+      }
+      final c = _controller(t);
+      await t.tap(find.text('Pripravljeno'));
+      await t.pump(const Duration(milliseconds: 50));
+      expect(c.lastRequested, RaccoonMotion.hop);
+      var s = (await t.runAsync(h.settings.load))!;
+      expect(s.onboardingDone, isFalse, reason: 'hop plays before finish');
+      await t.pump(const Duration(milliseconds: 700));
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump(const Duration(milliseconds: 100));
+      s = (await t.runAsync(h.settings.load))!;
+      expect(s.onboardingDone, isTrue);
+    });
+  });
 }

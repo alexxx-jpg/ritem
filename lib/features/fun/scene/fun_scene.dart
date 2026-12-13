@@ -76,15 +76,25 @@ class _FunSceneBackgroundState extends State<FunSceneBackground>
   Widget build(BuildContext context) {
     return ExcludeSemantics(
       child: RepaintBoundary(
-        child: CustomPaint(
-          size: Size.infinite,
-          painter: _ScenePainter(
-            scene: widget.scene,
-            season: widget.season,
-            sky: widget.sky,
-            seconds: _seconds,
-            flakeCount: _snowing ? _flakeCount : 0,
-          ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            RepaintBoundary(
+              child: CustomPaint(
+                size: Size.infinite,
+                painter: _ScenePainter(
+                  scene: widget.scene,
+                  season: widget.season,
+                  sky: widget.sky,
+                ),
+              ),
+            ),
+            if (_snowing && !_reduce)
+              CustomPaint(
+                size: Size.infinite,
+                painter: _SnowPainter(_seconds, _flakeCount),
+              ),
+          ],
         ),
       ),
     );
@@ -99,24 +109,14 @@ Color _skyColor(SkyTone t) => switch (t) {
 };
 
 class _ScenePainter extends CustomPainter {
-  _ScenePainter({
-    required this.scene,
-    required this.season,
-    required this.sky,
-    required this.seconds,
-    required this.flakeCount,
-  }) : super(repaint: seconds);
+  _ScenePainter({required this.scene, required this.season, required this.sky});
 
   final RaccoonScene scene;
   final Season season;
   final SkyTone sky;
-  final ValueListenable<double> seconds;
-  final int flakeCount;
 
   static const _designW = 300.0;
   static const _designH = 380.0;
-  static const _ground = Color(0xFF2E2747);
-  static const _shadow = Color(0xFFC9C0E6);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -142,7 +142,7 @@ class _ScenePainter extends CustomPainter {
   }
 
   void _paintSky(Canvas canvas, Size size, Color base, {double bottom = 0.3}) {
-    final lower = Color.lerp(base, const Color(0xFF3E3670), bottom)!;
+    final lower = Color.lerp(base, FunPalette.hills, bottom)!;
     canvas.drawRect(
       Offset.zero & size,
       Paint()
@@ -161,7 +161,7 @@ class _ScenePainter extends CustomPainter {
     _withDesign(canvas, size, () {
       if (starry) {
         _stars(canvas);
-        _moon(canvas, const Offset(245, 110), 18, _skyColor(sky));
+        _moon(canvas, const Offset(245, 110), 18);
       }
       // Hribi in zasnežen vrh.
       canvas.drawPath(
@@ -187,7 +187,7 @@ class _ScenePainter extends CustomPainter {
           ..lineTo(150, 185)
           ..lineTo(144, 178)
           ..close(),
-        Paint()..color = winter ? FunPalette.snow : const Color(0xFF5C5190),
+        Paint()..color = winter ? FunPalette.snow : FunPalette.kozolecDark,
       );
       _kozolec(canvas);
       // Ospredje: sneg pozimi, sicer tla v barvi hribov.
@@ -204,7 +204,6 @@ class _ScenePainter extends CustomPainter {
       );
       _footShadow(canvas, const Offset(150, 342));
     });
-    if (flakeCount > 0) _snow(canvas, size);
   }
 
   void _stars(Canvas canvas) {
@@ -226,7 +225,7 @@ class _ScenePainter extends CustomPainter {
     }
   }
 
-  void _moon(Canvas canvas, Offset c, double r, Color sky) {
+  void _moon(Canvas canvas, Offset c, double r) {
     canvas.drawCircle(
       c,
       r + 10,
@@ -272,33 +271,20 @@ class _ScenePainter extends CustomPainter {
     canvas.drawOval(
       Rect.fromCenter(center: c, width: 100, height: 14),
       Paint()
-        ..color = _shadow.withValues(alpha: 0.7)
+        ..color = FunPalette.lavenderLight.withValues(alpha: 0.7)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
     );
   }
 
-  void _snow(Canvas canvas, Size size) {
-    final t = seconds.value;
-    final p = Paint()..color = FunPalette.snow.withValues(alpha: 0.85);
-    for (var i = 0; i < flakeCount; i++) {
-      final seed = i * 0.6180339887;
-      final x0 = (seed % 1.0) * size.width;
-      final speed = 18 + (i % 5) * 7.0;
-      final y = (t * speed + (i * 53) % size.height) % size.height;
-      final x = x0 + math.sin(t * 0.8 + i) * 8;
-      canvas.drawCircle(Offset(x, y), 1.2 + (i % 3) * 0.6, p);
-    }
-  }
-
   void _paintRoom(Canvas canvas, Size size) {
     final cozy = scene == RaccoonScene.homeCozy;
-    final wall = cozy ? const Color(0xFF3A3166) : const Color(0xFF2F2A55);
+    final wall = cozy ? FunPalette.skyMorning : FunPalette.roomWallCalm;
     canvas.drawRect(Offset.zero & size, Paint()..color = wall);
     _withDesign(canvas, size, () {
       // Tla.
       canvas.drawRect(
         const Rect.fromLTWH(0, 300, _designW, _designH + 200 - 300),
-        Paint()..color = _ground,
+        Paint()..color = FunPalette.roomFloor,
       );
       _window(canvas);
       _lights(canvas);
@@ -323,7 +309,7 @@ class _ScenePainter extends CustomPainter {
     );
     canvas.save();
     canvas.clipRRect(RRect.fromRectAndRadius(pane, const Radius.circular(4)));
-    _moon(canvas, const Offset(236, 122), 10, FunPalette.skyNight);
+    _moon(canvas, const Offset(236, 122), 10);
     if (season == Season.winter) {
       canvas.drawPath(
         Path()
@@ -361,16 +347,16 @@ class _ScenePainter extends CustomPainter {
         ..quadraticBezierTo(75, 92, 150, 74)
         ..quadraticBezierTo(220, 56, 292, 70),
       Paint()
-        ..color = const Color(0xFF6F6890)
+        ..color = FunPalette.lightsWire
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5,
     );
     const bulbs = [
       (Offset(40, 79), FunPalette.mustard),
-      (Offset(90, 83), Color(0xFFE58F7B)),
-      (Offset(140, 76), Color(0xFF4FB3A9)),
+      (Offset(90, 83), FunPalette.coral),
+      (Offset(140, 76), FunPalette.turquoise),
       (Offset(190, 73), FunPalette.mustard),
-      (Offset(240, 73), Color(0xFFE58F7B)),
+      (Offset(240, 73), FunPalette.coral),
     ];
     for (final (o, c) in bulbs) {
       canvas.drawCircle(
@@ -406,7 +392,7 @@ class _ScenePainter extends CustomPainter {
     );
     canvas.drawRect(
       const Rect.fromLTWH(52, 206, 4, 14),
-      Paint()..color = const Color(0xFFC9C0E6),
+      Paint()..color = FunPalette.lavenderLight,
     );
     canvas.drawPath(
       Path()
@@ -421,8 +407,29 @@ class _ScenePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ScenePainter old) =>
-      old.scene != scene ||
-      old.season != season ||
-      old.sky != sky ||
-      old.flakeCount != flakeCount;
+      old.scene != scene || old.season != season || old.sky != sky;
+}
+
+class _SnowPainter extends CustomPainter {
+  _SnowPainter(this.seconds, this.count) : super(repaint: seconds);
+
+  final ValueListenable<double> seconds;
+  final int count;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = seconds.value;
+    final p = Paint()..color = FunPalette.snow.withValues(alpha: 0.85);
+    for (var i = 0; i < count; i++) {
+      final seed = i * 0.6180339887;
+      final x0 = (seed % 1.0) * size.width;
+      final speed = 18 + (i % 5) * 7.0;
+      final y = (t * speed + (i * 53) % size.height) % size.height;
+      final x = x0 + math.sin(t * 0.8 + i) * 8;
+      canvas.drawCircle(Offset(x, y), 1.2 + (i % 3) * 0.6, p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SnowPainter old) => old.count != count;
 }

@@ -16,4 +16,11 @@ abstract final class FunPalette {
 
   static const Color turquoise = Color(0xFF45B5AA);
   static const Color mustard = Color(0xFFF2B84B);
+
+  static const Color coral = Color(0xFFE58F7B);
+
+  static const Color roomFloor = Color(0xFF2E2747);
+  static const Color roomWallCalm = Color(0xFF2F2A55);
+  static const Color lavenderLight = Color(0xFFC9C0E6);
+  static const Color lightsWire = Color(0xFF6F6890);
 }

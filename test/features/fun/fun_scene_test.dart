@@ -52,8 +52,15 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byType(CustomPaint), findsWidgets);
     expect(
-      t.getSemantics(find.byType(FunSceneBackground)).getSemanticsData().label,
-      isEmpty,
+      find.descendant(
+        of: find.byType(FunSceneBackground),
+        matching: find.byType(ExcludeSemantics),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      t.getSemantics(find.byType(FunSceneBackground).first).childrenCount,
+      0,
     );
     handle.dispose();
   });
@@ -95,5 +102,21 @@ void main() {
       ),
     );
     expect(t.binding.transientCallbackCount, 0);
+  });
+  testWidgets('toggling reduce motion after mount stops and restarts snow', (
+    t,
+  ) async {
+    Widget host(bool reduce) => _host(
+      scene: RaccoonScene.outdoor,
+      season: Season.winter,
+      sky: SkyTone.night,
+      reduce: reduce,
+    );
+    await t.pumpWidget(host(false));
+    expect(t.binding.transientCallbackCount, greaterThan(0));
+    await t.pumpWidget(host(true));
+    expect(t.binding.transientCallbackCount, 0);
+    await t.pumpWidget(host(false));
+    expect(t.binding.transientCallbackCount, greaterThan(0));
   });
 }

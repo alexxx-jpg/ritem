@@ -882,4 +882,88 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get infoSources =>
       'Viri: NIJZ, ACOG, NHS. Splošne informacije ne nadomestijo nasveta zdravnika.';
+
+  @override
+  String get raccoonLabel => 'Rakunček';
+
+  @override
+  String get raccoonPet => 'Pobožaj';
+
+  @override
+  String get throwSnowball => 'Vrzi kepo';
+
+  @override
+  String get raccoonHead1 => 'hihi, kapa mi bo zdrsnila';
+
+  @override
+  String get raccoonHead2 => 'ušesa so občutljiva';
+
+  @override
+  String get raccoonHead3 => 'to je moja nova kapa';
+
+  @override
+  String get raccoonHead4 => 'mig mig z ušesi';
+
+  @override
+  String get raccoonHead5 => 'kdo me to boža';
+
+  @override
+  String get raccoonNose1 => 'aaa… apči';
+
+  @override
+  String get raccoonNose2 => 'nos je mrzel';
+
+  @override
+  String get raccoonNose3 => 'pik';
+
+  @override
+  String get raccoonBelly1 => 'žgečka';
+
+  @override
+  String get raccoonBelly2 => 'ne trebušček';
+
+  @override
+  String get raccoonBelly3 => 'hahaha, nehaj';
+
+  @override
+  String get raccoonTail1 => 'moj rep, moja pravila';
+
+  @override
+  String get raccoonTail2 => 'vidiš proge';
+
+  @override
+  String get raccoonTail3 => 'mah mah';
+
+  @override
+  String get raccoonSnowball1 => 'ej, kepa';
+
+  @override
+  String get raccoonSnowball2 => 'zadela si me';
+
+  @override
+  String get raccoonSnowball3 => 'zdaj si ti na vrsti';
+
+  @override
+  String get raccoonLogged1 => 'zabeleženo';
+
+  @override
+  String get raccoonLogged2 => 'lepo, da si se oglasila';
+
+  @override
+  String get raccoonLogged3 => 'hvala, da paziš nase';
+
+  @override
+  String get raccoonCozy1 => 'danes si privošči kaj toplega';
+
+  @override
+  String get raccoonCozy2 => 'odeja in čaj, to je načrt';
+
+  @override
+  String get raccoonCozy3 => 'počasi je tudi v redu';
+
+  @override
+  String get raccoonCozy4 => 'še en požirek';
+
+  @override
+  String get raccoonCozyLogged1 => 'zabeleženo';
 }

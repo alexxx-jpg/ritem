@@ -16,12 +16,22 @@ class RaccoonSpriteController extends ChangeNotifier {
   int _requests = 0;
   int _celebrations = 0;
 
+  RaccoonMotion? _lastRequested;
+
   RaccoonMotion? get playing => _playing;
   int get celebrations => _celebrations;
+
+  /// Zadnji zahtevani gib, tudi ko je že končan (ali ga je »zmanjšaj
+  /// gibanje« takoj zaključil).
+  RaccoonMotion? get lastRequested => _lastRequested;
+
+  /// Število zahtev [play] doslej.
+  int get requests => _requests;
 
   /// Prekine trenutni gib in enkrat odigra [m].
   void play(RaccoonMotion m) {
     _playing = m;
+    _lastRequested = m;
     _requests++;
     notifyListeners();
   }

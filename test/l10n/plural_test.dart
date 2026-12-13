@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
@@ -40,6 +41,46 @@ void main() {
         "can't get pregnant",
       ]) {
         expect(s.toLowerCase().contains(bad), isFalse, reason: '$f: $bad');
+      }
+    }
+  });
+
+  test('raccoon lines in ARB avoid medical, body and guilt words', () {
+    const bad = [
+      'plod',
+      'ovulac',
+      'nosečn',
+      'zanosi',
+      'fertil',
+      'ovulat',
+      'pregnan',
+      'period',
+      'menstrua',
+      'teža',
+      'weight',
+      'diet',
+      'pogreša',
+      'missed you',
+      'spet nisi',
+    ];
+    for (final f in ['lib/l10n/app_sl.arb', 'lib/l10n/app_en.arb']) {
+      final arb =
+          jsonDecode(File(f).readAsStringSync()) as Map<String, dynamic>;
+      final lines = {
+        for (final e in arb.entries)
+          if (e.key.startsWith('raccoon') || e.key == 'throwSnowball')
+            e.key: e.value as String,
+      };
+      expect(lines.length, greaterThanOrEqualTo(24), reason: f);
+      for (final MapEntry(:key, :value) in lines.entries) {
+        expect(value.contains('!'), isFalse, reason: '$f $key');
+        for (final b in bad) {
+          expect(
+            value.toLowerCase().contains(b),
+            isFalse,
+            reason: '$f $key: $b',
+          );
+        }
       }
     }
   });

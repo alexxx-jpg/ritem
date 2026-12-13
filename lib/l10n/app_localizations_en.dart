@@ -872,4 +872,88 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get infoSources =>
       'Sources: NIJZ, ACOG, NHS. General information does not replace a doctor\'s advice.';
+
+  @override
+  String get raccoonLabel => 'Raccoon';
+
+  @override
+  String get raccoonPet => 'Pet';
+
+  @override
+  String get throwSnowball => 'Throw a snowball';
+
+  @override
+  String get raccoonHead1 => 'hehe, my hat is slipping';
+
+  @override
+  String get raccoonHead2 => 'my ears are ticklish';
+
+  @override
+  String get raccoonHead3 => 'this is my new hat';
+
+  @override
+  String get raccoonHead4 => 'wiggle wiggle go the ears';
+
+  @override
+  String get raccoonHead5 => 'who is petting me';
+
+  @override
+  String get raccoonNose1 => 'aaa… choo';
+
+  @override
+  String get raccoonNose2 => 'my nose is cold';
+
+  @override
+  String get raccoonNose3 => 'boop';
+
+  @override
+  String get raccoonBelly1 => 'that tickles';
+
+  @override
+  String get raccoonBelly2 => 'not the tummy';
+
+  @override
+  String get raccoonBelly3 => 'hahaha, stop it';
+
+  @override
+  String get raccoonTail1 => 'my tail, my rules';
+
+  @override
+  String get raccoonTail2 => 'see the stripes';
+
+  @override
+  String get raccoonTail3 => 'swish swish';
+
+  @override
+  String get raccoonSnowball1 => 'hey, a snowball';
+
+  @override
+  String get raccoonSnowball2 => 'you got me';
+
+  @override
+  String get raccoonSnowball3 => 'your turn now';
+
+  @override
+  String get raccoonLogged1 => 'noted';
+
+  @override
+  String get raccoonLogged2 => 'nice of you to check in';
+
+  @override
+  String get raccoonLogged3 => 'thanks for looking after yourself';
+
+  @override
+  String get raccoonCozy1 => 'treat yourself to something warm today';
+
+  @override
+  String get raccoonCozy2 => 'blanket and tea, that\'s the plan';
+
+  @override
+  String get raccoonCozy3 => 'slow is fine too';
+
+  @override
+  String get raccoonCozy4 => 'one more sip';
+
+  @override
+  String get raccoonCozyLogged1 => 'noted';
 }

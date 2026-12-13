@@ -15,6 +15,7 @@ import '../today/phase_chip.dart';
 import '../today/status_text.dart';
 import '../today/today_providers.dart';
 import 'raccoon/raccoon_sprite.dart';
+import 'raccoon/raccoon_stage.dart';
 import 'scene/fun_scene.dart';
 import 'scene/scene_rules.dart';
 import 'week_strip.dart';
@@ -77,7 +78,7 @@ class FunTodayBody extends ConsumerWidget {
             season: season,
             sky: skyToneFor(hour),
             onOpenDay: actions.openLogFor,
-            raccoon: _RaccoonSlot(
+            raccoon: RaccoonStage(
               scene: scene,
               season: season,
               controller: actions.raccoon,
@@ -224,31 +225,6 @@ class _Scene extends StatelessWidget {
             );
           },
         ),
-      ),
-    );
-  }
-}
-
-/// Mesto rakunčka v sceni. Naloga 7 ga zamenja z interaktivnim odrom.
-class _RaccoonSlot extends StatelessWidget {
-  const _RaccoonSlot({
-    required this.scene,
-    required this.season,
-    required this.controller,
-  });
-
-  final RaccoonScene scene;
-  final Season season;
-  final RaccoonSpriteController controller;
-
-  @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: RaccoonSprite(
-        loop: loopFor(scene),
-        outfit: outfitFor(scene, season),
-        controller: controller,
-        width: 145,
       ),
     );
   }

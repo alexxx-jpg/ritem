@@ -1627,6 +1627,174 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Viri: NIJZ, ACOG, NHS. Splošne informacije ne nadomestijo nasveta zdravnika.'**
   String get infoSources;
+
+  /// No description provided for @raccoonLabel.
+  ///
+  /// In sl, this message translates to:
+  /// **'Rakunček'**
+  String get raccoonLabel;
+
+  /// No description provided for @raccoonPet.
+  ///
+  /// In sl, this message translates to:
+  /// **'Pobožaj'**
+  String get raccoonPet;
+
+  /// No description provided for @throwSnowball.
+  ///
+  /// In sl, this message translates to:
+  /// **'Vrzi kepo'**
+  String get throwSnowball;
+
+  /// No description provided for @raccoonHead1.
+  ///
+  /// In sl, this message translates to:
+  /// **'hihi, kapa mi bo zdrsnila'**
+  String get raccoonHead1;
+
+  /// No description provided for @raccoonHead2.
+  ///
+  /// In sl, this message translates to:
+  /// **'ušesa so občutljiva'**
+  String get raccoonHead2;
+
+  /// No description provided for @raccoonHead3.
+  ///
+  /// In sl, this message translates to:
+  /// **'to je moja nova kapa'**
+  String get raccoonHead3;
+
+  /// No description provided for @raccoonHead4.
+  ///
+  /// In sl, this message translates to:
+  /// **'mig mig z ušesi'**
+  String get raccoonHead4;
+
+  /// No description provided for @raccoonHead5.
+  ///
+  /// In sl, this message translates to:
+  /// **'kdo me to boža'**
+  String get raccoonHead5;
+
+  /// No description provided for @raccoonNose1.
+  ///
+  /// In sl, this message translates to:
+  /// **'aaa… apči'**
+  String get raccoonNose1;
+
+  /// No description provided for @raccoonNose2.
+  ///
+  /// In sl, this message translates to:
+  /// **'nos je mrzel'**
+  String get raccoonNose2;
+
+  /// No description provided for @raccoonNose3.
+  ///
+  /// In sl, this message translates to:
+  /// **'pik'**
+  String get raccoonNose3;
+
+  /// No description provided for @raccoonBelly1.
+  ///
+  /// In sl, this message translates to:
+  /// **'žgečka'**
+  String get raccoonBelly1;
+
+  /// No description provided for @raccoonBelly2.
+  ///
+  /// In sl, this message translates to:
+  /// **'ne trebušček'**
+  String get raccoonBelly2;
+
+  /// No description provided for @raccoonBelly3.
+  ///
+  /// In sl, this message translates to:
+  /// **'hahaha, nehaj'**
+  String get raccoonBelly3;
+
+  /// No description provided for @raccoonTail1.
+  ///
+  /// In sl, this message translates to:
+  /// **'moj rep, moja pravila'**
+  String get raccoonTail1;
+
+  /// No description provided for @raccoonTail2.
+  ///
+  /// In sl, this message translates to:
+  /// **'vidiš proge'**
+  String get raccoonTail2;
+
+  /// No description provided for @raccoonTail3.
+  ///
+  /// In sl, this message translates to:
+  /// **'mah mah'**
+  String get raccoonTail3;
+
+  /// No description provided for @raccoonSnowball1.
+  ///
+  /// In sl, this message translates to:
+  /// **'ej, kepa'**
+  String get raccoonSnowball1;
+
+  /// No description provided for @raccoonSnowball2.
+  ///
+  /// In sl, this message translates to:
+  /// **'zadela si me'**
+  String get raccoonSnowball2;
+
+  /// No description provided for @raccoonSnowball3.
+  ///
+  /// In sl, this message translates to:
+  /// **'zdaj si ti na vrsti'**
+  String get raccoonSnowball3;
+
+  /// No description provided for @raccoonLogged1.
+  ///
+  /// In sl, this message translates to:
+  /// **'zabeleženo'**
+  String get raccoonLogged1;
+
+  /// No description provided for @raccoonLogged2.
+  ///
+  /// In sl, this message translates to:
+  /// **'lepo, da si se oglasila'**
+  String get raccoonLogged2;
+
+  /// No description provided for @raccoonLogged3.
+  ///
+  /// In sl, this message translates to:
+  /// **'hvala, da paziš nase'**
+  String get raccoonLogged3;
+
+  /// No description provided for @raccoonCozy1.
+  ///
+  /// In sl, this message translates to:
+  /// **'danes si privošči kaj toplega'**
+  String get raccoonCozy1;
+
+  /// No description provided for @raccoonCozy2.
+  ///
+  /// In sl, this message translates to:
+  /// **'odeja in čaj, to je načrt'**
+  String get raccoonCozy2;
+
+  /// No description provided for @raccoonCozy3.
+  ///
+  /// In sl, this message translates to:
+  /// **'počasi je tudi v redu'**
+  String get raccoonCozy3;
+
+  /// No description provided for @raccoonCozy4.
+  ///
+  /// In sl, this message translates to:
+  /// **'še en požirek'**
+  String get raccoonCozy4;
+
+  /// No description provided for @raccoonCozyLogged1.
+  ///
+  /// In sl, this message translates to:
+  /// **'zabeleženo'**
+  String get raccoonCozyLogged1;
 }
 
 class _AppLocalizationsDelegate

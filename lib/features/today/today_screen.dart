@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/foundation.dart' show kDebugMode, listEquals;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +7,7 @@ import '../../core/day.dart';
 import '../../core/db/period_repository.dart';
 import '../../core/db/providers.dart';
 import '../../core/model/enums.dart';
+import '../../core/model/log_category.dart';
 import '../../core/model/period.dart';
 import '../../core/model/user_settings.dart';
 import '../../core/prediction/cycle_status.dart';
@@ -197,7 +198,35 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
   void _openLog() => _openLogFor(ref.read(todayProvider));
 
-  void _openLogFor(Day day) => showLogSheet(context, day);
+  /// Odpre list za [day]. Če se zapisi dneva med odprtjem spremenijo, se
+  /// rakunček odzove (spec §5.3 »Shranjen zapis dneva«); zaprt list brez
+  /// sprememb ne sproži ničesar.
+  Future<void> _openLogFor(Day day) async {
+    // Poizvedba gre v vrsto pred vsemi zapisi iz lista.
+    final before = _snapshot(day);
+    await showLogSheet(context, day);
+    final b = await before;
+    final a = await _snapshot(day);
+    if (!mounted || b == null || a == null) return;
+    if (!_sameLogs(b, a)) _raccoon.celebrate();
+  }
+
+  /// Zapisi dneva zdaj; `null` ob napaki (odziv rakunčka se izpusti).
+  Future<Map<LogCategory, List<String>>?> _snapshot(Day day) async {
+    try {
+      return await ref.read(logRepositoryProvider).watchDay(day).first;
+    } catch (e, st) {
+      if (kDebugMode) debugPrint('Log snapshot failed: $e\n$st');
+      return null;
+    }
+  }
+
+  static bool _sameLogs(
+    Map<LogCategory, List<String>> a,
+    Map<LogCategory, List<String>> b,
+  ) =>
+      a.length == b.length &&
+      a.entries.every((e) => listEquals(e.value, b[e.key]));
 
   Future<void> _startPeriod() {
     final today = ref.read(todayProvider);

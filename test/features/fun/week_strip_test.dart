@@ -182,15 +182,30 @@ void main() {
     _expectWeek(t, const Day(2026, 12, 28));
   });
 
-  testWidgets('no overflow at text scale 2.0', (t) async {
+  testWidgets('labels stay on one line at text scale 2.0, 320 dp', (t) async {
     await _pump(
       t,
       onOpen: (_) {},
       marks: const {},
       scaler: const TextScaler.linear(2),
-      width: 360,
+      width: 320,
     );
     expect(t.takeException(), isNull);
+    for (var i = 0; i < 7; i++) {
+      final tile = find.byKey(Key('week-${_mon.addDays(i).toIso()}'));
+      final texts = find.descendant(of: tile, matching: find.byType(Text));
+      expect(texts, findsNWidgets(2));
+      for (final text in [texts.at(0), texts.at(1)]) {
+        final w = t.widget<Text>(text);
+        expect(w.maxLines, 1);
+        // Ena vrstica pri 2x: višina <= 2 * 1.5 * velikost pisave.
+        expect(t.getSize(text).height, lessThanOrEqualTo(2 * 1.5 * 15));
+        expect(
+          find.ancestor(of: text, matching: find.byType(FittedBox)),
+          findsOneWidget,
+        );
+      }
+    }
   });
 
   testWidgets('every tile is at least 44x44 at 360 dp', (t) async {

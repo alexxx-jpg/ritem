@@ -25,9 +25,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabSettings => 'Settings';
 
   @override
-  String get placeholderSoon => 'Coming soon';
-
-  @override
   String get greetingMorning => 'Good morning';
 
   @override
@@ -732,6 +729,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockResetReason => 'Confirm it\'s your phone, then set a new PIN.';
+
+  @override
+  String get authTitle => 'Unlock Ritem';
+
+  @override
+  String get authHint => 'Verify your identity';
+
+  @override
+  String pinDigitsEntered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count digits entered',
+      one: '$count digit entered',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get pinChoose => 'Choose a PIN (4–8 digits)';

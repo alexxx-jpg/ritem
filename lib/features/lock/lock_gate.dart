@@ -12,6 +12,10 @@ import 'lock_screen.dart';
 /// Vsebina pod zaklepom ostane zgrajena, a je izključena iz semantike, dotikov
 /// in fokusa. Dokler nastavitve niso naložene, je čez vsebino prazen zaslon v
 /// barvi ozadja, da vsebina nikoli ne preblisne pred odločitvijo o zaklepu.
+///
+/// Ob `inactive` (z vklopljenim zaklepom in brez [LockController.runUnguarded])
+/// vsebino prekrije enak prazen zaslon, da zadnja slika pred odhodom v ozadje
+/// nikoli ni vsebina. Prekrivalo ne zaklene; ob `resumed` se umakne.
 class LockGate extends ConsumerStatefulWidget {
   const LockGate({super.key, required this.child});
 
@@ -25,6 +29,9 @@ class _LockGateState extends ConsumerState<LockGate>
     with WidgetsBindingObserver {
   final _lockNavigator = GlobalKey<NavigatorState>();
   bool _covered = true;
+
+  /// Prazen zaslon med `inactive` (do naslednjega `resumed`).
+  bool _inactiveCover = false;
 
   @override
   void initState() {
@@ -40,7 +47,16 @@ class _LockGateState extends ConsumerState<LockGate>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    ref.read(lockControllerProvider.notifier).onLifecycle(state);
+    final controller = ref.read(lockControllerProvider.notifier);
+    controller.onLifecycle(state);
+    if (state == AppLifecycleState.inactive) {
+      final enabled = ref.read(settingsProvider).value?.lockEnabled ?? false;
+      if (enabled && !controller.isUnguarded && !_inactiveCover) {
+        setState(() => _inactiveCover = true);
+      }
+    } else if (state == AppLifecycleState.resumed && _inactiveCover) {
+      setState(() => _inactiveCover = false);
+    }
   }
 
   /// Med zaklepom sistemski »nazaj« ne doseže vsebine pod zaklepom.
@@ -57,7 +73,9 @@ class _LockGateState extends ConsumerState<LockGate>
     final settings = ref.watch(settingsProvider);
     final locked = ref.watch(lockControllerProvider.select((s) => s.locked));
     final pending = !settings.hasValue && !settings.hasError;
-    final covered = _covered = pending || locked;
+    final inactive =
+        _inactiveCover && !locked && (settings.value?.lockEnabled ?? false);
+    final covered = _covered = pending || inactive || locked;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -70,6 +88,8 @@ class _LockGateState extends ConsumerState<LockGate>
         ),
         if (pending)
           ColoredBox(color: c.background)
+        else if (inactive)
+          ColoredBox(key: const Key('lock-inactive-cover'), color: c.background)
         else if (locked)
           Navigator(
             key: _lockNavigator,

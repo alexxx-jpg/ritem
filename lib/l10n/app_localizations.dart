@@ -128,12 +128,6 @@ abstract class AppLocalizations {
   /// **'Nastavitve'**
   String get tabSettings;
 
-  /// No description provided for @placeholderSoon.
-  ///
-  /// In sl, this message translates to:
-  /// **'Kmalu'**
-  String get placeholderSoon;
-
   /// No description provided for @greetingMorning.
   ///
   /// In sl, this message translates to:
@@ -1393,6 +1387,24 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Potrdi, da si lastnica telefona, in nastavi nov PIN.'**
   String get lockResetReason;
+
+  /// No description provided for @authTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Odklep Ritem'**
+  String get authTitle;
+
+  /// No description provided for @authHint.
+  ///
+  /// In sl, this message translates to:
+  /// **'Potrdi svojo identiteto'**
+  String get authHint;
+
+  /// No description provided for @pinDigitsEntered.
+  ///
+  /// In sl, this message translates to:
+  /// **'{count, plural, one{Vnesena {count} števka} two{Vneseni {count} števki} few{Vnesene {count} števke} other{Vnesenih {count} števk}}'**
+  String pinDigitsEntered(int count);
 
   /// No description provided for @pinChoose.
   ///

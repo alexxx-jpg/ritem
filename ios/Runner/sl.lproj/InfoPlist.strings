@@ -1,0 +1,2 @@
+/* Face ID usage (local_auth). */
+"NSFaceIDUsageDescription" = "Ritem uporablja Face ID za odklep aplikacije.";

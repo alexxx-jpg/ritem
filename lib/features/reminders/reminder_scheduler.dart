@@ -26,6 +26,19 @@ const _managedIds = [kPeriodReminderId, kDailyReminderId, kPillReminderId];
 const _channelId = 'reminders';
 const _icon = 'ic_stat_ritem';
 
+/// Veljavna IANA lokacija s fiksnim zamikom [offset]: `Etc/GMT∓h` za cele ure
+/// (predznak v `Etc` je obrnjen: +1 h je `Etc/GMT-1`), sicer [tz.UTC].
+/// Zahteva naloženo bazo časovnih pasov.
+tz.Location fixedOffsetLocation(Duration offset) {
+  if (offset == Duration.zero || offset.inMinutes % 60 != 0) return tz.UTC;
+  final h = offset.inHours;
+  try {
+    return tz.getLocation('Etc/GMT${h > 0 ? '-' : '+'}${h.abs()}');
+  } catch (_) {
+    return tz.UTC;
+  }
+}
+
 /// [ReminderScheduler] na osnovi `flutter_local_notifications`.
 ///
 /// Na Androidu uporablja netočne alarme (`inexactAllowWhileIdle`), zato ne
@@ -60,20 +73,14 @@ class LocalNotificationsScheduler implements ReminderScheduler {
     );
   }
 
-  /// Lokacija iz sistemskega časovnega pasu. Če je ni v bazi, fiksni zamik.
+  /// Lokacija iz sistemskega časovnega pasu. Če je ni v bazi, fiksni zamik
+  /// ([fixedOffsetLocation]).
   static Future<tz.Location> _localLocation() async {
     try {
       final info = await FlutterTimezone.getLocalTimezone();
       return tz.getLocation(info.identifier);
     } catch (_) {
-      final now = DateTime.now();
-      return tz.Location('Local', [tz.minTime], [0], [
-        tz.TimeZone(
-          now.timeZoneOffset,
-          isDst: false,
-          abbreviation: now.timeZoneName,
-        ),
-      ]);
+      return fixedOffsetLocation(DateTime.now().timeZoneOffset);
     }
   }
 
@@ -117,6 +124,7 @@ class LocalNotificationsScheduler implements ReminderScheduler {
         _channelId,
         _channelName(),
         icon: _icon,
+        visibility: NotificationVisibility.private,
       ),
       iOS: const DarwinNotificationDetails(),
     );

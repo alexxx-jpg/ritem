@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/clock.dart';
 import '../../core/theme/colors.dart';
 import '../../l10n/app_localizations.dart';
+import 'authenticator.dart';
 import 'lock_controller.dart';
 import 'pin_keypad.dart';
 import 'pin_setup_sheet.dart';
@@ -83,8 +84,9 @@ class _LockScreenState extends ConsumerState<LockScreen> {
   }
 
   Future<void> _biometric() {
-    final reason = AppLocalizations.of(context)!.lockReason;
-    return _guarded(() => _controller.unlockWithBiometrics(reason));
+    final l = AppLocalizations.of(context)!;
+    final strings = authStrings(l, l.lockReason);
+    return _guarded(() => _controller.unlockWithBiometrics(strings));
   }
 
   void _digit(String d) {
@@ -126,11 +128,12 @@ class _LockScreenState extends ConsumerState<LockScreen> {
   }
 
   Future<void> _forgot() async {
-    final reason = AppLocalizations.of(context)!.lockResetReason;
+    final l = AppLocalizations.of(context)!;
+    final strings = authStrings(l, l.lockResetReason);
     final controller = _controller;
     var verified = false;
     await _guarded(() async {
-      verified = await controller.verifyDeviceForReset(reason);
+      verified = await controller.verifyDeviceForReset(strings);
     });
     if (!verified || !mounted) return;
     final set = await showPinSetupSheet(context, ref, mustSet: true);

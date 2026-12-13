@@ -88,6 +88,7 @@ class FakeAuthenticator implements Authenticator {
   bool nextResult = true;
   int calls = 0;
   bool? lastBiometricOnly;
+  AuthStrings? lastStrings;
 
   @override
   Future<bool> isDeviceSecure() async => deviceSecure;
@@ -97,11 +98,12 @@ class FakeAuthenticator implements Authenticator {
 
   @override
   Future<bool> authenticate({
-    required String reason,
+    required AuthStrings strings,
     required bool biometricOnly,
   }) async {
     calls++;
     lastBiometricOnly = biometricOnly;
+    lastStrings = strings;
     return nextResult;
   }
 }

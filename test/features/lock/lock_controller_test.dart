@@ -14,6 +14,8 @@ import '../../helpers.dart';
 
 const _on = UserSettings(onboardingDone: true, lockEnabled: true);
 
+const AuthStrings _strings = (reason: 'r', title: 't', hint: 'h', cancel: 'c');
+
 void main() {
   late StreamController<UserSettings> settings;
   late FakeClock clock;
@@ -155,7 +157,7 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     final ctl = c.read(lockControllerProvider.notifier);
     expect(c.read(lockControllerProvider).locked, isTrue);
-    final run = ctl.unlockWithBiometrics('r');
+    final run = ctl.unlockWithBiometrics(_strings);
     await Future<void>.delayed(Duration.zero);
     for (final s in away) {
       ctl.onLifecycle(s);
@@ -187,16 +189,16 @@ void main() {
   test('biometrics only when enabled and available', () async {
     await emit(_on);
     auth.biometrics = true;
-    expect(await ctrl().unlockWithBiometrics('r'), isFalse);
+    expect(await ctrl().unlockWithBiometrics(_strings), isFalse);
     expect(auth.calls, 0);
 
     await emit(_on.copyWith(biometricUnlock: true));
     auth.biometrics = false;
-    expect(await ctrl().unlockWithBiometrics('r'), isFalse);
+    expect(await ctrl().unlockWithBiometrics(_strings), isFalse);
     expect(auth.calls, 0);
 
     auth.biometrics = true;
-    expect(await ctrl().unlockWithBiometrics('r'), isTrue);
+    expect(await ctrl().unlockWithBiometrics(_strings), isTrue);
     expect(auth.calls, 1);
     expect(auth.lastBiometricOnly, isTrue);
     expect(state().locked, isFalse);
@@ -208,12 +210,12 @@ void main() {
     expect(state().locked, isTrue);
 
     auth.nextResult = false;
-    expect(await ctrl().verifyDeviceForReset('r'), isFalse);
+    expect(await ctrl().verifyDeviceForReset(_strings), isFalse);
     ctrl().completeReset();
     expect(state().locked, isTrue);
 
     auth.nextResult = true;
-    expect(await ctrl().verifyDeviceForReset('r'), isTrue);
+    expect(await ctrl().verifyDeviceForReset(_strings), isTrue);
     expect(auth.lastBiometricOnly, isFalse);
     ctrl().completeReset();
     expect(state().locked, isFalse);
@@ -239,7 +241,7 @@ class _GatedAuth implements Authenticator {
 
   @override
   Future<bool> authenticate({
-    required String reason,
+    required AuthStrings strings,
     required bool biometricOnly,
   }) => result;
 }

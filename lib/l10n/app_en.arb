@@ -5,7 +5,6 @@
   "tabCalendar": "Calendar",
   "tabInsights": "Insights",
   "tabSettings": "Settings",
-  "placeholderSoon": "Coming soon",
   "greetingMorning": "Good morning",
   "greetingMorningName": "Good morning, {name}",
   "greetingDay": "Good afternoon",
@@ -223,6 +222,16 @@
   "lockBiometric": "Unlock with biometrics",
   "lockReason": "Unlock Ritem",
   "lockResetReason": "Confirm it's your phone, then set a new PIN.",
+  "authTitle": "Unlock Ritem",
+  "authHint": "Verify your identity",
+  "pinDigitsEntered": "{count, plural, one{{count} digit entered} other{{count} digits entered}}",
+  "@pinDigitsEntered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pinChoose": "Choose a PIN (4–8 digits)",
   "pinRepeat": "Repeat your PIN",
   "pinMismatch": "The PINs don't match.",
@@ -235,7 +244,13 @@
   "lockNeedsDeviceLock": "To use a lock, first set a screen lock on your phone. That way you can always reset a forgotten PIN.",
   "lockEnterCurrent": "Enter your current PIN",
   "aboutVersion": "Version {version}",
-  "@aboutVersion": {"placeholders": {"version": {"type": "String"}}},
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "aboutDisclaimerTitle": "Disclaimer",
   "aboutDisclaimer": "Ritem is a self-tracking tool, not a medical device. Predictions and estimates are calculated from your entries and may be inaccurate.",
   "aboutPrivacyTitle": "Privacy",

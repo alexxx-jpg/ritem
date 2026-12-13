@@ -8,6 +8,7 @@ const kPinMinLength = 4;
 const kPinMaxLength = 8;
 
 /// Pike za vnesene števke: vsaj [kPinMinLength] mest, polne za vnesene.
+/// Bralniku zaslona sporočijo število vnesenih števk (ne števk samih).
 class PinDots extends StatelessWidget {
   const PinDots({super.key, required this.length});
 
@@ -15,9 +16,13 @@ class PinDots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     final c = Theme.of(context).extension<RitemColors>()!;
     final slots = length < kPinMinLength ? kPinMinLength : length;
-    return ExcludeSemantics(
+    return Semantics(
+      container: true,
+      label: l.pinDigitsEntered(length),
+      excludeSemantics: true,
       child: Wrap(
         alignment: WrapAlignment.center,
         spacing: 12,

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ritem/core/model/user_settings.dart';
+import 'package:ritem/features/lock/authenticator.dart';
 import 'package:ritem/features/lock/lock_screen.dart';
 
 import '../../helpers.dart';
@@ -245,6 +246,8 @@ void main() {
     await settle(t);
     expect(h.auth.calls, 1);
     expect(h.auth.lastBiometricOnly, isTrue);
+    expect(h.auth.lastStrings?.title, 'Odklep Ritem');
+    expect(h.auth.lastStrings?.cancel, 'Prekliči');
     expect((await current(t, h)).biometricUnlock, isFalse);
     expect(switchValue(t, 'lock-bio'), isFalse);
 
@@ -329,10 +332,10 @@ class _CallbackAuthenticator extends FakeAuthenticator {
 
   @override
   Future<bool> authenticate({
-    required String reason,
+    required AuthStrings strings,
     required bool biometricOnly,
   }) async {
     onAuthenticate?.call();
-    return super.authenticate(reason: reason, biometricOnly: biometricOnly);
+    return super.authenticate(strings: strings, biometricOnly: biometricOnly);
   }
 }

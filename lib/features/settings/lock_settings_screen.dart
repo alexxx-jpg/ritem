@@ -96,12 +96,13 @@ class _LockSettingsScreenState extends ConsumerState<LockSettingsScreen> {
 
   Future<void> _toggleBiometrics(bool on) => _run(() async {
     if (on) {
-      final reason = AppLocalizations.of(context)!.lockReason;
+      final l = AppLocalizations.of(context)!;
+      final strings = authStrings(l, l.lockReason);
       final auth = ref.read(authenticatorProvider);
       final ok = await ref
           .read(lockControllerProvider.notifier)
           .runUnguarded(
-            () => auth.authenticate(reason: reason, biometricOnly: true),
+            () => auth.authenticate(strings: strings, biometricOnly: true),
           );
       if (!ok || !mounted) return;
     }

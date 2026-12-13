@@ -1,5 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:local_auth/local_auth.dart';
+import 'package:local_auth_android/local_auth_android.dart';
+import 'package:local_auth_darwin/local_auth_darwin.dart';
+
+import '../../l10n/app_localizations.dart';
+
+/// Lokalizirana besedila sistemskega pogovora za preverjanje.
+///
+/// [reason] je opis (Android) oz. razlog (iOS), [title] in [hint] sta naslov
+/// in podnaslov pogovora na Androidu, [cancel] je gumb za preklic.
+typedef AuthStrings = ({
+  String reason,
+  String title,
+  String hint,
+  String cancel,
+});
+
+/// [AuthStrings] iz [l] z danim razlogom [reason].
+AuthStrings authStrings(AppLocalizations l, String reason) =>
+    (reason: reason, title: l.authTitle, hint: l.authHint, cancel: l.cancel);
 
 /// Preverjanje identitete na napravi (biometrija ali koda naprave).
 abstract interface class Authenticator {
@@ -9,9 +28,10 @@ abstract interface class Authenticator {
   /// Ali naprava podpira biometrijo in je ta vpisana.
   Future<bool> canUseBiometrics();
 
-  /// Sistemski pogovor za preverjanje. Napake vrnejo `false`.
+  /// Sistemski pogovor za preverjanje z besedili [strings]. Napake vrnejo
+  /// `false`.
   Future<bool> authenticate({
-    required String reason,
+    required AuthStrings strings,
     required bool biometricOnly,
   });
 }
@@ -44,13 +64,21 @@ class LocalAuthAuthenticator implements Authenticator {
 
   @override
   Future<bool> authenticate({
-    required String reason,
+    required AuthStrings strings,
     required bool biometricOnly,
   }) async {
     try {
       return await _auth.authenticate(
-        localizedReason: reason,
+        localizedReason: strings.reason,
         biometricOnly: biometricOnly,
+        authMessages: [
+          AndroidAuthMessages(
+            signInTitle: strings.title,
+            signInHint: strings.hint,
+            cancelButton: strings.cancel,
+          ),
+          IOSAuthMessages(cancelButton: strings.cancel),
+        ],
       );
     } catch (_) {
       return false;

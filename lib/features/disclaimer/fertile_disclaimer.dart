@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/db/providers.dart';
+import '../../core/db/settings_editor.dart';
 import '../../core/theme/colors.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -36,15 +37,14 @@ Future<void> showFertileDisclaimerOnce(
   final inFlight = ref.read(disclaimerInFlightProvider.notifier);
   if (ref.read(disclaimerInFlightProvider)) return;
   inFlight.set(true);
-  final repo = ref.read(settingsRepositoryProvider);
+  final editor = ref.read(settingsEditorProvider);
   try {
     await showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
       builder: (context) => const FertileDisclaimerSheet(),
     );
-    final current = await repo.load();
-    await repo.save(current.copyWith(fertileDisclaimerSeen: true));
+    await editor.update((s) => s.copyWith(fertileDisclaimerSeen: true));
   } catch (e, st) {
     if (kDebugMode) debugPrint('Fertile disclaimer failed: $e\n$st');
   } finally {

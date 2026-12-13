@@ -25,9 +25,6 @@ class AppLocalizationsSl extends AppLocalizations {
   String get tabSettings => 'Nastavitve';
 
   @override
-  String get placeholderSoon => 'Kmalu';
-
-  @override
   String get greetingMorning => 'Dobro jutro';
 
   @override
@@ -740,6 +737,25 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get lockResetReason =>
       'Potrdi, da si lastnica telefona, in nastavi nov PIN.';
+
+  @override
+  String get authTitle => 'Odklep Ritem';
+
+  @override
+  String get authHint => 'Potrdi svojo identiteto';
+
+  @override
+  String pinDigitsEntered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vnesenih $count števk',
+      few: 'Vnesene $count števke',
+      two: 'Vneseni $count števki',
+      one: 'Vnesena $count števka',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get pinChoose => 'Izberi PIN (4–8 številk)';

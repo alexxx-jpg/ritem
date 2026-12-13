@@ -66,6 +66,9 @@ class LockController extends Notifier<AppLockState> {
     return AppLockState(locked: s.lockEnabled);
   }
 
+  /// Ali trenutno teče [runUnguarded] (lasten sistemski pogovor).
+  bool get isUnguarded => _unguarded > 0;
+
   bool get _lockEnabled =>
       ref.read(settingsProvider).value?.lockEnabled ?? false;
 
@@ -155,12 +158,12 @@ class LockController extends Notifier<AppLockState> {
   }
 
   /// Odklep z biometrijo (samo če je vklopljen in na voljo).
-  Future<bool> unlockWithBiometrics(String reason) async {
+  Future<bool> unlockWithBiometrics(AuthStrings strings) async {
     if (!await biometricsAvailable()) return false;
     if (!ref.mounted) return false;
     final auth = ref.read(authenticatorProvider);
     final ok = await runUnguarded(
-      () => auth.authenticate(reason: reason, biometricOnly: true),
+      () => auth.authenticate(strings: strings, biometricOnly: true),
     );
     // Če je aplikacija medtem v ozadju, ostane zaklenjena.
     if (!ok || !ref.mounted || _isBackground(_lastLifecycle)) return false;
@@ -170,10 +173,10 @@ class LockController extends Notifier<AppLockState> {
 
   /// Za pozabljen PIN: preverjanje s kodo naprave (ali biometrijo). Ob uspehu
   /// [completeReset] po nastavitvi novega PIN-a odklene.
-  Future<bool> verifyDeviceForReset(String reason) async {
+  Future<bool> verifyDeviceForReset(AuthStrings strings) async {
     final auth = ref.read(authenticatorProvider);
     final ok = await runUnguarded(
-      () => auth.authenticate(reason: reason, biometricOnly: false),
+      () => auth.authenticate(strings: strings, biometricOnly: false),
     );
     if (ref.mounted) _resetVerified = ok;
     return ok;

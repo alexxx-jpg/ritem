@@ -196,6 +196,11 @@ void main() {
     await settle(t);
     expect(h.auth.calls, 1);
     expect(h.auth.lastBiometricOnly, isFalse);
+    expect(
+      h.auth.lastStrings?.reason,
+      'Potrdi, da si lastnica telefona, in nastavi nov PIN.',
+    );
+    expect(h.auth.lastStrings?.title, 'Odklep Ritem');
     expect(find.text('Izberi PIN (4–8 številk)'), findsOneWidget);
     expect(find.text('Prekliči'), findsNothing);
 
@@ -240,6 +245,12 @@ void main() {
     );
     expect(auth.calls, 1);
     expect(auth.lastBiometricOnly, isTrue);
+    expect(auth.lastStrings, (
+      reason: 'Odkleni Ritem',
+      title: 'Odklep Ritem',
+      hint: 'Potrdi svojo identiteto',
+      cancel: 'Prekliči',
+    ));
     expect(find.byType(LockScreen), findsNothing);
   });
 
@@ -367,6 +378,106 @@ void main() {
     await settle(t);
     expect(find.byType(LockScreen), findsNothing);
     expect(find.semantics.byLabel(RegExp('Danes')), findsWidgets);
+    semantics.dispose();
+  });
+
+  testWidgets('inactive paints a blank cover that does not lock', (t) async {
+    final semantics = t.ensureSemantics();
+    await pumpTestApp(t, settings: _locked, pins: _pin());
+    await enterPin(t, '2580');
+    expect(find.semantics.byLabel(RegExp('Danes')), findsWidgets);
+
+    lifecycle(t, [AppLifecycleState.inactive]);
+    await t.pump();
+    expect(find.byKey(const Key('lock-inactive-cover')), findsOneWidget);
+    expect(find.semantics.byLabel(RegExp('Danes')), findsNothing);
+    expect(find.byType(LockScreen), findsNothing);
+
+    lifecycle(t, [AppLifecycleState.resumed]);
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('lock-inactive-cover')), findsNothing);
+    expect(find.semantics.byLabel(RegExp('Danes')), findsWidgets);
+    expect(find.byType(LockScreen), findsNothing);
+
+    lifecycle(t, [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]);
+    await t.pump();
+    expect(find.byType(LockScreen), findsOneWidget);
+    lifecycle(t, [
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]);
+    await t.pumpAndSettle();
+    expect(find.byType(LockScreen), findsOneWidget);
+    expect(find.byKey(const Key('lock-inactive-cover')), findsNothing);
+    expect(find.semantics.byLabel(RegExp('Danes')), findsNothing);
+    semantics.dispose();
+  });
+
+  testWidgets('with the lock off, inactive changes nothing', (t) async {
+    final semantics = t.ensureSemantics();
+    await pumpTestApp(t, settings: const UserSettings(onboardingDone: true));
+    lifecycle(t, [AppLifecycleState.inactive]);
+    await t.pump();
+    expect(find.byKey(const Key('lock-inactive-cover')), findsNothing);
+    expect(find.semantics.byLabel(RegExp('Danes')), findsWidgets);
+    lifecycle(t, [AppLifecycleState.resumed]);
+    await t.pumpAndSettle();
+    semantics.dispose();
+  });
+
+  testWidgets('no cover on inactive during runUnguarded', (t) async {
+    await pumpTestApp(t, settings: _locked, pins: _pin());
+    await enterPin(t, '2580');
+    final container = ProviderScope.containerOf(
+      t.element(find.byType(LockGate)),
+    );
+    final dialog = Completer<void>();
+    final run = container
+        .read(lockControllerProvider.notifier)
+        .runUnguarded(() => dialog.future);
+    lifecycle(t, [AppLifecycleState.inactive]);
+    await t.pump();
+    expect(find.byKey(const Key('lock-inactive-cover')), findsNothing);
+    lifecycle(t, [AppLifecycleState.resumed]);
+    dialog.complete();
+    await run;
+    await t.pumpAndSettle();
+  });
+
+  testWidgets('PIN dots announce how many digits were entered', (t) async {
+    final semantics = t.ensureSemantics();
+    await pumpTestApp(t, settings: _locked, pins: _pin());
+    expect(find.semantics.byLabel('Vnesenih 0 števk'), findsOneWidget);
+    for (final (d, label) in [
+      ('1', 'Vnesena 1 števka'),
+      ('2', 'Vneseni 2 števki'),
+      ('3', 'Vnesene 3 števke'),
+      ('4', 'Vnesene 4 števke'),
+      ('5', 'Vnesenih 5 števk'),
+    ]) {
+      await t.tap(find.byKey(Key('pin-$d')));
+      await t.pump();
+      expect(find.semantics.byLabel(label), findsOneWidget);
+    }
+    semantics.dispose();
+  });
+
+  testWidgets('English PIN dots label', (t) async {
+    final semantics = t.ensureSemantics();
+    await pumpTestApp(
+      t,
+      settings: _locked.copyWith(localeCode: 'en'),
+      pins: _pin(),
+    );
+    expect(find.semantics.byLabel('0 digits entered'), findsOneWidget);
+    await t.tap(find.byKey(const Key('pin-1')));
+    await t.pump();
+    expect(find.semantics.byLabel('1 digit entered'), findsOneWidget);
     semantics.dispose();
   });
 }

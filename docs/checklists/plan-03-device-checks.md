@@ -14,7 +14,10 @@ Naprave: iOS simulator »iPhone 18 Pro« (20BF236F-F9D2-4D92-A35F-42836FE7ACBD),
 
 ## Ročno – za uporabnico
 
-- [ ] Zaklep po preklopu aplikacije: vklopi zaklep s PIN-om, preklopi v drugo aplikacijo in nazaj (po nastavljenem času) — pričakuj zaklenjen zaslon.
+- [ ] Zaklep po preklopu aplikacije: vklopi zaklep s PIN-om, preklopi v drugo aplikacijo in nazaj — pričakuj zaklenjen zaslon. Aplikacija se zaklene ob vsakem odhodu v ozadje (časovne zamude ni).
+- [ ] Android: ob vrnitvi v aplikacijo ni niti za trenutek vidna vsebina. Preveri preklop iz druge aplikacije in tap na obvestilo (opomnik) z vklopljenim zaklepom.
+- [ ] iOS: ob vrnitvi v aplikacijo ni niti za trenutek vidna vsebina. Preveri preklop iz druge aplikacije in tap na obvestilo (opomnik) z vklopljenim zaklepom.
+- [ ] Sistemski pogovor za biometrijo in kodo naprave je v slovenščini (naslov »Odklep Ritem«, gumb »Prekliči«); na iOS je opis za Face ID v slovenščini.
 - [ ] Face ID / prstni odtis: vklopi biometrijo v nastavitvah zaklepa, odkleni z obrazom/prstom; ob neuspehu je na voljo PIN.
 - [ ] Pozabljen PIN s kodo naprave: na zaklenjenem zaslonu izberi pozabljen PIN, potrdi s kodo naprave in nastavi nov PIN.
 - [ ] Dnevni opomnik prispe ob nastavljeni uri: nastavi uro eno minuto naprej, počakaj na obvestilo.

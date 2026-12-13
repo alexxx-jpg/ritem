@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritem — osnutek zabavnega zaslona Danes</title>
+<style>
+  :root{
+    --bg:#1E1B2E; --surface:#2E2A44; --text:#EDE8F5; --text2:#9C94B8; --muted:#6F6890;
+    --accent:#E58F7B; --onaccent:#1E1B2E; --violet:#7C6FA8; --lav:#C9C0E6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0f0d18;font-family:-apple-system,"Segoe UI",system-ui,sans-serif;color:var(--text);
+       display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 12px;min-height:100vh}
+  .note{color:var(--text2);font-size:13px;max-width:390px;text-align:center;line-height:1.5}
+  .phone{width:390px;height:844px;border-radius:44px;background:var(--bg);position:relative;overflow:hidden;
+         box-shadow:0 0 0 10px #000,0 30px 80px rgba(0,0,0,.6)}
+  /* ---------- scena ---------- */
+  .scene{position:absolute;inset:0 0 auto 0;height:430px;overflow:hidden;
+         background:linear-gradient(180deg,#17142A 0%,#221E38 55%,#2E2A44 100%)}
+  .scene svg.land{position:absolute;bottom:0;left:0;width:100%;height:100%}
+  canvas#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .top{position:absolute;top:58px;left:0;right:0;text-align:center;z-index:3}
+  .date{font-size:12px;color:var(--text2);letter-spacing:.2px}
+  .greet{font-size:20px;font-weight:600;margin-top:4px}
+  .star{animation:twinkle 3.5s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:.9}}
+  .moonglow{animation:glow 6s ease-in-out infinite}
+  @keyframes glow{0%,100%{opacity:.35}50%{opacity:.6}}
+  .smoke{animation:smoke 4s ease-out infinite;transform-origin:center}
+  @keyframes smoke{0%{opacity:0;transform:translateY(0) scale(.6)}30%{opacity:.5}100%{opacity:0;transform:translateY(-22px) scale(1.4)}}
+  /* lik */
+  #lik{cursor:pointer}
+  #lik .body{animation:sway 4.5s ease-in-out infinite;transform-origin:0 18px;transform-box:fill-box}
+  @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  #lik .eyes{animation:blink 5s infinite;transform-origin:center;transform-box:fill-box}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  #lik .lantern{animation:lant 2.4s ease-in-out infinite}
+  @keyframes lant{0%,100%{opacity:.55}50%{opacity:.95}}
+  #lik.hop .body{animation:hop .7s ease-out}
+  @keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-14px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}100%{transform:translateY(0)}}
+  .bubble{position:absolute;z-index:4;left:238px;top:262px;background:var(--text);color:var(--onaccent);
+          font-size:13px;font-weight:600;padding:8px 12px;border-radius:14px;opacity:0;transform:translateY(6px);
+          transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+  .bubble.show{opacity:1;transform:none}
+  .bubble::after{content:"";position:absolute;left:-6px;bottom:8px;border:6px solid transparent;border-right-color:var(--text);border-left:0}
+  /* ---------- spodnji del ---------- */
+  .content{position:absolute;top:400px;left:0;right:0;bottom:0;background:var(--bg);
+           border-radius:28px 28px 0 0;padding:22px 24px 0;text-align:center}
+  .row{display:flex;align-items:center;gap:18px;justify-content:center}
+  .ring{width:104px;height:104px;position:relative;flex:none}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring .lbl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .lbl small{font-size:11px;color:var(--text2)}
+  .ring .lbl b{font-size:30px;font-weight:700;line-height:1}
+  .arc{stroke-dasharray:289;stroke-dashoffset:289;animation:fill 1.2s .3s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes fill{to{stroke-dashoffset:169}}
+  .status{text-align:left}
+  .headline{font-size:18px;font-weight:600;line-height:1.3}
+  .headline span{color:var(--accent)}
+  .chip{display:inline-block;margin-top:8px;background:var(--surface);color:var(--lav);font-size:12px;padding:6px 12px;border-radius:999px}
+  .btn{display:block;width:100%;margin-top:24px;background:var(--accent);color:var(--onaccent);font-weight:700;
+       font-size:16px;border:0;border-radius:14px;padding:15px;cursor:pointer}
+  .btn2{display:block;width:100%;margin-top:10px;background:transparent;color:var(--text);font-weight:600;
+        font-size:15px;border:1.5px solid var(--surface);border-radius:14px;padding:13px;cursor:pointer}
+  .nav{position:absolute;left:0;right:0;bottom:0;height:84px;border-top:1px solid var(--surface);background:var(--bg);
+       display:flex;justify-content:space-around;padding-top:12px;font-size:11px;color:var(--muted)}
+  .nav div{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .nav .on{color:var(--accent)}
+  .nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .controls{display:flex;gap:8px}
+  .controls button{background:var(--surface);color:var(--text);border:0;border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer}
+  .calm .star,.calm .moonglow,.calm .smoke,.calm #lik .body,.calm #lik .eyes,.calm #lik .lantern{animation:none}
+  @media (prefers-reduced-motion: reduce){
+    .star,.moonglow,.smoke,#lik .body,#lik .eyes,#lik .lantern,.arc{animation:none} .arc{stroke-dashoffset:169}
+  }
+</style>
+</head>
+<body>
+<p class="note">Osnutek za ogled, ne prava aplikacija. Lik in scena sta izmišljena primera. Dotakni se lika na hribu.</p>
+
+<div class="phone" id="phone">
+  <div class="scene">
+    <svg class="land" viewBox="0 0 390 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <!-- zvezde -->
+      <g fill="#EDE8F5">
+        <circle class="star" cx="40" cy="140" r="1.2"/><circle class="star" cx="95" cy="110" r="1" style="animation-delay:.8s"/>
+        <circle class="star" cx="150" cy="160" r="1.3" style="animation-delay:1.6s"/><circle class="star" cx="300" cy="130" r="1" style="animation-delay:.4s"/>
+        <circle class="star" cx="350" cy="175" r="1.2" style="animation-delay:2.2s"/><circle class="star" cx="250" cy="185" r="1" style="animation-delay:1.1s"/>
+      </g>
+      <!-- luna -->
+      <circle class="moonglow" cx="318" cy="200" r="30" fill="#E58F7B" opacity=".18"/>
+      <mask id="cres"><rect x="280" y="160" width="80" height="80" fill="#fff"/><circle cx="328" cy="193" r="17" fill="#000"/></mask>
+      <circle cx="318" cy="200" r="20" fill="#E58F7B" mask="url(#cres)"/>
+      <!-- oddaljeni hribi -->
+      <path d="M0 300 Q60 255 120 285 T250 270 T390 280 V430 H0Z" fill="#2A2540"/>
+      <path d="M0 300 Q60 255 120 285 T250 270 T390 280" stroke="#C9C0E6" stroke-opacity=".35" stroke-width="3" fill="none"/>
+      <!-- smreke -->
+      <g fill="#231F37">
+        <path d="M60 292 l10 -26 l10 26z"/><path d="M74 290 l8 -20 l8 20z"/>
+        <path d="M300 286 l11 -30 l11 30z"/><path d="M318 288 l8 -20 l8 20z"/>
+      </g>
+      <!-- hišica z dimnikom -->
+      <g transform="translate(100 300)">
+        <rect x="0" y="-18" width="26" height="18" fill="#332D4E"/>
+        <path d="M-3 -18 L13 -32 L29 -18Z" fill="#3B3458"/>
+        <path d="M-3 -18 L13 -32 L29 -18" stroke="#C9C0E6" stroke-opacity=".5" stroke-width="2" fill="none"/>
+        <rect x="9" y="-11" width="8" height="7" fill="#E58F7B" opacity=".85"/>
+        <rect x="18" y="-34" width="4" height="9" fill="#332D4E"/>
+        <circle class="smoke" cx="20" cy="-40" r="4" fill="#9C94B8"/>
+        <circle class="smoke" cx="22" cy="-44" r="3" fill="#9C94B8" style="animation-delay:2s"/>
+      </g>
+      <!-- bližnji hrib -->
+      <path d="M0 340 Q110 300 210 320 T390 315 V430 H0Z" fill="#332D4E"/>
+      <path d="M0 340 Q110 300 210 320 T390 315" stroke="#C9C0E6" stroke-opacity=".55" stroke-width="4" fill="none"/>
+
+      <!-- LIK: malce bližje, na bližnjem hribu -->
+      <g id="lik" transform="translate(190 338) scale(1.7)" role="img" aria-label="Okrasni lik">
+        <ellipse cx="0" cy="20" rx="16" ry="3" fill="#1E1B2E" opacity=".5"/>
+        <g class="body">
+          <!-- telo: mehka okrogla postavica -->
+          <ellipse cx="0" cy="2" rx="15" ry="17" fill="#8A7DBA"/>
+          <ellipse cx="0" cy="6" rx="10" ry="10" fill="#A79CD0" opacity=".55"/>
+          <!-- ušesca -->
+          <ellipse cx="-9" cy="-14" rx="4" ry="6" fill="#8A7DBA"/>
+          <ellipse cx="9" cy="-14" rx="4" ry="6" fill="#8A7DBA"/>
+          <!-- šal -->
+          <path d="M-13 -2 Q0 5 13 -2 L13 2 Q0 9 -13 2Z" fill="#E58F7B"/>
+          <path d="M7 3 l4 10 l-5 0z" fill="#E58F7B"/>
+          <!-- oči -->
+          <g class="eyes" fill="#1E1B2E"><circle cx="-5" cy="-6" r="1.8"/><circle cx="5" cy="-6" r="1.8"/></g>
+          <!-- lička -->
+          <circle cx="-9" cy="-2.5" r="1.8" fill="#E58F7B" opacity=".45"/><circle cx="9" cy="-2.5" r="1.8" fill="#E58F7B" opacity=".45"/>
+          <!-- lučka -->
+          <line x1="-14" y1="4" x2="-20" y2="10" stroke="#6F6890" stroke-width="1.5"/>
+          <circle class="lantern" cx="-21" cy="14" r="8" fill="#E58F7B" opacity=".35"/>
+          <rect x="-24" y="10" width="6" height="8" rx="2" fill="#E58F7B"/>
+        </g>
+      </g>
+    </svg>
+    <canvas id="snow"></canvas>
+    <div class="top">
+      <div class="date">nedelja, 13. december</div>
+      <div class="greet">Dober večer, Ana</div>
+    </div>
+  </div>
+  <div class="bubble" id="bubble">Lepo, da si tu.</div>
+
+  <div class="content">
+    <div class="row">
+      <div class="ring">
+        <svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="46" stroke="#2E2A44" stroke-width="10" fill="none"/>
+          <circle class="arc" cx="52" cy="52" r="46" stroke="#E58F7B" stroke-width="10" fill="none" stroke-linecap="round"/></svg>
+        <div class="lbl"><small>dan</small><b>12</b></div>
+      </div>
+      <div class="status">
+        <div class="headline">Menstruacija čez<br><span>17 dni</span></div>
+        <div class="chip">Folikularna faza</div>
+      </div>
+    </div>
+    <button class="btn">Zabeleži dan</button>
+    <button class="btn2">Menstruacija se je začela</button>
+  </div>
+
+  <div class="nav">
+    <div class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Danes</div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Koledar</div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/></svg>Vpogledi</div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Nastavitve</div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="calm">Mirnejši videz: izklopljen</button>
+</div>
+
+<script>
+(() => {
+  const phone = document.getElementById('phone');
+  const c = document.getElementById('snow'), ctx = c.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let calm = false, W, H, dpr = devicePixelRatio || 1;
+  function size(){ W = c.clientWidth; H = c.clientHeight; c.width = W*dpr; c.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  size(); addEventListener('resize', size);
+  const flakes = Array.from({length: 70}, () => spawn(true));
+  function spawn(any){ const z = Math.random(); return { x: Math.random()*W, y: any ? Math.random()*H : -5,
+    r: .8 + z*2.2, v: .25 + z*.7, drift: Math.random()*Math.PI*2, a: .35 + z*.55 }; }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for (const f of flakes){
+      if (!calm && !reduce){ f.y += f.v; f.x += Math.sin(t/1600 + f.drift)*.3; }
+      if (f.y > H + 5) Object.assign(f, spawn(false));
+      ctx.globalAlpha = f.a; ctx.fillStyle = '#EDE8F5';
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  const lik = document.getElementById('lik'), bubble = document.getElementById('bubble');
+  const lines = ['Lepo, da si tu.', 'Sneži. Čaj?', 'Kako se počutiš danes?', 'Brrr, a lep večer.'];
+  let i = 0, timer;
+  lik.addEventListener('click', () => {
+    lik.classList.remove('hop'); void lik.getBBox(); lik.classList.add('hop');
+    bubble.textContent = lines[i++ % lines.length]; bubble.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(() => bubble.classList.remove('show'), 2200);
+  });
+
+  const btn = document.getElementById('calm');
+  btn.addEventListener('click', () => { calm = !calm; phone.classList.toggle('calm', calm);
+    btn.textContent = 'Mirnejši videz: ' + (calm ? 'vklopljen' : 'izklopljen'); });
+})();
+</script>
+</body>
+</html>

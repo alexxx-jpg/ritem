@@ -71,6 +71,8 @@ Posebej odpri te točke:
   podoben Flojevemu), kakšna je scena, kako se lik in scena spreminjata s fazo cikla, letnim
   časom in mojimi zapisi, ter kaj se zgodi ob dotiku lika. Sneg in animacije se ustavijo pri
   »zmanjšaj gibanje« in v mirnejšem videzu; animacija ne sme opazno trošiti baterije.
+  Izhodišče: osnutek docs/osnutki/2026-12-13-danes-zimska-scena.html (uporabnica ga je potrdila:
+  ta figurica, ta razdalja v sceni, padajoč sneg). Odpri ga v brskalniku in nadaljuj od tam.
 - Kje se zabava pojavi (Danes, čarovnik, beleženje, koledar, praznična stanja) in kje NE.
 - Stikalo za mirnejši videz in spoštovanje sistemske nastavitve »zmanjšaj gibanje«.
 

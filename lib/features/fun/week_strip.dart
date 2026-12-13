@@ -101,7 +101,7 @@ class _DayTile extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: enabled ? () => onOpenDay(day) : null,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+          constraints: const BoxConstraints(minHeight: 44),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 2),
             child: DecoratedBox(

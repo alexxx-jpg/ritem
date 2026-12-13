@@ -24,12 +24,17 @@ Future<void> _pump(
   required void Function(Day) onOpen,
   Map<Day, DayMarks>? marks,
   List<Period> periods = const [],
+  FakeClock? clock,
+  TextScaler scaler = TextScaler.noScaling,
+  double? width,
 }) async {
   await t.runAsync(() => initializeDateFormatting('sl'));
   await t.pumpWidget(
     ProviderScope(
       overrides: <Override>[
-        clockProvider.overrideWithValue(FakeClock(DateTime(2026, 12, 9, 20))),
+        clockProvider.overrideWithValue(
+          clock ?? FakeClock(DateTime(2026, 12, 9, 20)),
+        ),
         periodsProvider.overrideWith((ref) => Stream.value(periods)),
         settingsProvider.overrideWith(
           (ref) => Stream.value(const UserSettings()),
@@ -43,7 +48,18 @@ Future<void> _pump(
           ...GlobalMaterialLocalizations.delegates,
         ],
         supportedLocales: kSupportedLocales,
-        home: Scaffold(body: WeekStrip(onOpenDay: onOpen)),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(textScaler: scaler),
+          child: child!,
+        ),
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: width,
+              child: WeekStrip(onOpenDay: onOpen),
+            ),
+          ),
+        ),
       ),
     ),
   );
@@ -144,4 +160,58 @@ void main() {
     expect(future.flagsCollection.isButton, isFalse);
     handle.dispose();
   });
+
+  for (final (name, now) in [
+    ('Monday', DateTime(2026, 12, 28, 10)),
+    ('Sunday', DateTime(2027, 1, 3, 10)),
+    ('2027-01-01', DateTime(2027, 1, 1, 10)),
+  ]) {
+    testWidgets('week boundary: today on $name shows 28 Dec..3 Jan', (t) async {
+      await _pump(t, onOpen: (_) {}, clock: FakeClock(now));
+      _expectWeek(t, const Day(2026, 12, 28));
+    });
+  }
+
+  testWidgets('midnight rollover moves to the new week', (t) async {
+    final clock = FakeClock(DateTime(2026, 12, 27, 23, 59));
+    await _pump(t, onOpen: (_) {}, clock: clock);
+    _expectWeek(t, const Day(2026, 12, 21));
+    clock.time = DateTime(2026, 12, 28, 0, 0, 1);
+    await t.pump(const Duration(minutes: 2));
+    await t.pump();
+    _expectWeek(t, const Day(2026, 12, 28));
+  });
+
+  testWidgets('no overflow at text scale 2.0', (t) async {
+    await _pump(
+      t,
+      onOpen: (_) {},
+      marks: const {},
+      scaler: const TextScaler.linear(2),
+      width: 360,
+    );
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('every tile is at least 44x44 at 360 dp', (t) async {
+    await _pump(t, onOpen: (_) {}, marks: const {}, width: 360);
+    for (var i = 0; i < 7; i++) {
+      final size = t.getSize(
+        find.byKey(Key('week-${_mon.addDays(i).toIso()}')),
+      );
+      expect(size.width, greaterThanOrEqualTo(44));
+      expect(size.height, greaterThanOrEqualTo(44));
+    }
+  });
+}
+
+void _expectWeek(WidgetTester t, Day monday) {
+  for (var i = 0; i < 7; i++) {
+    expect(
+      find.byKey(Key('week-${monday.addDays(i).toIso()}')),
+      findsOneWidget,
+    );
+  }
+  expect(find.byKey(Key('week-${monday.addDays(-1).toIso()}')), findsNothing);
+  expect(find.byKey(Key('week-${monday.addDays(7).toIso()}')), findsNothing);
 }

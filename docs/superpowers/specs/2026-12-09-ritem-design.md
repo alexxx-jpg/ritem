@@ -55,7 +55,7 @@ Cilj je izdelek, ki je **boljši od Flo, Clue in podobnih** na točkah, ki upora
 - Besedilo v aplikaciji, trgovini ali oglasih, ki trdi, da aplikacija preprečuje nosečnost, postavlja diagnoze ali nadomešča zdravnika.
 - Zaklepanje lastnih podatkov, zgodovine, izvoza ali PDF poročila za plačilo.
 - Agresivno prikazovanje nakupa (celozaslonski »paywall« ob odprtju ipd.).
-- Dekliški videz (roza, bleščice, srčki, rožice, otročje ilustracije).
+- Dekliški ali otročji videz (roza, bleščice, srčki, rožice, otročje ilustracije). *Posodobljeno 13. 12. 2026:* igrivost je dovoljena in zaželena v izbirnem slogu **Fun** (lušten 3D rakunček, žive sezonske scene), a pravilo »ne dekliško, ne otročje« velja za oba sloga; lik je nevtralen in deluje za 13 in za 50 let. Glej `2026-12-13-ritem-zabava-design.md`.
 - Obvestila, ki na zaklenjenem zaslonu razkrijejo, za kaj gre.
 
 ## 5. Omejitve
@@ -169,7 +169,9 @@ Cilj je izdelek, ki je **boljši od Flo, Clue in podobnih** na točkah, ki upora
 
 Nakup se kupi enkrat, se obnovi na novi napravi prek trgovine (»Obnovi nakup«), brez računa. Nakup se nikoli ne prikazuje kot celozaslonski »paywall« ob odprtju; omenjen je samo pri Plus funkcijah in v nastavitvah.
 
-## 9. Vizualni slog — »Mirna noč« (potrjeno)
+## 9. Vizualni slog — »Mirna noč« (potrjeno) in izbirni »Fun«
+
+*Posodobljeno 13. 12. 2026:* uporabnica v prvem koraku čarovnika izbere slog **Classic** (»Mirna noč«, spodaj) ali **Fun** (živa scena s 3D rakunčkom iz Blenderja, pas s tednom, dotiki; glej `2026-12-13-ritem-zabava-design.md`). Mirna noč ostaja osnovna paleta obeh slogov; Fun ji doda barve scene in oprave ter dovoli preliv neba. Opisi spodaj veljajo za Classic in za vse zaslone razen Danes v slogu Fun.
 
 Prikazani in potrjeni osnutek glavnega zaslona:
 

@@ -12,7 +12,8 @@ dejanske kode, ne predvidevanj. Ob koncu vsake seje: commit, push in posodobi ta
 | 1 | Temelji (načrt že napisan) — izvedi | Mac | ✅ končano 10. 12. 2026 (veja `plan-01`, ni še združena v `main`) |
 | 2 | Koledar + Vpogledi — napiši načrt, izvedi | Mac | ✅ končano 10. 12. 2026 (veja `plan-02` iz `plan-01`, ni še združena v `main`) |
 | 3 | Nastavitve, opomniki, zaklep — napiši načrt, izvedi | Mac | ✅ končano 13. 12. 2026 (veja `plan-03` iz `plan-02`, ni še združena v `main`) |
-| 4 | Izvoz/uvoz, PDF, izbris podatkov — napiši načrt, izvedi | **Mac** | ⏳ naslednja |
+| Z | Zabavna, živahna podoba — zasnova z uporabnico, načrt, izvedba | **Mac** | ⏳ naslednja (pred 4) |
+| 4 | Izvoz/uvoz, PDF, izbris podatkov — napiši načrt, izvedi | Mac | čaka na Z |
 | 5 | Plus + priprava objave — napiši načrt, izvedi | Mac | čaka na 4 in P |
 | P | Pravna besedila in besedila za trgovine | oblak ali Mac | kadarkoli, vzporedno |
 
@@ -41,6 +42,53 @@ Z veščino superpowers:writing-plans napiši docs/superpowers/plans/2026-12-09-
 pri čemer uporabljaš dejanska imena in tipe iz kode. Pokaži mi načrt v pregled.
 Po moji potrditvi ga izvedi s superpowers:subagent-driven-development na veji plan-0N.
 Na koncu flutter test, bash tool/check_privacy.sh, posodobi docs/seje.md, push.
+```
+
+## Seja Z — zabavna, živahna podoba (na Macu)
+
+```
+Smo pri seji Z v docs/seje.md. Aplikacija Ritem je funkcionalno uporabna (seje 1–3, veja plan-03),
+a deluje preveč mirno in resno. Uporabnica želi, da je ZRAVEN TUDI ZABAVNA — živahna in
+igriva tako, kot se počuti glavni zaslon aplikacije Flo (lik, ki se ga da dotakniti, sezonske
+scene, živ vrh zaslona s tednom, majhne interakcije). Vzameva SAMO IDEJO, da je aplikacija
+prijetna in zabavna. Ničesar ne kopiraj: ne Flojevega lika, ne njihovega videza, postavitve,
+barv, imen funkcij, besedil ali slik. Vse mora biti izvirno in prepoznavno »Ritem«.
+
+Najprej preberi docs/superpowers/specs/2026-12-09-ritem-design.md, »Zapiske za naslednjo sejo«
+v docs/seje.md in obstoječo kodo v lib/ (posebej lib/features/today/, lib/core/theme/,
+lib/features/onboarding/). Preveri, da je flutter test zelen.
+
+Nato z veščino superpowers:brainstorming skupaj z mano razišči, kaj »zabavna« pomeni za Ritem.
+Sprašuj po eno vprašanje naenkrat in mi pokaži osnutke (vizualni pomočnik), preden kaj odločiš.
+Posebej odpri te točke:
+- Zasnova v §4 kot anti-cilj navaja »dekliški videz (roza, bleščice, srčki, rožice, otročje
+  ilustracije)«, §9 pa mirno smer »Mirna noč«. Želja po zabavi je s tem delno v nasprotju.
+  Pokaži mi, kako bi bilo lahko igrivo, a ne otročje ali dekliško, in mi daj izbrati; nato
+  zavestno posodobi §4 in §9 zasnove.
+- Ali želim lik (maskoto) in kakšnega — izviren, ne podoben Flojevemu. Kako se spreminja s
+  fazo cikla, z letnim časom, z mojimi zapisi.
+- Kje se zabava pojavi (Danes, čarovnik, beleženje, koledar, praznična stanja) in kje NE.
+- Stikalo za mirnejši videz in spoštovanje sistemske nastavitve »zmanjšaj gibanje«.
+
+Meje, ki ostanejo (iz zasnove, ne pogajaj se o njih brez mene):
+- Brez omrežja: vse slike, animacije in zvoki so priloženi v aplikaciji; nobena knjižnica ne sme
+  dodati dovoljenja INTERNET (bash tool/check_privacy.sh mora ostati zelen). Če predlagaš
+  Rive/Lottie, preveri, da runtime ne kliče omrežja; prednost ima lastna koda (CustomPainter,
+  implicitne animacije).
+- Brez zgodbic o razprodajah, brez pritiska k nakupu, brez »možnosti nosečnosti danes« ali
+  kakršnekoli medicinske trditve v ustih lika; ocena plodnih dni ostane označena kot »ocena«.
+- Brez igrifikacije, ki krivi (izgubljeni nizi, kazni za neodprtje).
+- Diskretnost: obvestila in gradnik ostanejo nevtralni.
+- Dostopnost: kontrast WCAG AA, velika pisava, bralnik zaslona (lik ima smiselno oznako ali je
+  okrasni element).
+- Uporabnice so lahko tudi najstnice (13+), uporablja se tudi v perimenopavzi in po porodu —
+  zabava mora delovati za vse.
+
+Ko se dogovoriva, zapiši zasnovo v docs/superpowers/specs/2026-12-13-ritem-zabava-design.md,
+počakaj na mojo potrditev, nato z superpowers:writing-plans napiši načrt v
+docs/superpowers/plans/2026-12-13-ritem-0Z-zabava.md z dejanskimi imeni iz kode in ga izvedi s
+superpowers:subagent-driven-development na veji plan-0Z (iz plan-03). Na koncu flutter test,
+flutter analyze, bash tool/check_privacy.sh, posodobi docs/seje.md (stanje + odstopanja), push.
 ```
 
 ## Seja P — pravna besedila in besedila za trgovine

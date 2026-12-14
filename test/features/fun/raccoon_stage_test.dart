@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ritem/core/day.dart';
 import 'package:ritem/core/model/enums.dart';
 import 'package:ritem/core/model/period.dart';
-import 'package:ritem/core/model/user_settings.dart';
 import 'package:ritem/features/fun/raccoon/raccoon_frames.dart';
 import 'package:ritem/features/fun/raccoon/raccoon_lines.dart';
 import 'package:ritem/features/fun/raccoon/raccoon_motion.dart';
@@ -15,6 +14,7 @@ import 'package:ritem/l10n/app_localizations.dart';
 
 import '../../fakes/fake_raccoon_frames.dart';
 import '../../helpers.dart';
+import 'fun_test_utils.dart';
 
 final _sl = lookupAppLocalizations(const Locale('sl'));
 
@@ -32,19 +32,6 @@ Finder _anyOf(Iterable<String> lines) => find.byWidgetPredicate(
   (w) => w is Text && lines.contains(w.data),
   description: 'one of $lines',
 );
-
-/// Zabeleži vsak gib, ki ga kdorkoli zahteva od krmilnika (tudi takrat, ko
-/// ga »zmanjšaj gibanje« takoj zaključi).
-List<RaccoonMotion> _record(RaccoonSpriteController c) {
-  final seen = <RaccoonMotion>[];
-  var handled = c.requests;
-  c.addListener(() {
-    if (c.requests == handled) return;
-    handled = c.requests;
-    seen.add(c.lastRequested!);
-  });
-  return seen;
-}
 
 Widget _host({
   required RaccoonScene scene,
@@ -98,28 +85,6 @@ Offset _at(WidgetTester t, double nx, double ny) {
 Offset _nose(WidgetTester t) => _at(t, 0.4315, 0.6205);
 Offset _body(WidgetTester t) => _at(t, 0.45, 0.5);
 
-const _seen = UserSettings(
-  onboardingDone: true,
-  style: VisualStyle.fun,
-  fertileDisclaimerSeen: true,
-);
-
-Future<TestHarness> _pumpFun(
-  WidgetTester t, {
-  List<Period> periods = const [],
-  UserSettings settings = _seen,
-}) {
-  reduceMotion(t);
-  return pumpTestApp(
-    t,
-    settings: settings,
-    periods: periods,
-    overrides: (_) => [
-      raccoonFramesProvider.overrideWithValue(FakeRaccoonFrames()),
-    ],
-  );
-}
-
 RaccoonSpriteController _controllerOf(WidgetTester t) =>
     t.widget<RaccoonStage>(find.byType(RaccoonStage)).controller;
 
@@ -148,7 +113,7 @@ void main() {
   ) async {
     final c = RaccoonSpriteController();
     addTearDown(c.dispose);
-    final seen = _record(c);
+    final seen = recordMotions(c);
     await t.pumpWidget(
       _host(scene: RaccoonScene.outdoor, season: Season.neutral, controller: c),
     );
@@ -190,7 +155,7 @@ void main() {
   testWidgets('snowball flies, then hit and a snowball line', (t) async {
     final c = RaccoonSpriteController();
     addTearDown(c.dispose);
-    final seen = _record(c);
+    final seen = recordMotions(c);
     await t.pumpWidget(_host(scene: RaccoonScene.outdoor, controller: c));
     await _run(t, 200);
     await t.tap(find.byKey(const Key('snowball-button')));
@@ -233,7 +198,7 @@ void main() {
     final sem = t.ensureSemantics();
     final c = RaccoonSpriteController();
     addTearDown(c.dispose);
-    final seen = _record(c);
+    final seen = recordMotions(c);
     await t.pumpWidget(_host(scene: RaccoonScene.homeCalm, controller: c));
     await _run(t, 200);
     expect(find.bySemanticsLabel('Vrzi kepo'), findsNothing);
@@ -259,7 +224,7 @@ void main() {
     final sem = t.ensureSemantics();
     final c = RaccoonSpriteController();
     addTearDown(c.dispose);
-    final seen = _record(c);
+    final seen = recordMotions(c);
     await t.pumpWidget(_host(scene: RaccoonScene.homeCozy, controller: c));
     await _run(t, 200);
     expect(find.bySemanticsLabel('Vrzi kepo'), findsNothing);
@@ -333,12 +298,12 @@ void main() {
   });
 
   testWidgets('Late on Today: tap gives no line', (t) async {
-    await _pumpFun(
+    await pumpFun(
       t,
-      settings: _seen.copyWith(regularity: Regularity.mostly),
+      settings: funSeen.copyWith(regularity: Regularity.mostly),
       periods: const [Period(start: Day(2026, 11, 1), end: Day(2026, 11, 5))],
     );
-    final seen = _record(_controllerOf(t));
+    final seen = recordMotions(_controllerOf(t));
     await t.tapAt(_body(t));
     await t.pumpAndSettle();
     expect(seen, [RaccoonMotion.bedSip]);
@@ -348,8 +313,8 @@ void main() {
   testWidgets(
     'saving an entry from Today celebrates; closing without changes does not',
     (t) async {
-      await _pumpFun(t);
-      final seen = _record(_controllerOf(t));
+      await pumpFun(t);
+      final seen = recordMotions(_controllerOf(t));
 
       await t.tap(find.text('Simptomi'));
       await settle(t);
@@ -371,8 +336,8 @@ void main() {
   );
 
   testWidgets('homeCozy saving an entry sips, never hops', (t) async {
-    await _pumpFun(t, periods: const [Period(start: Day(2026, 12, 6))]);
-    final seen = _record(_controllerOf(t));
+    await pumpFun(t, periods: const [Period(start: Day(2026, 12, 6))]);
+    final seen = recordMotions(_controllerOf(t));
     // Vrstica okroglih gumbov je višja od nekdanjega gumba »Zabeleži dan«.
     await t.ensureVisible(find.text('Simptomi'));
     await settle(t);
@@ -390,13 +355,13 @@ void main() {
     t,
   ) async {
     final sem = t.ensureSemantics();
-    await _pumpFun(t);
+    await pumpFun(t);
     expect(find.bySemanticsLabel('Rakunček'), findsOneWidget);
     expect(
       t.getSemantics(find.bySemanticsLabel('Rakunček')),
       isSemantics(isButton: true, hasTapAction: true, onTapHint: 'Pobožaj'),
     );
-    final seen = _record(_controllerOf(t));
+    final seen = recordMotions(_controllerOf(t));
     t.semantics.tap(find.semantics.byLabel('Rakunček'));
     await t.pump();
     expect(seen, [RaccoonMotion.head]);
@@ -407,8 +372,8 @@ void main() {
   testWidgets('logging a sad mood turns calm: sip only, no line, no hop', (
     t,
   ) async {
-    await _pumpFun(t);
-    final seen = _record(_controllerOf(t));
+    await pumpFun(t);
+    final seen = recordMotions(_controllerOf(t));
     await t.tap(find.text('Simptomi'));
     await settle(t);
     await t.ensureVisible(find.text('Žalostno'));

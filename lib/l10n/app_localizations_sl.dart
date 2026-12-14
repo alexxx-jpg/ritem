@@ -156,7 +156,7 @@ class AppLocalizationsSl extends AppLocalizations {
   String get periodEnded => 'Menstruacija se je končala';
 
   @override
-  String get quickPeriod => 'Menstruacija';
+  String get quickPeriodStart => 'Začetek menstruacije';
 
   @override
   String get quickPeriodEnd => 'Konec menstruacije';
@@ -1024,4 +1024,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get tipLinkFailed => 'Povezave ni bilo mogoče odpreti.';
+
+  @override
+  String get tipOpensBrowser => 'Odpre se v brskalniku';
 }

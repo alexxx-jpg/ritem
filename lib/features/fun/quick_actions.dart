@@ -22,50 +22,65 @@ class QuickActions extends StatelessWidget {
   /// ko njune kategorije ni.
   final Set<LogCategory> categories;
 
+  /// Nad tem povečanjem pisave so gumbi v mreži 2 × 2, da ima vsaka
+  /// oznaka pol širine in ostane berljivo velika.
+  static const gridAbove = 1.3;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    return Row(
+    final buttons = <Widget>[
+      _QuickButton(
+        id: 'period',
+        label: actions.periodOpen ? l.quickPeriodEnd : l.quickPeriodStart,
+        icon: Icons.water_drop,
+        fill: FunPalette.coral,
+        onTap: actions.startOrEnd,
+      ),
+      _QuickButton(
+        id: 'symptoms',
+        label: l.quickSymptoms,
+        icon: Icons.add,
+        fill: FunPalette.snow,
+        onTap: () => actions.openLogAt(null),
+      ),
+      if (categories.contains(LogCategory.sex))
+        _QuickButton(
+          id: 'sex',
+          label: l.quickSex,
+          icon: Icons.favorite_border,
+          fill: FunPalette.snow,
+          onTap: () => actions.openLogAt(LogCategory.sex),
+        ),
+      if (categories.contains(LogCategory.mood))
+        _QuickButton(
+          id: 'mood',
+          label: l.quickMood,
+          icon: Icons.sentiment_satisfied_alt,
+          fill: FunPalette.snow,
+          onTap: () => actions.openLogAt(LogCategory.mood),
+        ),
+    ];
+    Widget row(List<Widget> items) => Row(
       crossAxisAlignment: CrossAxisAlignment.start,
+      children: [for (final b in items) Expanded(child: b)],
+    );
+    if (MediaQuery.textScalerOf(context).scale(1) <= gridAbove) {
+      return row(buttons);
+    }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Expanded(
-          child: _QuickButton(
-            id: 'period',
-            label: actions.periodOpen ? l.quickPeriodEnd : l.quickPeriod,
-            semanticLabel: actions.startOrEndLabel,
-            icon: Icons.water_drop,
-            fill: FunPalette.coral,
-            onTap: actions.startOrEnd,
-          ),
-        ),
-        Expanded(
-          child: _QuickButton(
-            id: 'symptoms',
-            label: l.quickSymptoms,
-            icon: Icons.add,
-            fill: FunPalette.snow,
-            onTap: () => actions.openLogAt(null),
-          ),
-        ),
-        if (categories.contains(LogCategory.sex))
-          Expanded(
-            child: _QuickButton(
-              id: 'sex',
-              label: l.quickSex,
-              icon: Icons.favorite_border,
-              fill: FunPalette.snow,
-              onTap: () => actions.openLogAt(LogCategory.sex),
-            ),
-          ),
-        if (categories.contains(LogCategory.mood))
-          Expanded(
-            child: _QuickButton(
-              id: 'mood',
-              label: l.quickMood,
-              icon: Icons.sentiment_satisfied_alt,
-              fill: FunPalette.snow,
-              onTap: () => actions.openLogAt(LogCategory.mood),
-            ),
+        for (var i = 0; i < buttons.length; i += 2)
+          Padding(
+            padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
+            child: row([
+              buttons[i],
+              if (i + 1 < buttons.length)
+                buttons[i + 1]
+              else
+                const SizedBox.shrink(),
+            ]),
           ),
       ],
     );
@@ -73,7 +88,7 @@ class QuickActions extends StatelessWidget {
 }
 
 /// En okrogel gumb: krog 58 px z ikono in oznaka pod njim. Bralnik prebere
-/// [semanticLabel] (privzeto vidno oznako).
+/// vidno oznako.
 class _QuickButton extends StatelessWidget {
   const _QuickButton({
     required this.id,
@@ -81,14 +96,12 @@ class _QuickButton extends StatelessWidget {
     required this.icon,
     required this.fill,
     required this.onTap,
-    this.semanticLabel,
   });
 
   static const _circle = 58.0;
 
   final String id;
   final String label;
-  final String? semanticLabel;
   final IconData icon;
   final Color fill;
   final VoidCallback? onTap;
@@ -103,7 +116,7 @@ class _QuickButton extends StatelessWidget {
       container: true,
       button: true,
       enabled: enabled,
-      label: semanticLabel ?? label,
+      label: label,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),

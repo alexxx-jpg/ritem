@@ -38,7 +38,7 @@
   "logDay": "Log day",
   "periodStarted": "Period started",
   "periodEnded": "Period ended",
-  "quickPeriod": "Period",
+  "quickPeriodStart": "Start period",
   "quickPeriodEnd": "Period ended",
   "quickSymptoms": "Symptoms",
   "quickSex": "Intimacy",
@@ -327,5 +327,6 @@
   "tipCardA11y": "{title}, source {name}",
   "tipDisclaimer": "General information, not a substitute for medical advice.",
   "tipSeeDoctor": "If this gets in the way of daily life, talk to a doctor.",
-  "tipLinkFailed": "The link could not be opened."
+  "tipLinkFailed": "The link could not be opened.",
+  "tipOpensBrowser": "Opens in your browser"
 }

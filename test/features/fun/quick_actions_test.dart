@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ritem/core/day.dart';
@@ -19,6 +20,7 @@ import 'package:ritem/l10n/app_localizations.dart';
 
 import '../../fakes/fake_raccoon_frames.dart';
 import '../../helpers.dart';
+import 'fun_test_utils.dart';
 
 const _all = {
   LogCategory.flow,
@@ -38,35 +40,10 @@ Future<TestHarness> _pumpFun(
   WidgetTester t, {
   Set<LogCategory> categories = _all,
   List<Period> periods = const [],
-}) {
-  reduceMotion(t);
-  return pumpTestApp(
-    t,
-    settings: _settings(categories),
-    periods: periods,
-    overrides: (_) => [
-      raccoonFramesProvider.overrideWithValue(FakeRaccoonFrames()),
-    ],
-  );
-}
+}) => pumpFun(t, settings: _settings(categories), periods: periods);
 
 Finder _quick(String label) =>
     find.descendant(of: find.byType(QuickActions), matching: find.text(label));
-
-Finder _semantics(String label) =>
-    find.bySemanticsLabel(RegExp('^${RegExp.escape(label)}\$'));
-
-/// Zabeleži vsak gib, ki ga kdorkoli zahteva od krmilnika.
-List<RaccoonMotion> _record(RaccoonSpriteController c) {
-  final seen = <RaccoonMotion>[];
-  var handled = c.requests;
-  c.addListener(() {
-    if (c.requests == handled) return;
-    handled = c.requests;
-    seen.add(c.lastRequested!);
-  });
-  return seen;
-}
 
 void main() {
   testWidgets('shows period, symptoms, sex, mood when sex and mood tracked', (
@@ -74,7 +51,12 @@ void main() {
   ) async {
     await _pumpFun(t);
     expect(find.byType(QuickActions), findsOneWidget);
-    for (final label in ['Menstruacija', 'Simptomi', 'Spolnost', 'Počutje']) {
+    for (final label in [
+      'Začetek menstruacije',
+      'Simptomi',
+      'Spolnost',
+      'Počutje',
+    ]) {
       expect(_quick(label), findsOneWidget, reason: label);
     }
     // Velika gumba iz Classic v Fun nista več prisotna.
@@ -91,7 +73,7 @@ void main() {
       categories: {LogCategory.flow, LogCategory.pain, LogCategory.mood},
     );
     expect(_quick('Spolnost'), findsNothing);
-    expect(_semantics('Spolnost'), findsNothing);
+    expect(semanticsExact('Spolnost'), findsNothing);
     expect(_quick('Počutje'), findsOneWidget);
     sem.dispose();
   });
@@ -103,7 +85,7 @@ void main() {
       categories: {LogCategory.flow, LogCategory.pain, LogCategory.sex},
     );
     expect(_quick('Počutje'), findsNothing);
-    expect(_semantics('Počutje'), findsNothing);
+    expect(semanticsExact('Počutje'), findsNothing);
     expect(_quick('Spolnost'), findsOneWidget);
     sem.dispose();
   });
@@ -111,11 +93,11 @@ void main() {
   testWidgets('period button runs startOrEnd', (t) async {
     final sem = t.ensureSemantics();
     await _pumpFun(t);
-    expect(_semantics('Menstruacija se je začela'), findsOneWidget);
-    await t.tap(_quick('Menstruacija'));
+    expect(semanticsExact('Začetek menstruacije'), findsOneWidget);
+    await t.tap(_quick('Začetek menstruacije'));
     await settle(t);
     expect(find.text('1. dan'), findsOneWidget);
-    expect(_semantics('Menstruacija se je končala'), findsOneWidget);
+    expect(semanticsExact('Konec menstruacije'), findsOneWidget);
     sem.dispose();
   });
 
@@ -145,7 +127,7 @@ void main() {
       ),
     );
     expect(
-      t.getSemantics(_semantics('Menstruacija se je začela')),
+      t.getSemantics(semanticsExact('Začetek menstruacije')),
       isSemantics(isButton: true, hasEnabledState: true, isEnabled: false),
     );
     sem.dispose();
@@ -174,7 +156,7 @@ void main() {
   testWidgets('logging via a quick action still celebrates', (t) async {
     await _pumpFun(t);
     final c = t.widget<RaccoonStage>(find.byType(RaccoonStage)).controller;
-    final seen = _record(c);
+    final seen = recordMotions(c);
 
     await t.tap(_quick('Simptomi'));
     await settle(t);
@@ -200,7 +182,10 @@ void main() {
     t.platformDispatcher.textScaleFactorTestValue = 2.0;
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
     for (final (periods, labels) in [
-      (const <Period>[], ['Menstruacija', 'Simptomi', 'Spolnost', 'Počutje']),
+      (
+        const <Period>[],
+        ['Začetek menstruacije', 'Simptomi', 'Spolnost', 'Počutje'],
+      ),
       (const [Period(start: Day(2026, 12, 6))], ['Konec menstruacije']),
     ]) {
       await _pumpFun(t, periods: periods);
@@ -241,17 +226,72 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('text scale 2.0: labels grow at least 1.5×, 2 × 2 grid', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(1080, 2400);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    const labels = ['Začetek menstruacije', 'Simptomi', 'Spolnost', 'Počutje'];
+    final at1 = <String, double>{};
+    for (final scale in [1.0, 2.0]) {
+      t.platformDispatcher.textScaleFactorTestValue = scale;
+      await _pumpFun(t);
+      expect(t.takeException(), isNull);
+      final tops = <double>{};
+      for (final label in labels) {
+        final size = renderedFontSize(t, _quick(label));
+        if (scale == 1.0) {
+          at1[label] = size;
+        } else {
+          expect(size, greaterThanOrEqualTo(1.5 * at1[label]!), reason: label);
+        }
+        tops.add(t.getRect(_quick(label)).top.roundToDouble());
+        final paragraph = t.renderObject<RenderParagraph>(_quick(label));
+        expect(paragraph.didExceedMaxLines, isFalse, reason: label);
+      }
+      // 1.0: ena vrstica; 2.0: dve vrstici po dva gumba.
+      final rows = {
+        for (final k in ['period', 'symptoms', 'sex', 'mood'])
+          t.getRect(find.byKey(Key('quick-$k'))).top.roundToDouble(),
+      };
+      expect(rows, hasLength(scale == 1.0 ? 1 : 2), reason: '$scale');
+      await t.pumpWidget(const SizedBox.shrink());
+    }
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('2 × 2 grid keeps half-width columns with three buttons', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(1080, 2400);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    t.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await _pumpFun(
+      t,
+      categories: {LogCategory.flow, LogCategory.pain, LogCategory.mood},
+    );
+    expect(t.takeException(), isNull);
+    final period = t.getRect(find.byKey(const Key('quick-period')));
+    final mood = t.getRect(find.byKey(const Key('quick-mood')));
+    expect(mood.width, closeTo(period.width, 0.5));
+    expect(mood.top, greaterThan(period.bottom));
+  });
+
   testWidgets('semantics: every quick action is a labelled button', (t) async {
     final sem = t.ensureSemantics();
     await _pumpFun(t);
     for (final label in [
-      'Menstruacija se je začela',
+      'Začetek menstruacije',
       'Simptomi',
       'Spolnost',
       'Počutje',
     ]) {
       expect(
-        t.getSemantics(_semantics(label)),
+        t.getSemantics(semanticsExact(label)),
         isSemantics(
           isButton: true,
           hasTapAction: true,
@@ -289,16 +329,22 @@ void main() {
     final sem = t.ensureSemantics();
     await _pumpFun(t, periods: const [Period(start: Day(2026, 12, 6))]);
     expect(_quick('Konec menstruacije'), findsOneWidget);
-    expect(_quick('Menstruacija'), findsNothing);
-    expect(_semantics('Menstruacija se je končala'), findsOneWidget);
+    expect(_quick('Začetek menstruacije'), findsNothing);
+    expect(semanticsExact('Konec menstruacije'), findsOneWidget);
+    // Oznaka za bralnik je vidna oznaka (label-in-name).
+    expect(semanticsExact('Menstruacija se je končala'), findsNothing);
     await t.pumpWidget(const SizedBox.shrink());
     await _pumpFun(t);
-    expect(_quick('Menstruacija'), findsOneWidget);
+    expect(_quick('Začetek menstruacije'), findsOneWidget);
     expect(_quick('Konec menstruacije'), findsNothing);
     sem.dispose();
   });
 
-  test('period end label in sl and en', () {
+  test('period start and end labels in sl and en', () {
+    final sl = lookupAppLocalizations(const Locale('sl'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    expect(sl.quickPeriodStart, 'Začetek menstruacije');
+    expect(en.quickPeriodStart, 'Start period');
     expect(
       lookupAppLocalizations(const Locale('sl')).quickPeriodEnd,
       'Konec menstruacije',

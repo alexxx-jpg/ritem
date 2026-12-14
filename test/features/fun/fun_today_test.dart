@@ -7,7 +7,6 @@ import 'package:ritem/core/model/period.dart';
 import 'package:ritem/core/model/user_settings.dart';
 import 'package:ritem/core/theme/colors.dart';
 import 'package:ritem/features/fun/fun_today.dart';
-import 'package:ritem/features/fun/raccoon/raccoon_frames.dart';
 import 'package:ritem/features/fun/raccoon/raccoon_motion.dart';
 import 'package:ritem/features/fun/raccoon/raccoon_sprite.dart';
 import 'package:ritem/features/fun/scene/fun_scene.dart';
@@ -17,39 +16,12 @@ import 'package:ritem/features/today/cycle_ring.dart';
 import 'package:ritem/features/today/phase_chip.dart';
 import 'package:ritem/l10n/app_localizations.dart';
 
-import '../../fakes/fake_raccoon_frames.dart';
 import '../../helpers.dart';
+import 'fun_test_utils.dart';
 
 const _fun = UserSettings(onboardingDone: true, style: VisualStyle.fun);
-const _seen = UserSettings(
-  onboardingDone: true,
-  style: VisualStyle.fun,
-  fertileDisclaimerSeen: true,
-);
 const _disclaimer = 'Ocena plodnih dni ni metoda preprečevanja nosečnosti.';
 const _known = [Period(start: Day(2026, 11, 28), end: Day(2026, 12, 2))];
-
-Future<TestHarness> _pumpFun(
-  WidgetTester t, {
-  UserSettings settings = _seen,
-  List<Period> periods = const [],
-  DateTime? now,
-}) {
-  reduceMotion(t);
-  return pumpTestApp(
-    t,
-    settings: settings,
-    periods: periods,
-    now: now,
-    overrides: (_) => [
-      raccoonFramesProvider.overrideWithValue(FakeRaccoonFrames()),
-    ],
-  );
-}
-
-/// Celotna oznaka, ne le začetek.
-Finder _semantics(String label) =>
-    find.bySemanticsLabel(RegExp('^${RegExp.escape(label)}\$'));
 
 void main() {
   testWidgets('Fun Today shows the same information and actions as Classic', (
@@ -70,7 +42,7 @@ void main() {
         >[
           // Ena znana menstruacija: ocena ovulacije, poudarek »17 dni«.
           (
-            settings: _seen.copyWith(
+            settings: funSeen.copyWith(
               name: 'Ana',
               regularity: Regularity.mostly,
             ),
@@ -79,21 +51,21 @@ void main() {
             accent: '17 dni',
             chip: 'Ocena ovulacije',
             extra: const ['sreda, 9. december · Dober večer, Ana'],
-            button: 'Menstruacija se je začela',
+            button: 'Začetek menstruacije',
           ),
           // InPeriod: dan cikla je že v napisu.
           (
-            settings: _seen,
+            settings: funSeen,
             periods: const [Period(start: Day(2026, 12, 6))],
             headline: '4. dan menstruacije',
             accent: '4. dan',
             chip: 'Menstruacija',
             extra: const ['menstruacije'],
-            button: 'Menstruacija se je končala',
+            button: 'Konec menstruacije',
           ),
           // Late.
           (
-            settings: _seen.copyWith(regularity: Regularity.mostly),
+            settings: funSeen.copyWith(regularity: Regularity.mostly),
             periods: const [
               Period(start: Day(2026, 11, 1), end: Day(2026, 11, 5)),
             ],
@@ -101,11 +73,11 @@ void main() {
             accent: null,
             chip: null,
             extra: const [],
-            button: 'Menstruacija se je začela',
+            button: 'Začetek menstruacije',
           ),
           // Perimenopavza.
           (
-            settings: _seen.copyWith(mode: LifeMode.perimenopause),
+            settings: funSeen.copyWith(mode: LifeMode.perimenopause),
             periods: _known,
             headline:
                 'Menstruacija pričakovana med 19. 12. in 2. 1. · groba ocena, '
@@ -113,11 +85,11 @@ void main() {
             accent: null,
             chip: null,
             extra: const ['11 dni od zadnje menstruacije'],
-            button: 'Menstruacija se je začela',
+            button: 'Začetek menstruacije',
           ),
           // Zanositev in ocena ovulacije: izjava o oceni.
           (
-            settings: _seen.copyWith(
+            settings: funSeen.copyWith(
               mode: LifeMode.conceiving,
               regularity: Regularity.mostly,
             ),
@@ -126,20 +98,20 @@ void main() {
             accent: '17 dni',
             chip: 'Ocena ovulacije',
             extra: const [_disclaimer],
-            button: 'Menstruacija se je začela',
+            button: 'Začetek menstruacije',
           ),
         ];
     for (final c in cases) {
-      await _pumpFun(t, settings: c.settings, periods: c.periods);
+      await pumpFun(t, settings: c.settings, periods: c.periods);
       expect(find.byType(FunTodayBody), findsOneWidget, reason: c.headline);
       expect(find.byType(CycleRing), findsNothing, reason: c.headline);
       // Dan cikla je vidna vrstica pod napisom, ne pripona oznake.
       final parts = c.headline.split(', dan cikla ');
-      expect(_semantics(parts.first), findsOneWidget, reason: c.headline);
+      expect(semanticsExact(parts.first), findsOneWidget, reason: c.headline);
       if (parts.length == 2) {
         final day = 'dan cikla ${parts.last}';
         expect(find.text(day), findsOneWidget, reason: c.headline);
-        expect(_semantics(day), findsOneWidget, reason: c.headline);
+        expect(semanticsExact(day), findsOneWidget, reason: c.headline);
       } else {
         expect(find.textContaining('dan cikla'), findsNothing);
       }
@@ -162,10 +134,10 @@ void main() {
       for (final e in c.extra) {
         expect(find.text(e), findsOneWidget, reason: e);
       }
-      // Dejanja so okrogli gumbi; gumb menstruacije bralnik prebere kot
-      // »Menstruacija se je začela/končala«.
+      // Dejanja so okrogli gumbi; bralnik prebere vidno oznako gumba
+      // menstruacije (»Začetek/Konec menstruacije«).
       expect(find.text('Simptomi'), findsOneWidget);
-      expect(_semantics(c.button), findsOneWidget, reason: c.headline);
+      expect(semanticsExact(c.button), findsOneWidget, reason: c.headline);
       await t.pumpWidget(const SizedBox.shrink());
     }
     sem.dispose();
@@ -173,20 +145,20 @@ void main() {
 
   testWidgets('predictions off: cycle day is the main visible line', (t) async {
     final sem = t.ensureSemantics();
-    await _pumpFun(
+    await pumpFun(
       t,
-      settings: _seen.copyWith(showPredictions: false),
+      settings: funSeen.copyWith(showPredictions: false),
       periods: _known,
     );
     expect(find.text('dan cikla 12'), findsOneWidget);
-    expect(_semantics('dan cikla 12'), findsOneWidget);
+    expect(semanticsExact('dan cikla 12'), findsOneWidget);
     sem.dispose();
   });
 
   testWidgets('suffix accent: the rest reads above the big accent', (t) async {
-    await _pumpFun(
+    await pumpFun(
       t,
-      settings: _seen.copyWith(regularity: Regularity.mostly),
+      settings: funSeen.copyWith(regularity: Regularity.mostly),
       periods: _known,
     );
     final rest = t.getTopLeft(find.text('Menstruacija čez')).dy;
@@ -217,7 +189,7 @@ void main() {
   });
 
   testWidgets('Fun Today asks for light status bar icons', (t) async {
-    await _pumpFun(t);
+    await pumpFun(t);
     final region = t.widget<AnnotatedRegion<SystemUiOverlayStyle>>(
       find
           .descendant(
@@ -232,7 +204,7 @@ void main() {
   testWidgets('Fun shows the fertile disclaimer sheet once, like Classic', (
     t,
   ) async {
-    await _pumpFun(
+    await pumpFun(
       t,
       settings: _fun.copyWith(regularity: Regularity.mostly),
       periods: _known,
@@ -244,13 +216,13 @@ void main() {
 
   testWidgets('Fun start/end button toggles a period', (t) async {
     final sem = t.ensureSemantics();
-    await _pumpFun(t);
-    await t.tap(_semantics('Menstruacija se je začela'));
+    await pumpFun(t);
+    await t.tap(semanticsExact('Začetek menstruacije'));
     await settle(t);
     expect(find.text('1. dan'), findsOneWidget);
     expect(find.text('menstruacije'), findsOneWidget);
-    expect(_semantics('1. dan menstruacije'), findsOneWidget);
-    expect(_semantics('Menstruacija se je končala'), findsOneWidget);
+    expect(semanticsExact('1. dan menstruacije'), findsOneWidget);
+    expect(semanticsExact('Konec menstruacije'), findsOneWidget);
     sem.dispose();
   });
 
@@ -267,9 +239,9 @@ void main() {
   testWidgets('large text: no overflow on Fun Today', (t) async {
     t.platformDispatcher.textScaleFactorTestValue = 2.0;
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-    await _pumpFun(
+    await pumpFun(
       t,
-      settings: _seen.copyWith(
+      settings: funSeen.copyWith(
         name: 'Ana',
         mode: LifeMode.conceiving,
         regularity: Regularity.mostly,
@@ -292,7 +264,7 @@ void main() {
   });
 
   testWidgets('season switches at midnight without restart', (t) async {
-    final h = await _pumpFun(t, now: DateTime(2027, 2, 28, 23, 59, 58));
+    final h = await pumpFun(t, now: DateTime(2027, 2, 28, 23, 59, 58));
     expect(
       t.widget<FunSceneBackground>(find.byType(FunSceneBackground)).season,
       Season.winter,
@@ -309,9 +281,9 @@ void main() {
   });
 
   testWidgets('scene follows status: Late shows bedIdle loop', (t) async {
-    await _pumpFun(
+    await pumpFun(
       t,
-      settings: _seen.copyWith(regularity: Regularity.mostly),
+      settings: funSeen.copyWith(regularity: Regularity.mostly),
       periods: const [Period(start: Day(2026, 11, 1), end: Day(2026, 11, 5))],
     );
     final sprite = t.widget<RaccoonSprite>(find.byType(RaccoonSprite));
@@ -325,7 +297,7 @@ void main() {
   });
 
   testWidgets('scene sky follows the clock hour', (t) async {
-    await _pumpFun(t, now: DateTime(2026, 12, 9, 7));
+    await pumpFun(t, now: DateTime(2026, 12, 9, 7));
     expect(
       t.widget<FunSceneBackground>(find.byType(FunSceneBackground)).sky,
       SkyTone.morning,
@@ -333,7 +305,7 @@ void main() {
   });
 
   testWidgets('week strip tap opens the log sheet for that day', (t) async {
-    await _pumpFun(t);
+    await pumpFun(t);
     await t.tap(find.byKey(const Key('week-2026-12-08')));
     await t.pumpAndSettle();
     expect(find.byType(LogSheet), findsOneWidget);
@@ -344,7 +316,7 @@ void main() {
   });
 
   testWidgets('symptoms button opens the log sheet for today', (t) async {
-    await _pumpFun(t);
+    await pumpFun(t);
     await t.tap(find.text('Simptomi'));
     await t.pumpAndSettle();
     expect(
@@ -354,7 +326,7 @@ void main() {
   });
 
   testWidgets('reduce motion: Fun Today settles', (t) async {
-    await _pumpFun(t, periods: _known);
+    await pumpFun(t, periods: _known);
     expect(find.byType(FunTodayBody), findsOneWidget);
     // Zima in zunaj: brez »zmanjšaj gibanje« bi sneg in zanka tekla.
     expect(
@@ -371,9 +343,9 @@ void main() {
       (ThemePref.light, RitemColors.light),
     ]) {
       // Poudarek (accentText) in podnapis.
-      await _pumpFun(
+      await pumpFun(
         t,
-        settings: _seen.copyWith(theme: pref, regularity: Regularity.mostly),
+        settings: funSeen.copyWith(theme: pref, regularity: Regularity.mostly),
         periods: _known,
       );
       final accent = t.widget<Text>(find.text('17 dni')).style!;
@@ -394,9 +366,9 @@ void main() {
       await t.pumpWidget(const SizedBox.shrink());
 
       // Menstruacija (samo Fun): »4. dan« velik, »menstruacije« podnapis.
-      await _pumpFun(
+      await pumpFun(
         t,
-        settings: _seen.copyWith(theme: pref),
+        settings: funSeen.copyWith(theme: pref),
         periods: const [Period(start: Day(2026, 12, 6))],
       );
       final day = t.widget<Text>(find.text('4. dan')).style!;
@@ -410,9 +382,9 @@ void main() {
       await t.pumpWidget(const SizedBox.shrink());
 
       // Brez poudarka: celoten napis v barvi text.
-      await _pumpFun(
+      await pumpFun(
         t,
-        settings: _seen.copyWith(theme: pref, regularity: Regularity.mostly),
+        settings: funSeen.copyWith(theme: pref, regularity: Regularity.mostly),
         periods: const [Period(start: Day(2026, 11, 1), end: Day(2026, 11, 5))],
       );
       final plain = t

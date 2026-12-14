@@ -148,7 +148,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get periodEnded => 'Period ended';
 
   @override
-  String get quickPeriod => 'Period';
+  String get quickPeriodStart => 'Start period';
 
   @override
   String get quickPeriodEnd => 'Period ended';
@@ -1014,4 +1014,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tipLinkFailed => 'The link could not be opened.';
+
+  @override
+  String get tipOpensBrowser => 'Opens in your browser';
 }

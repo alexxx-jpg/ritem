@@ -284,11 +284,11 @@ abstract class AppLocalizations {
   /// **'Menstruacija se je končala'**
   String get periodEnded;
 
-  /// No description provided for @quickPeriod.
+  /// No description provided for @quickPeriodStart.
   ///
   /// In sl, this message translates to:
-  /// **'Menstruacija'**
-  String get quickPeriod;
+  /// **'Začetek menstruacije'**
+  String get quickPeriodStart;
 
   /// No description provided for @quickPeriodEnd.
   ///
@@ -1897,6 +1897,12 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'Povezave ni bilo mogoče odpreti.'**
   String get tipLinkFailed;
+
+  /// No description provided for @tipOpensBrowser.
+  ///
+  /// In sl, this message translates to:
+  /// **'Odpre se v brskalniku'**
+  String get tipOpensBrowser;
 }
 
 class _AppLocalizationsDelegate

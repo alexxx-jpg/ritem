@@ -104,7 +104,7 @@
   "logDay": "Zabeleži dan",
   "periodStarted": "Menstruacija se je začela",
   "periodEnded": "Menstruacija se je končala",
-  "quickPeriod": "Menstruacija",
+  "quickPeriodStart": "Začetek menstruacije",
   "quickPeriodEnd": "Konec menstruacije",
   "quickSymptoms": "Simptomi",
   "quickSex": "Spolnost",
@@ -455,5 +455,6 @@
   },
   "tipDisclaimer": "Splošne informacije, ne nadomeščajo nasveta zdravnika.",
   "tipSeeDoctor": "Če te težave močno ovirajo pri vsakdanu, se posvetuj z zdravnikom.",
-  "tipLinkFailed": "Povezave ni bilo mogoče odpreti."
+  "tipLinkFailed": "Povezave ni bilo mogoče odpreti.",
+  "tipOpensBrowser": "Odpre se v brskalniku"
 }

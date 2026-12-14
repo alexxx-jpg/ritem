@@ -88,7 +88,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     });
   }
 
-  /// Pusti rakunčku poskočiti, preden se čarovnik zapre (največ 600 ms).
+  /// Najdaljše čakanje na poskok: 18 sličic pri 15 fps je 1,2 s.
+  static const _hopCap = Duration(milliseconds: 1300);
+
+  /// Pusti rakunčku poskočiti, preden se čarovnik zapre (največ [_hopCap]).
   Future<void> _playHop() async {
     setState(() => _hopping = true);
     final done = _hopDone = Completer<void>();
@@ -96,7 +99,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       if (_hop.playing == null) _endHopWait();
     };
     _hop.addListener(_hopListener!);
-    _hopTimer = Timer(const Duration(milliseconds: 600), _endHopWait);
+    _hopTimer = Timer(_hopCap, _endHopWait);
     _hop.play(RaccoonMotion.hop);
     await done.future;
     _cancelHopWait();
@@ -153,6 +156,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             width: 96,
             outfit: outfitFor(RaccoonScene.outdoor, seasonOf(today)),
             controller: _hop,
+            // Poskok se dekodira že ob odprtju koraka.
+            preload: RaccoonMotion.hop,
           ),
         ],
       ],

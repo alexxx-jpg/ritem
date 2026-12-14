@@ -112,12 +112,17 @@ void main() {
   });
 
   group('motion on', () {
-    Future<TestHarness> pumpLive(WidgetTester t) async {
+    Future<TestHarness> pumpLive(
+      WidgetTester t, {
+      FakeRaccoonFrames? frames,
+    }) async {
       final h = await pumpTestApp(
         t,
         settleAfterPump: false,
         overrides: (_) => [
-          raccoonFramesProvider.overrideWithValue(FakeRaccoonFrames()),
+          raccoonFramesProvider.overrideWithValue(
+            frames ?? FakeRaccoonFrames(),
+          ),
         ],
       );
       await t.pump(const Duration(milliseconds: 300));
@@ -155,6 +160,49 @@ void main() {
       var s = (await t.runAsync(h.settings.load))!;
       expect(s.onboardingDone, isFalse, reason: 'hop plays before finish');
       await t.pump(const Duration(milliseconds: 700));
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump(const Duration(milliseconds: 100));
+      s = (await t.runAsync(h.settings.load))!;
+      expect(s.onboardingDone, isTrue);
+    });
+
+    testWidgets('last step decodes the hop before Done is tapped', (t) async {
+      final frames = FakeRaccoonFrames();
+      await pumpLive(t, frames: frames);
+      await tapLive(t, find.byKey(const Key('style-fun')));
+      await tapLive(t, find.text('Začni'));
+      for (var i = 0; i < 5; i++) {
+        await tapLive(t, find.text('Preskoči'));
+      }
+      expect(frames.requested.any((r) => r.startsWith('hop/')), isTrue);
+      await t.pumpWidget(const SizedBox.shrink());
+    });
+
+    testWidgets('a full 1.2 s hop is not cut short', (t) async {
+      final h = await pumpLive(
+        t,
+        frames: FakeRaccoonFrames(frameCounts: {RaccoonMotion.hop: 18}),
+      );
+      await tapLive(t, find.byKey(const Key('style-fun')));
+      await tapLive(t, find.text('Začni'));
+      for (var i = 0; i < 5; i++) {
+        await tapLive(t, find.text('Preskoči'));
+      }
+      await t.tap(find.text('Pripravljeno'));
+      for (var i = 0; i < 18; i++) {
+        await t.pump(const Duration(milliseconds: 50));
+      }
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump(const Duration(milliseconds: 50));
+      var s = (await t.runAsync(h.settings.load))!;
+      expect(s.onboardingDone, isFalse, reason: 'still hopping at 0.9 s');
+      for (var i = 0; i < 10; i++) {
+        await t.pump(const Duration(milliseconds: 50));
+      }
       await t.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 100)),
       );

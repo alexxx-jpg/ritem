@@ -351,7 +351,7 @@ void main() {
     );
     expect(
       lookupAppLocalizations(const Locale('en')).quickPeriodEnd,
-      'Period ended',
+      'End period',
     );
   });
 

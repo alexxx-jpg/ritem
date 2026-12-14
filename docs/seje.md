@@ -12,6 +12,7 @@ dejanske kode, ne predvidevanj. Ob koncu vsake seje: commit, push in posodobi ta
 | 1 | Temelji (načrt že napisan) — izvedi | Mac | ✅ končano 10. 12. 2026 (veja `plan-01`, ni še združena v `main`) |
 | 2 | Koledar + Vpogledi — napiši načrt, izvedi | Mac | ✅ končano 10. 12. 2026 (veja `plan-02` iz `plan-01`, ni še združena v `main`) |
 | 3 | Nastavitve, opomniki, zaklep — napiši načrt, izvedi | Mac | ✅ končano 13. 12. 2026 (veja `plan-03` iz `plan-02`, ni še združena v `main`) |
+| Z | Zabavni slog z rakunčkom (izbirno) — zasnova, načrt, izvedi | Mac | ✅ končano 14. 12. 2026 (veja `plan-0Z` iz `plan-03`, ni še združena v `main`) |
 | 4 | Izvoz/uvoz, PDF, izbris podatkov — napiši načrt, izvedi | **Mac** | ⏳ naslednja |
 | 5 | Plus + priprava objave — napiši načrt, izvedi | Mac | čaka na 4 in P |
 | P | Pravna besedila in besedila za trgovine | oblak ali Mac | kadarkoli, vzporedno |
@@ -191,11 +192,51 @@ zahteve Apple/Google preveri na spletu. Posodobi docs/seje.md, commit in push.
 - Splošne informacije: folikularna/lutealna kartica govorita o »ocenjeni ovulaciji« (pravilo »ocena«).
   Test nad ARB preverja pravila besedil. Licence: SQLCipher (uradni LICENSE.md), OpenSSL, Manrope.
 
+### Stanje po seji Z (14. 12. 2026)
+
+- Zasnova: `docs/superpowers/specs/2026-12-13-ritem-zabava-design.md` (+ posodobljena §4 in §9 glavne
+  zasnove). Načrt: `docs/superpowers/plans/2026-12-13-ritem-0Z-zabava.md` (8 nalog + končni popravki).
+  Veja `plan-0Z` (iz `plan-03`). **Nobena veja še ni v `main`.**
+- `flutter test`: 422/422 zelenih. `flutter analyze`: brez opozoril. `check_privacy.sh` (z gradnjo): OK.
+- Na Android emulatorju preverjeno: obstoječa uporabnica po posodobitvi dobi Zabavni slog; dotik glave
+  (oblaček), kepa (»zadela si me«), sneg, preklop Klasičen ↔ Zabaven v Nastavitvah.
+- Rakunček: Blender skripta `tool/blender/raccoon.py` (Cycles, 32 vzorcev, 15 fps, 440 px WebP z
+  alfo), 14 gibov v `assets/raccoon/` (4,2 MB), ploskve za dotik v `manifest.json`. Ponovni izris:
+  `/Applications/Blender.app/Contents/MacOS/Blender -b -P tool/blender/raccoon.py -- assets/raccoon`
+  (~8,5 min).
+
+### Kje se koda razlikuje od načrta Z
+
+- **Privzeti slog:** konstruktor `UserSettings()` ima `classic` (testi), shranjene nastavitve brez ključa
+  `style` pa se naložijo kot `fun` (po posodobitvi Zabavni). Čarovnik zahteva izbiro (Začni onemogočen).
+- Ploskve za dotik so v `manifest.json` (ne `hitboxes.json`); vrstni red preverjanja nos, trebuh, rep,
+  glava (glava prekriva ostale). Kihanje je izrisano v sličicah nosu.
+- Telo in oblačilo (kapa, šal) sta ločena sloja v sredstvih, ob nalaganju se združita v eno sliko na
+  sličico; `cacheWidth` je omejen na 440 px; sprite je za `RepaintBoundary`. Gibi se nalagajo sproti
+  (ne vnaprej, kot pravi §7 zasnove) zaradi omejitve pomnilnika; mežik ostane v pomnilniku.
+- Zgornja vrstica med menstruacijo v Zabavnem: velik »4. dan« nad »menstruacije« (kot odobreni osnutek;
+  nova ključa `periodDayAccent`, `periodDaySubtitle`). Če je poudarek na koncu stavka, gre ostanek nad
+  njega (»Menstruacija čez« / velik »6 dni«). Dan cikla je viden kot svoja vrstica (»dan cikla 24«,
+  obstoječa beseda `cycleDayA11y` — zasnova je imela »24. dan cikla«), razen med menstruacijo.
+- homeCozy (menstruacija): dotik izmenično srkne/pomaha z vrstico; homeCalm (zamuda, po porodu, žalost,
+  tesnoba): samo srkne, brez oblačka in brez napovedi bralniku.
+- Zaznava shranjenega vnosa: primerjava `watchDay(day).first` pred in po listu (samo v Zabavnem).
+  Znana omejitev: opomba, natipkana < 500 ms pred zaprtjem lista, se shrani prepozno za veselje.
+- Oblaček besedila je omejen na 1,5× velikost pisave (celotno besedilo vseeno prebere bralnik).
+- V Nastavitvah imata možnosti podnaslova »Miren videz« / »Z rakunčkom«.
+- Zabavni Danes nastavi svetle ikone statusne vrstice (temna scena).
+
 ### Odprto za naslednje načrte
 
 - Iz seje 3: opomniki se ne osvežijo ob spremembi časovnega pasu ali sistemskega jezika (dokler se ne
   spremeni kaj drugega); en neuspešen `zonedSchedule` ustavi ostale v istem `sync`; zaslon Opomniki
   ne preveri, ali so obvestila v telefonu dovoljena; ni testa za napake razporejevalnika.
+- Iz seje Z: druge letne čase (pomlad/poletje/jesen — zdaj samo zima z oblačilom, drugače brez),
+  praznike, zvoke (odloženi), rakunčka v listu za beleženje/koledarju/praznih stanjih. Videz (umetniški
+  prehod): zaprte oči berejo kot temne veke, blazina v postelji spominja na krilo, odeja v homeCozy na
+  kapuco, kapa ne meče sence na obraz. Manjše: redka dvojna predvajanja giba ob zagonu, predpomnjenje se
+  ne ponovi po izklopu »zmanjšaj gibanje«, pri svetli temi in odmaknjeni sceni ostanejo ikone statusne
+  vrstice svetle, okno v sobi preveri na napravi.
 - Načrt 4: `LockController.runUnguarded` okoli menija za deljenje in izbirnika datotek; ID 4 za
   mesečni opomnik za izvoz (`planReminders`); razdelek »Podatki« v Nastavitvah za izvoz/uvoz/izbris.
 

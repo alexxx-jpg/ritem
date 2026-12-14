@@ -62,7 +62,7 @@ void main() {
     });
   });
 
-  group('isCalmDay mirrors raccoonSceneFor', () {
+  group('calm tips mirror the homeCalm scene', () {
     final cases = <(CycleStatus, Map<LogCategory, List<String>>)>[
       (late, const {}),
       (const PostpartumWaiting(), const {}),
@@ -93,10 +93,22 @@ void main() {
         },
       ),
     ];
-    test('same answer', () {
+    test('pickTips is calm-only exactly on homeCalm scene days', () {
+      final all = [tip('calm', calm: true), tip('lively')];
       for (final (s, l) in cases) {
+        final got = ids(
+          pickTips(
+            all,
+            status: s,
+            mode: LifeMode.tracking,
+            logs: l,
+            today: today,
+          ),
+        );
+        expect(got, contains('calm'), reason: '$s $l');
+        final calmOnly = !got.contains('lively');
         expect(
-          isCalmDay(s, l),
+          calmOnly,
           raccoonSceneFor(s, l) == RaccoonScene.homeCalm,
           reason: '$s $l',
         );
@@ -183,6 +195,24 @@ void main() {
         today: today,
       );
       expect(ids(r).toSet(), {'a', 'b'});
+    });
+
+    test('postpartum waiting -> only calm tips', () {
+      final all = [
+        tip('a', calm: true),
+        tip('b', calm: true, when: {TipWhen.postpartum}),
+        tip('c'),
+        tip('d', when: {TipWhen.postpartum}),
+      ];
+      final got = pickTips(
+        all,
+        status: const PostpartumWaiting(),
+        mode: LifeMode.postpartum,
+        logs: const {},
+        today: today,
+      );
+      expect(ids(got).toSet(), {'a', 'b'});
+      expect(ids(got).first, 'b', reason: 'state-specific first');
     });
 
     test('sad mood -> only calm tips', () {

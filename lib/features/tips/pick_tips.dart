@@ -7,6 +7,7 @@ import '../../core/day.dart';
 import '../../core/model/enums.dart';
 import '../../core/model/log_category.dart';
 import '../../core/prediction/cycle_status.dart';
+import '../fun/scene/scene_rules.dart';
 import 'tip.dart';
 
 /// Which [TipWhen] values fit the current state; [TipWhen.any] always does.
@@ -26,13 +27,6 @@ Set<TipWhen> tipWhenFor(CycleStatus status, LifeMode mode) => {
   if (mode == LifeMode.perimenopause) TipWhen.perimenopause,
   TipWhen.any,
 }.whereType<TipWhen>().toSet();
-
-/// Same rule as the `homeCalm` scene in `raccoonSceneFor`.
-bool isCalmDay(CycleStatus status, Map<LogCategory, List<String>> logs) {
-  if (status is Late || status is PostpartumWaiting) return true;
-  final mood = logs[LogCategory.mood] ?? const <String>[];
-  return mood.contains('sad') || mood.contains('anxious');
-}
 
 /// Tip topics suggested by what was logged today.
 Set<String> topicsFromLogs(Map<LogCategory, List<String>> logs) {
@@ -89,7 +83,8 @@ List<Tip> pickTips(
   int max = 4,
 }) {
   final whens = tipWhenFor(status, mode);
-  final calmOnly = isCalmDay(status, logs);
+  // Same rule as the `homeCalm` scene.
+  final calmOnly = isCalmState(status, logs);
   final topics = topicsFromLogs(logs);
   final candidates = [
     for (final t in all)

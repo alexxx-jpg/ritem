@@ -71,6 +71,56 @@ void main() {
     );
   });
 
+  test('isCalmState: late, postpartum waiting, sad or anxious mood', () {
+    final table = <(CycleStatus, Map<LogCategory, List<String>>, bool)>[
+      (const Late(daysLate: 3, cycleDay: 31), {}, true),
+      (const PostpartumWaiting(), {}, true),
+      (inPeriod, {}, false),
+      (upcoming, {}, false),
+      (const NoData(), {}, false),
+      (
+        upcoming,
+        {
+          LogCategory.mood: ['sad'],
+        },
+        true,
+      ),
+      (
+        inPeriod,
+        {
+          LogCategory.mood: ['calm', 'anxious'],
+        },
+        true,
+      ),
+      (
+        upcoming,
+        {
+          LogCategory.mood: ['happy', 'irritable'],
+        },
+        false,
+      ),
+      (
+        upcoming,
+        {
+          LogCategory.pain: ['sad'],
+        },
+        false,
+      ),
+    ];
+    for (final (s, l, calm) in table) {
+      expect(isCalmState(s, l), calm, reason: '$s $l');
+      if (calm) {
+        expect(raccoonSceneFor(s, l), RaccoonScene.homeCalm, reason: '$s $l');
+      } else {
+        expect(
+          raccoonSceneFor(s, l),
+          isNot(RaccoonScene.homeCalm),
+          reason: '$s $l',
+        );
+      }
+    }
+  });
+
   test('season boundaries', () {
     expect(seasonOf(const Day(2026, 11, 30)), Season.neutral);
     expect(seasonOf(const Day(2026, 12, 1)), Season.winter);

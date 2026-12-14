@@ -10,18 +10,21 @@ enum Season { winter, neutral }
 
 enum SkyTone { morning, day, evening, night }
 
+/// Mirno stanje: zamuda, čakanje po porodu ali danes zabeleženo žalostno ali
+/// zaskrbljeno počutje. Velja za prizor `homeCalm` in za izbiro mirnih
+/// nasvetov.
+bool isCalmState(CycleStatus status, Map<LogCategory, List<String>> logs) {
+  if (status is Late || status is PostpartumWaiting) return true;
+  final mood = logs[LogCategory.mood] ?? const <String>[];
+  return mood.contains('sad') || mood.contains('anxious');
+}
+
 /// Izbira prizora. Mirna stanja imajo prednost pred menstruacijo.
 RaccoonScene raccoonSceneFor(
   CycleStatus status,
   Map<LogCategory, List<String>> todayLogs,
 ) {
-  if (status is Late || status is PostpartumWaiting) {
-    return RaccoonScene.homeCalm;
-  }
-  final mood = todayLogs[LogCategory.mood] ?? const <String>[];
-  if (mood.contains('sad') || mood.contains('anxious')) {
-    return RaccoonScene.homeCalm;
-  }
+  if (isCalmState(status, todayLogs)) return RaccoonScene.homeCalm;
   if (status is InPeriod) return RaccoonScene.homeCozy;
   return RaccoonScene.outdoor;
 }

@@ -24,6 +24,14 @@ class TipCards extends ConsumerWidget {
   static const cardWidth = 118.0;
   static const cardHeight = 150.0;
 
+  /// Najširša kartica pri veliki pisavi.
+  static const maxCardWidth = 200.0;
+
+  /// Širina kartice: raste s pisavo (od [cardWidth] do [maxCardWidth]), da
+  /// naslov pri veliki pisavi ostane berljivo velik.
+  static double widthFor(TextScaler scaler) =>
+      scaler.scale(cardWidth).clamp(cardWidth, maxCardWidth);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lang = Localizations.localeOf(context).languageCode;
@@ -122,7 +130,7 @@ class _TipCard extends StatelessWidget {
       excludeSemantics: true,
       child: SizedBox(
         key: Key('tip-card-${tip.id}'),
-        width: TipCards.cardWidth,
+        width: TipCards.widthFor(scaler),
         child: Material(
           color: bg,
           borderRadius: BorderRadius.circular(18),

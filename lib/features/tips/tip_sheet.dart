@@ -8,6 +8,14 @@ import '../fun/fun_palette.dart';
 import 'tip.dart';
 import 'tip_cards.dart';
 
+/// Ali sme aplikacija odpreti [url] vira: samo `https` na domeni iz
+/// [kTipDomains] (brez ali s `www.`).
+bool isAllowedTipUrl(String url) {
+  final uri = Uri.tryParse(url);
+  if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) return false;
+  return kTipDomains.any((d) => uri.host == d || uri.host == 'www.$d');
+}
+
 /// Odpre kratek članek nasveta v spodnjem listu.
 Future<void> showTipSheet(BuildContext context, Tip tip) {
   final c = Theme.of(context).extension<RitemColors>()!;
@@ -64,13 +72,15 @@ class _TipArticle extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final failed = AppLocalizations.of(context)!.tipLinkFailed;
     var ok = false;
-    try {
-      ok = await launchUrl(
-        Uri.parse(tip.source.url),
-        mode: LaunchMode.externalApplication,
-      );
-    } catch (e) {
-      if (kDebugMode) debugPrint('launchUrl(${tip.source.url}) failed: $e');
+    if (isAllowedTipUrl(tip.source.url)) {
+      try {
+        ok = await launchUrl(
+          Uri.parse(tip.source.url),
+          mode: LaunchMode.externalApplication,
+        );
+      } catch (e) {
+        if (kDebugMode) debugPrint('launchUrl(${tip.source.url}) failed: $e');
+      }
     }
     if (ok || !messenger.mounted) return;
     messenger.showSnackBar(SnackBar(content: Text(failed)));
@@ -151,20 +161,25 @@ class _TipArticle extends StatelessWidget {
           const SizedBox(height: 8),
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              style: TextButton.styleFrom(
-                foregroundColor: c.accentText,
-                minimumSize: const Size(48, 48),
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                textStyle: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
+            child: MergeSemantics(
+              child: Semantics(
+                hint: l.tipOpensBrowser,
+                child: TextButton.icon(
+                  style: TextButton.styleFrom(
+                    foregroundColor: c.accentText,
+                    minimumSize: const Size(48, 48),
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    textStyle: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  iconAlignment: IconAlignment.end,
+                  icon: const Icon(Icons.north_east, size: 14),
+                  onPressed: () => _openSource(context),
+                  label: Text(l.tipSource(tip.source.name, tip.source.title)),
                 ),
               ),
-              iconAlignment: IconAlignment.end,
-              icon: const Icon(Icons.north_east, size: 14),
-              onPressed: () => _openSource(context),
-              label: Text(l.tipSource(tip.source.name, tip.source.title)),
             ),
           ),
           const SizedBox(height: 8),

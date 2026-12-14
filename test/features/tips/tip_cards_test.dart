@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/rendering.dart' show RenderParagraph;
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderScope;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ritem/core/clock.dart';
 import 'package:ritem/core/model/enums.dart';
 import 'package:ritem/core/model/log_category.dart';
 import 'package:ritem/core/model/user_settings.dart';
@@ -23,6 +25,7 @@ import 'package:url_launcher_platform_interface/url_launcher_platform_interface.
 
 import '../../fakes/fake_raccoon_frames.dart';
 import '../../helpers.dart';
+import '../fun/fun_test_utils.dart';
 
 Tip _tip(
   String id, {
@@ -91,9 +94,6 @@ Future<TestHarness> _pump(
 }
 
 Finder _card(String id) => find.byKey(Key('tip-card-$id'));
-
-Finder _semantics(String label) =>
-    find.bySemanticsLabel(RegExp('^${RegExp.escape(label)}\$'));
 
 Finder get _scrollable => find
     .descendant(
@@ -172,7 +172,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      t.getSemantics(_semantics('Naslov doc, vir NHS')),
+      t.getSemantics(semanticsExact('Naslov doc, vir NHS')),
       isSemantics(isButton: true, hasTapAction: true),
     );
     sem.dispose();
@@ -268,6 +268,134 @@ void main() {
     expect(find.text('Povezave ni bilo mogoče odpreti.'), findsOneWidget);
   });
 
+  testWidgets('only https links on allowed domains are opened', (t) async {
+    final launcher = _fakeLauncher();
+    const bad = [
+      'http://www.nhs.uk/x/',
+      'https://example.com/x/',
+      'https://nhs.uk.example.com/x/',
+      'https://evilnhs.uk/x/',
+      'javascript:alert(1)',
+      'not a url',
+    ];
+    TipSource src(String url) => TipSource(name: 'NHS', title: 'Vir', url: url);
+    Tip withUrl(String id, String url, int color) {
+      final b = _tip(id, color: color);
+      return Tip(
+        id: b.id,
+        title: b.title,
+        tag: b.tag,
+        paragraphs: b.paragraphs,
+        bullets: b.bullets,
+        seeDoctor: b.seeDoctor,
+        calm: b.calm,
+        source: src(url),
+        topics: b.topics,
+        when: b.when,
+        color: b.color,
+        icon: b.icon,
+      );
+    }
+
+    for (final (i, url) in bad.indexed) {
+      await _pump(t, tips: [withUrl('bad$i', url, i % 4)]);
+      await _openSheet(t, 'bad$i');
+      await t.tap(find.text('Vir: NHS – Vir'));
+      await settle(t);
+      expect(launcher.calls, isEmpty, reason: url);
+      expect(
+        find.text('Povezave ni bilo mogoče odpreti.'),
+        findsOneWidget,
+        reason: url,
+      );
+      await t.pumpWidget(const SizedBox.shrink());
+    }
+    for (final url in ['https://nhs.uk/x/', 'https://www.who.int/x']) {
+      await _pump(t, tips: [withUrl('ok', url, 0)]);
+      await _openSheet(t, 'ok');
+      await t.tap(find.text('Vir: NHS – Vir'));
+      await settle(t);
+      expect(launcher.calls.last.$1, url);
+      expect(find.text('Povezave ni bilo mogoče odpreti.'), findsNothing);
+      await t.pumpWidget(const SizedBox.shrink());
+    }
+    expect(launcher.calls, hasLength(2));
+  });
+
+  testWidgets('source link tells the reader it opens the browser', (t) async {
+    final sem = t.ensureSemantics();
+    await _pump(t, tips: _two);
+    await _openSheet(t, 'doc');
+    expect(
+      t.getSemantics(find.text('Vir: NHS – Vir doc')),
+      isSemantics(
+        label: 'Vir: NHS – Vir doc',
+        hint: 'Odpre se v brskalniku',
+        isButton: true,
+        hasTapAction: true,
+      ),
+    );
+    sem.dispose();
+  });
+
+  testWidgets('tips follow a quick-action log and the next day', (t) async {
+    final cramps = _tip('cramps', color: 2);
+    final tips = [
+      for (var i = 0; i < 8; i++) _tip('g$i', color: i % 4),
+      Tip(
+        id: cramps.id,
+        title: cramps.title,
+        tag: cramps.tag,
+        paragraphs: cramps.paragraphs,
+        bullets: cramps.bullets,
+        seeDoctor: false,
+        calm: false,
+        source: cramps.source,
+        topics: const {'cramps'},
+        when: const {TipWhen.any},
+        color: cramps.color,
+        icon: cramps.icon,
+      ),
+    ];
+    List<String> shown() {
+      final ids = [
+        for (final tip in tips)
+          if (_card(tip.id).evaluate().isNotEmpty) tip.id,
+      ];
+      return ids..sort(
+        (a, b) => t.getRect(_card(a)).left.compareTo(t.getRect(_card(b)).left),
+      );
+    }
+
+    final h = await _pump(t, tips: tips);
+    final before = shown();
+    expect(before, hasLength(4));
+    expect(before.first, isNot('cramps'), reason: 'precondition');
+
+    await t.tap(find.text('Simptomi'));
+    await settle(t);
+    await t.tap(find.text('Krči'));
+    await settle(t);
+    await t.tapAt(const Offset(20, 20));
+    await settle(t);
+    final logged = shown();
+    expect(logged.first, 'cramps', reason: 'logged topic comes first');
+
+    h.clock.time = DateTime(2026, 12, 10, 8);
+    ProviderScope.containerOf(t.element(find.byType(TipCards)))
+        .read(todayProvider.notifier)
+        .refresh();
+    await settle(t);
+    final nextDay = shown();
+    expect(nextDay, hasLength(4));
+    expect(
+      nextDay.first,
+      isNot('cramps'),
+      reason: 'new day has no logs, cramps no longer leads',
+    );
+    expect(nextDay, isNot(before), reason: 'new day, new order');
+  });
+
   testWidgets('no tips: no section', (t) async {
     await _pump(t, tips: const []);
     expect(find.byType(QuickActions), findsOneWidget);
@@ -315,9 +443,11 @@ void main() {
       if (painter.width > widest) widest = painter.width;
       painter.dispose();
     }
+    final cardWidth = t.getSize(_card('doc')).width;
+    expect(cardWidth, 200, reason: 'card grows with the text, up to 200');
     expect(
       widest,
-      greaterThan(118),
+      greaterThan(cardWidth),
       reason: 'test needs a word wider than the card',
     );
     expect(paragraph.size.width, greaterThanOrEqualTo(widest - 0.01));
@@ -345,6 +475,30 @@ void main() {
     await settle(t);
     expect(launcher.calls, hasLength(1));
     expect(t.takeException(), isNull);
+  });
+
+  testWidgets('text scale 2.0: card title grows at least 1.5×', (t) async {
+    t.view.physicalSize = const Size(1080, 2400);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    const long = 'Spanje pred menstruacijo';
+    final tips = [_tip('doc', title: long), _tip('plain', color: 1)];
+    final sizes = <double>[];
+    for (final scale in [1.0, 2.0]) {
+      t.platformDispatcher.textScaleFactorTestValue = scale;
+      await _pump(t, tips: tips);
+      await t.scrollUntilVisible(_card('doc'), 100, scrollable: _scrollable);
+      expect(t.takeException(), isNull);
+      final title = find.descendant(
+        of: _card('doc'),
+        matching: find.text(long),
+      );
+      sizes.add(renderedFontSize(t, title));
+      expect(t.renderObject<RenderParagraph>(title).didExceedMaxLines, isFalse);
+      await t.pumpWidget(const SizedBox.shrink());
+    }
+    expect(sizes[1], greaterThanOrEqualTo(1.5 * sizes[0]));
   });
 
   testWidgets('disclaimer and source link are AA on the sheet, both themes', (
@@ -467,6 +621,8 @@ void main() {
       'If this gets in the way of daily life, talk to a doctor.',
     );
     expect(sl.tipLinkFailed, 'Povezave ni bilo mogoče odpreti.');
+    expect(sl.tipOpensBrowser, 'Odpre se v brskalniku');
+    expect(en.tipOpensBrowser, 'Opens in your browser');
     expect(en.tipLinkFailed, 'The link could not be opened.');
     expect(sl.tipCardA11y('NHS', 'Toplota'), 'Toplota, vir NHS');
     expect(en.tipCardA11y('NHS', 'Heat'), 'Heat, source NHS');

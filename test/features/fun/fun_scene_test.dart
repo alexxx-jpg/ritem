@@ -119,4 +119,17 @@ void main() {
     await t.pumpWidget(host(false));
     expect(t.binding.transientCallbackCount, greaterThan(0));
   });
+
+  test('moon sits below the week strip on common phones', () {
+    // Scena je min(420, max(300, 0.45 * višina zaslona)) visoka.
+    for (final size in const [
+      Size(360, 351),
+      Size(393, 383),
+      Size(412, 405),
+      Size(430, 420),
+    ]) {
+      expect(sceneMoonTop(size, room: false), greaterThan(75), reason: '$size');
+      expect(sceneMoonTop(size, room: true), greaterThan(75), reason: '$size');
+    }
+  });
 }

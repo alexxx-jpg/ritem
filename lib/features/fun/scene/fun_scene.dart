@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/foundation.dart'
+    show ValueListenable, visibleForTesting;
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -101,6 +102,27 @@ class _FunSceneBackgroundState extends State<FunSceneBackground>
   }
 }
 
+/// Luna zunaj v načrtu 300 x 380.
+/// Desno nad nizkim hribom, pod tedenskim trakom.
+const _outdoorMoon = Offset(262, 170);
+const _outdoorMoonR = 16.0;
+
+/// Okno sobe in luna v njem (pred zamikom [_windowDy]).
+const _windowMoon = Offset(236, 122);
+const _windowMoonR = 10.0;
+const _windowDy = 55.0;
+
+/// Zgornji rob lune v dp od vrha scene velikosti [size]. Tedenski trak
+/// pokriva približno zgornjih 70 dp, zato mora biti luna nižje.
+@visibleForTesting
+double sceneMoonTop(Size size, {required bool room}) {
+  final s = size.width / _ScenePainter._designW;
+  final top = room
+      ? _windowMoon.dy + _windowDy - _windowMoonR
+      : _outdoorMoon.dy - _outdoorMoonR;
+  return size.height - (_ScenePainter._designH - top) * s;
+}
+
 Color _skyColor(SkyTone t) => switch (t) {
   SkyTone.morning => FunPalette.skyMorning,
   SkyTone.day => FunPalette.skyDay,
@@ -161,7 +183,7 @@ class _ScenePainter extends CustomPainter {
     _withDesign(canvas, size, () {
       if (starry) {
         _stars(canvas);
-        _moon(canvas, const Offset(245, 110), 18);
+        _moon(canvas, _outdoorMoon, _outdoorMoonR);
       }
       // Hribi in zasnežen vrh.
       canvas.drawPath(
@@ -286,7 +308,10 @@ class _ScenePainter extends CustomPainter {
         const Rect.fromLTWH(0, 300, _designW, _designH + 200 - 300),
         Paint()..color = FunPalette.roomFloor,
       );
+      canvas.save();
+      canvas.translate(0, _windowDy);
       _window(canvas);
+      canvas.restore();
       _lights(canvas);
       _lamp(canvas, cozy);
       _footShadow(canvas, const Offset(150, 342));
@@ -309,7 +334,7 @@ class _ScenePainter extends CustomPainter {
     );
     canvas.save();
     canvas.clipRRect(RRect.fromRectAndRadius(pane, const Radius.circular(4)));
-    _moon(canvas, const Offset(236, 122), 10);
+    _moon(canvas, _windowMoon, _windowMoonR);
     if (season == Season.winter) {
       canvas.drawPath(
         Path()

@@ -107,6 +107,8 @@ void main() {
     await t.tap(find.byKey(const Key('set-style')));
     await t.pumpAndSettle();
     expect(find.text('Classic'), findsOneWidget);
+    expect(find.text('Miren videz'), findsOneWidget);
+    expect(find.text('Z rakunčkom'), findsOneWidget);
     await t.tap(find.text('Classic'));
     await settle(t);
     expect((await current(t, h)).style, VisualStyle.classic);

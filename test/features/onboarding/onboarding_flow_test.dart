@@ -7,7 +7,6 @@ import 'package:ritem/core/model/log_category.dart';
 import 'package:ritem/core/widgets/category_chip.dart';
 
 import '../../helpers.dart';
-import 'reduce_motion.dart';
 
 /// Testna aplikacija s privzetimi (nedokončanimi) nastavitvami.
 Future<TestHarness> pumpOnboarding(WidgetTester t) => pumpTestApp(t);

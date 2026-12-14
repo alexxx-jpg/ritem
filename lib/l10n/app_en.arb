@@ -194,6 +194,8 @@
   "settingsStyle": "Style",
   "styleClassic": "Classic",
   "styleFun": "Fun",
+  "styleClassicHint": "Calm look",
+  "styleFunHint": "With the raccoon",
   "themeDark": "Dark",
   "themeLight": "Light",
   "followSystem": "System default",

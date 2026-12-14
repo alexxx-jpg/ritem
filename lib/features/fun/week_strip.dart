@@ -13,7 +13,7 @@ import '../calendar/calendar_marks.dart';
 import 'fun_palette.dart';
 
 /// Oznake dni od ponedeljka do nedelje tekočega tedna.
-final weekMarksProvider = Provider<Map<Day, DayMarks>>((ref) {
+final weekMarksProvider = Provider.autoDispose<Map<Day, DayMarks>>((ref) {
   final today = ref.watch(todayProvider);
   final monday = today.addDays(1 - today.weekday);
   return calendarMarks(

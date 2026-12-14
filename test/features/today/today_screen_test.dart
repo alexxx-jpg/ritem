@@ -4,20 +4,57 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ritem/app.dart';
 import 'package:ritem/core/clock.dart';
 import 'package:ritem/core/day.dart';
+import 'package:ritem/core/db/log_repository.dart';
 import 'package:ritem/core/db/providers.dart';
 import 'package:ritem/core/model/enums.dart';
 import 'package:ritem/core/model/log_category.dart';
 import 'package:ritem/core/model/period.dart';
 import 'package:ritem/core/model/user_settings.dart';
+import 'package:ritem/features/fun/raccoon/raccoon_frames.dart';
 import 'package:ritem/features/reminders/reminder_scheduler.dart';
 import 'package:ritem/features/today/today_screen.dart';
 
+import '../../fakes/fake_raccoon_frames.dart';
 import '../../helpers.dart';
 
 const done = UserSettings(onboardingDone: true);
 const disclaimer = 'Ocena plodnih dni ni metoda preprečevanja nosečnosti.';
 
+/// Šteje poizvedbe `watchDay`, ki jih sproži posnetek za odziv rakunčka.
+class _CountingLogs extends LogRepository {
+  _CountingLogs(super.db);
+  int snapshots = 0;
+
+  @override
+  Stream<Map<LogCategory, List<String>>> watchDay(Day day) {
+    if (StackTrace.current.toString().contains('_snapshot')) snapshots++;
+    return super.watchDay(day);
+  }
+}
+
 void main() {
+  for (final style in VisualStyle.values) {
+    testWidgets('closing the log sheet snapshots logs only in Fun ($style)', (
+      t,
+    ) async {
+      reduceMotion(t);
+      late _CountingLogs logs;
+      await pumpTestApp(
+        t,
+        settings: UserSettings(onboardingDone: true, style: style),
+        overrides: (db) => [
+          logRepositoryProvider.overrideWith((ref) => logs = _CountingLogs(db)),
+          raccoonFramesProvider.overrideWithValue(FakeRaccoonFrames()),
+        ],
+      );
+      await t.tap(find.text('Zabeleži dan'));
+      await settle(t);
+      await t.tapAt(const Offset(20, 20));
+      await settle(t);
+      expect(logs.snapshots, style == VisualStyle.fun ? 2 : 0);
+    });
+  }
+
   testWidgets('Today shows mock-up state for one known start', (t) async {
     await pumpTestApp(
       t,

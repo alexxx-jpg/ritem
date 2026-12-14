@@ -90,6 +90,7 @@ class SettingsScreen extends ConsumerWidget {
                 for (final v in [VisualStyle.classic, VisualStyle.fun])
                   (v, styleLabel(l, v)),
               ],
+              subtitleOf: (v) => styleHint(l, v),
               selected: s.style,
               onSelected: (v) => update((s) => s.copyWith(style: v)),
             ),

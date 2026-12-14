@@ -6,7 +6,6 @@ import 'package:ritem/features/lock/lock_gate.dart';
 import 'package:ritem/features/lock/lock_screen.dart';
 
 import '../../helpers.dart';
-import 'reduce_motion.dart';
 
 const _needsDeviceLock =
     'Za zaklep najprej nastavi kodo za odklep telefona. '

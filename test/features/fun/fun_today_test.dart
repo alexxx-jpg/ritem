@@ -28,21 +28,13 @@ const _seen = UserSettings(
 const _disclaimer = 'Ocena plodnih dni ni metoda preprečevanja nosečnosti.';
 const _known = [Period(start: Day(2026, 11, 28), end: Day(2026, 12, 2))];
 
-/// Brez »zmanjšaj gibanje« sneg in zanka rakunčka tečeta ves čas, zato se
-/// `pumpAndSettle` nikoli ne konča. Večina testov zato gibanje izklopi.
-void _reduceMotion(WidgetTester t) {
-  t.platformDispatcher.accessibilityFeaturesTestValue =
-      const FakeAccessibilityFeatures(disableAnimations: true);
-  addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
-}
-
 Future<TestHarness> _pumpFun(
   WidgetTester t, {
   UserSettings settings = _seen,
   List<Period> periods = const [],
   DateTime? now,
 }) {
-  _reduceMotion(t);
+  reduceMotion(t);
   return pumpTestApp(
     t,
     settings: settings,

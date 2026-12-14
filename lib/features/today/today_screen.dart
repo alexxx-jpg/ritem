@@ -202,6 +202,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   /// rakunček odzove (spec §5.3 »Shranjen zapis dneva«); zaprt list brez
   /// sprememb ne sproži ničesar.
   Future<void> _openLogFor(Day day) async {
+    // Classic nima rakunčka: brez posnetkov in brez proslave.
+    final fun = ref.read(settingsProvider).value?.style == VisualStyle.fun;
+    if (!fun) {
+      await showLogSheet(context, day);
+      return;
+    }
     // Poizvedba gre v vrsto pred vsemi zapisi iz lista.
     final before = _snapshot(day);
     await showLogSheet(context, day);

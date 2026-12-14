@@ -64,6 +64,11 @@ class UserSettings {
   final bool descriptiveReminders;
   final bool lockEnabled;
   final bool biometricUnlock;
+
+  /// Vizualni slog. Privzeta vrednost konstruktorja je `classic` (nova
+  /// namestitev, ki slog izbere v čarovniku), shranjene nastavitve brez
+  /// ključa `style` pa se naložijo kot `fun`: obstoječe uporabnice ob
+  /// posodobitvi dobijo novi slog (odločitev načrta Z, `SettingsRepository`).
   final VisualStyle style;
 
   /// For nullable fields (`name`, `birthDate`, `localeCode`), omitting the

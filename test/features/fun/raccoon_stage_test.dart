@@ -98,12 +98,6 @@ Offset _at(WidgetTester t, double nx, double ny) {
 Offset _nose(WidgetTester t) => _at(t, 0.4315, 0.6205);
 Offset _body(WidgetTester t) => _at(t, 0.45, 0.5);
 
-void _reduceMotion(WidgetTester t) {
-  t.platformDispatcher.accessibilityFeaturesTestValue =
-      const FakeAccessibilityFeatures(disableAnimations: true);
-  addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
-}
-
 const _seen = UserSettings(
   onboardingDone: true,
   style: VisualStyle.fun,
@@ -115,7 +109,7 @@ Future<TestHarness> _pumpFun(
   List<Period> periods = const [],
   UserSettings settings = _seen,
 }) {
-  _reduceMotion(t);
+  reduceMotion(t);
   return pumpTestApp(
     t,
     settings: settings,

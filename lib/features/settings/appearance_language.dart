@@ -12,6 +12,7 @@ Future<void> showChoiceSheet<T>(
   required List<(T value, String label)> options,
   required T selected,
   required ValueChanged<T> onSelected,
+  String? Function(T value)? subtitleOf,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -45,6 +46,7 @@ Future<void> showChoiceSheet<T>(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: OptionRow(
                     label: label,
+                    subtitle: subtitleOf?.call(value),
                     selected: value == selected,
                     onTap: () {
                       Navigator.of(sheetContext).pop();
@@ -69,6 +71,11 @@ String themeLabel(AppLocalizations l, ThemePref t) => switch (t) {
 String styleLabel(AppLocalizations l, VisualStyle s) => switch (s) {
   VisualStyle.classic => l.styleClassic,
   VisualStyle.fun => l.styleFun,
+};
+
+String styleHint(AppLocalizations l, VisualStyle s) => switch (s) {
+  VisualStyle.classic => l.styleClassicHint,
+  VisualStyle.fun => l.styleFunHint,
 };
 
 /// `null` pomeni »kot sistem«.

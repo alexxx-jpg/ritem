@@ -6,7 +6,6 @@ import 'package:ritem/core/model/user_settings.dart';
 import 'package:ritem/features/reminders/reminder_plan.dart';
 
 import '../../helpers.dart';
-import '../onboarding/reduce_motion.dart';
 
 const a = [
   Day(2026, 8, 1),

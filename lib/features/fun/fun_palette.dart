@@ -17,6 +17,8 @@ abstract final class FunPalette {
   static const Color turquoise = Color(0xFF45B5AA);
   static const Color mustard = Color(0xFFF2B84B);
 
+  /// Namerno stalne barve scene: scena je temna v obeh temah, zato ne
+  /// sledijo `RitemColors` (koralna lučka, soba, okvirji).
   static const Color coral = Color(0xFFE58F7B);
 
   static const Color roomFloor = Color(0xFF2E2747);
@@ -27,6 +29,7 @@ abstract final class FunPalette {
   /// Podlaga ploščice dneva v tedenskem traku: rgba(30,27,46,.45).
   static const Color tileBacking = Color(0x73 << 24 | 0x1E1B2E);
 
-  /// Besedilo na zapolnjeni (današnji) ploščici.
+  /// Besedilo na zapolnjeni (današnji) ploščici. Namerno stalno: ploščica
+  /// leži na temni sceni v obeh temah.
   static const Color tileInk = Color(0xFF1E1B2E);
 }

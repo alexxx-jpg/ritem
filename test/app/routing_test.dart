@@ -6,7 +6,6 @@ import 'package:ritem/core/db/providers.dart';
 import 'package:ritem/core/model/user_settings.dart';
 
 import '../helpers.dart';
-import '../features/onboarding/reduce_motion.dart';
 
 void main() {
   testWidgets('fresh install goes to onboarding', (t) async {

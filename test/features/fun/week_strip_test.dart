@@ -122,6 +122,10 @@ void main() {
     expect(m.keys.every((d) => d.isSameOrBefore(_mon.addDays(6))), isTrue);
   });
 
+  test('weekMarksProvider is released when nobody watches it', () {
+    expect(weekMarksProvider.isAutoDispose, isTrue);
+  });
+
   testWidgets('tapping past/today opens, future does nothing', (t) async {
     final opened = <Day>[];
     await _pump(t, onOpen: opened.add, marks: const {});

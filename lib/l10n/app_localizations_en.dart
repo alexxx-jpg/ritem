@@ -640,6 +640,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get styleFun => 'Fun';
 
   @override
+  String get styleClassicHint => 'Calm look';
+
+  @override
+  String get styleFunHint => 'With the raccoon';
+
+  @override
   String get themeDark => 'Dark';
 
   @override

@@ -10,11 +10,36 @@ class OptionRow extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.subtitle,
   });
 
   final String label;
+
+  /// Neobvezna razlaga pod oznako.
+  final String? subtitle;
   final bool selected;
   final VoidCallback onTap;
+
+  Widget _texts(RitemColors c) {
+    final title = Text(
+      label,
+      style: TextStyle(
+        fontSize: 15,
+        fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+        color: c.text,
+      ),
+    );
+    final sub = subtitle;
+    if (sub == null) return title;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        title,
+        const SizedBox(height: 2),
+        Text(sub, style: TextStyle(fontSize: 13, color: c.textSecondary)),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,18 +67,7 @@ class OptionRow extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Row(
                 children: [
-                  Expanded(
-                    child: Text(
-                      label,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: selected
-                            ? FontWeight.w600
-                            : FontWeight.w500,
-                        color: c.text,
-                      ),
-                    ),
-                  ),
+                  Expanded(child: _texts(c)),
                   if (selected)
                     Icon(Icons.check, size: 20, color: c.accentText),
                 ],

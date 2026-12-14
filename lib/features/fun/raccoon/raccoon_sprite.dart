@@ -61,6 +61,7 @@ class RaccoonSprite extends ConsumerStatefulWidget {
     this.onTapZone,
     this.onMotionEnd,
     this.random,
+    this.preload,
   });
 
   final RaccoonMotion loop;
@@ -71,24 +72,56 @@ class RaccoonSprite extends ConsumerStatefulWidget {
   final void Function(RaccoonMotion m)? onMotionEnd;
 
   /// Za teste: vir naključja za mežikanje.
+  @visibleForTesting
   final Random? random;
+
+  /// Gib, ki se dekodira vnaprej (npr. poskok ob koncu čarovnika).
+  final RaccoonMotion? preload;
 
   @override
   ConsumerState<RaccoonSprite> createState() => _RaccoonSpriteState();
 }
 
-/// Dekodirane sličice enega giba; plasti po vrsti (body, outfit).
+/// Dekodirane sličice enega giba; plasti (body, outfit) so ob nalaganju
+/// zlite v eno sliko na sličico.
 class _Clip {
-  _Clip(this.layers);
-  final List<List<ui.Image>> layers;
+  _Clip(this.frames, {required this.complete});
+  final List<ui.Image> frames;
+
+  /// `false`, ko je pri »zmanjšaj gibanje« naložena le prva sličica.
+  final bool complete;
 
   void dispose() {
-    for (final l in layers) {
-      for (final i in l) {
-        i.dispose();
-      }
+    for (final i in frames) {
+      i.dispose();
     }
   }
+}
+
+/// Zlije plasti ene sličice v eno sliko širine [width] in sprosti plasti.
+ui.Image _flatten(List<ui.Image> parts, int width) {
+  if (parts.length == 1) return parts.single;
+  final first = parts.first;
+  final height = max(1, (width * first.height / first.width).round());
+  final dst = Rect.fromLTWH(0, 0, width.toDouble(), height.toDouble());
+  final paint = Paint()..filterQuality = FilterQuality.medium;
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder);
+  for (final p in parts) {
+    canvas.drawImageRect(
+      p,
+      Rect.fromLTWH(0, 0, p.width.toDouble(), p.height.toDouble()),
+      dst,
+      paint,
+    );
+  }
+  final picture = recorder.endRecording();
+  final image = picture.toImageSync(width, height);
+  picture.dispose();
+  for (final p in parts) {
+    p.dispose();
+  }
+  return image;
 }
 
 class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
@@ -135,6 +168,8 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
       _reduce = reduce;
       if (reduce && _oneShot) _endOneShot();
       _syncTicker();
+      // Pri »zmanjšaj gibanje« je naložena le prva sličica zanke.
+      if (!reduce && _manifest != null && !_oneShot) unawaited(_showLoop());
     }
   }
 
@@ -148,7 +183,7 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
     }
     if (old.outfit != widget.outfit) {
       _resetClips();
-      unawaited(_showLoop());
+      unawaited(_showLoop().then((_) => _preload()));
     } else if (old.loop != widget.loop && _manifest != null) {
       if (_oneShot) {
         unawaited(_ensure(widget.loop));
@@ -187,9 +222,19 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
     }
     if (!mounted) return;
     await _showLoop();
-    if (mounted && _controller.playing != null) {
-      _onController();
-    }
+    if (!mounted) return;
+    // Zahteva, ki je prišla pred manifestom, se odigra zdaj.
+    _playRequested();
+    unawaited(_preload());
+  }
+
+  Future<void> _preload() async {
+    final m = widget.preload;
+    if (m == null || _reduce || !mounted || _failed) return;
+    final clip = await _ensure(m);
+    if (clip == null || !mounted) return;
+    if (m != widget.loop && m != RaccoonMotion.blink) _extra = m;
+    _evict();
   }
 
   void _resetClips() {
@@ -223,9 +268,14 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
     });
   }
 
-  /// Obdrži samo trenutno zanko in prikazani gib.
+  /// Obdrži samo trenutno zanko (z mežikom ob `idle`) in prikazani gib.
   void _evict() {
-    final keep = {widget.loop, _current, _extra};
+    final keep = {
+      widget.loop,
+      if (widget.loop == RaccoonMotion.idle) RaccoonMotion.blink,
+      _current,
+      _extra,
+    };
     final drop = _clips.keys.where((m) => !keep.contains(m)).toList();
     final gone = <_Clip>[];
     for (final m in drop) {
@@ -237,7 +287,9 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
 
   Future<_Clip?> _ensure(RaccoonMotion m) {
     final have = _clips[m];
-    if (have != null) return SynchronousFuture(have);
+    if (have != null && (have.complete || _reduce)) {
+      return SynchronousFuture(have);
+    }
     return _loading[m] ??= _load(m);
   }
 
@@ -250,14 +302,15 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
       return null;
     }
     final frames = ref.read(raccoonFramesProvider);
-    final cacheWidth = (widget.width * _dpr).ceil();
+    final cacheWidth = min((widget.width * _dpr).ceil(), manifest.size);
+    final count = _reduce ? 1 : info.frames;
     final layers = ['body', if (widget.outfit && info.hasOutfit) 'outfit'];
     Object? error;
     final loaded = <List<ui.Image?>>[];
     for (final layer in layers) {
       loaded.add(
         await Future.wait([
-          for (var i = 0; i < info.frames; i++)
+          for (var i = 0; i < count; i++)
             frames
                 .frame(m, layer, i, cacheWidth: cacheWidth)
                 .then<ui.Image?>((v) => v)
@@ -286,10 +339,17 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
       return null;
     }
     final clip = _Clip([
-      for (final l in loaded) [for (final i in l) i!],
-    ]);
+      for (var i = 0; i < count; i++)
+        _flatten([for (final l in loaded) l[i]!], cacheWidth),
+    ], complete: count == info.frames);
+    final old = _clips[m];
     _clips[m] = clip;
     _loading.remove(m);
+    if (old != null && old != clip) {
+      // Prikazana je lahko še stara; sprosti jo po naslednji sličici.
+      if (_current == m) setState(() {});
+      _disposeLater([old]);
+    }
     return clip;
   }
 
@@ -304,6 +364,7 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
     });
     _evict();
     _syncTicker();
+    if (!clip.complete && !_reduce) unawaited(_showLoop());
   }
 
   void _syncTicker() {
@@ -321,6 +382,10 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
   void _onController() {
     if (_controller._requests == _handledRequest) return;
     _handledRequest = _controller._requests;
+    _playRequested();
+  }
+
+  void _playRequested() {
     final m = _controller.playing;
     if (m == null) return;
     if (_reduce) {
@@ -343,7 +408,7 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
     }
     setState(() {
       _current = m;
-      if (m != widget.loop) _extra = m;
+      if (m != widget.loop && m != RaccoonMotion.blink) _extra = m;
       _oneShot = true;
       _frame = 0;
       _start = _now;
@@ -418,6 +483,7 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
     if (_failed || manifest == null || clip == null) {
       return SizedBox(width: w, height: w);
     }
+    final frames = clip.frames;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTapUp: (d) {
@@ -432,20 +498,17 @@ class _RaccoonSpriteState extends ConsumerState<RaccoonSprite>
           ),
         );
       },
-      child: SizedBox(
-        width: w,
-        height: w,
-        child: Stack(
-          children: [
-            for (final layer in clip.layers)
-              RawImage(
-                image: layer[min(_frame, layer.length - 1)],
-                width: w,
-                height: w,
-                fit: BoxFit.fill,
-                filterQuality: FilterQuality.medium,
-              ),
-          ],
+      child: RepaintBoundary(
+        child: SizedBox(
+          width: w,
+          height: w,
+          child: RawImage(
+            image: frames[min(_frame, frames.length - 1)],
+            width: w,
+            height: w,
+            fit: BoxFit.fill,
+            filterQuality: FilterQuality.medium,
+          ),
         ),
       ),
     );

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -21,13 +22,16 @@ Widget host(
   bool reduce = false,
   bool tickers = true,
   Random? random,
+  double dpr = 1,
+  double width = 145,
+  RaccoonMotion? preload,
 }) {
   return ProviderScope(
     overrides: [raccoonFramesProvider.overrideWithValue(fake)],
     child: Directionality(
       textDirection: TextDirection.ltr,
       child: MediaQuery(
-        data: MediaQueryData(disableAnimations: reduce),
+        data: MediaQueryData(disableAnimations: reduce, devicePixelRatio: dpr),
         child: TickerMode(
           enabled: tickers,
           child: Align(
@@ -39,6 +43,8 @@ Widget host(
               onTapZone: onTapZone,
               onMotionEnd: onMotionEnd,
               random: random,
+              width: width,
+              preload: preload,
             ),
           ),
         ),
@@ -190,6 +196,104 @@ void main() {
     expect(c.playing, isNull);
     expect(ended, [RaccoonMotion.head]);
     expect(t.takeException(), isNull);
+  });
+
+  testWidgets('cacheWidth is display width x dpr, capped at manifest size', (
+    t,
+  ) async {
+    final fake = FakeRaccoonFrames();
+    await t.pumpWidget(
+      host(fake, controller: RaccoonSpriteController(), dpr: 2, width: 100),
+    );
+    await run(t, 200);
+    expect(fake.cacheWidths.toSet(), {200});
+    await t.pumpWidget(const SizedBox());
+
+    final big = FakeRaccoonFrames();
+    await t.pumpWidget(
+      host(big, controller: RaccoonSpriteController(), dpr: 4, width: 145),
+    );
+    await run(t, 200);
+    expect(big.cacheWidths, isNotEmpty);
+    expect(big.cacheWidths.toSet(), {440});
+  });
+
+  testWidgets('body and outfit are flattened into one painted image', (
+    t,
+  ) async {
+    final fake = FakeRaccoonFrames();
+    await t.pumpWidget(host(fake, controller: RaccoonSpriteController()));
+    await run(t, 200);
+    expect(fake.requested.any((r) => r.endsWith('/outfit')), isTrue);
+    expect(find.byType(RawImage), findsOneWidget);
+    expect(
+      find.ancestor(
+        of: find.byType(RawImage),
+        matching: find.byType(RepaintBoundary),
+      ),
+      findsWidgets,
+    );
+  });
+
+  testWidgets('reduce motion decodes only the first loop frame', (t) async {
+    final fake = FakeRaccoonFrames();
+    final c = RaccoonSpriteController();
+    await t.pumpWidget(host(fake, controller: c, reduce: true));
+    await t.pumpAndSettle();
+    expect(fake.indexed.toSet(), {'idle/body/0', 'idle/outfit/0'});
+    // Ko se gibanje spet vklopi, se naloži cela zanka.
+    await t.pumpWidget(host(fake, controller: c));
+    await run(t, 300);
+    expect(fake.indexed, contains('idle/body/2'));
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('blink does not evict the last user motion', (t) async {
+    final fake = FakeRaccoonFrames();
+    final c = RaccoonSpriteController();
+    await t.pumpWidget(host(fake, controller: c, random: Random(1)));
+    await run(t, 200);
+    c.play(RaccoonMotion.head);
+    await run(t, 600);
+    expect(c.playing, isNull);
+    await run(t, 7000);
+    expect(fake.requested.any((r) => r.startsWith('blink/')), isTrue);
+    final headLoads = fake.requested.where((r) => r.startsWith('head/')).length;
+    c.play(RaccoonMotion.head);
+    await run(t, 600);
+    expect(
+      fake.requested.where((r) => r.startsWith('head/')).length,
+      headLoads,
+    );
+  });
+
+  testWidgets('play() before the manifest loads plays once it is loaded', (
+    t,
+  ) async {
+    final gate = Completer<void>();
+    final fake = FakeRaccoonFrames(manifestGate: gate);
+    final c = RaccoonSpriteController();
+    final ended = <RaccoonMotion>[];
+    await t.pumpWidget(host(fake, controller: c, onMotionEnd: ended.add));
+    await t.pump();
+    c.play(RaccoonMotion.head);
+    gate.complete();
+    await run(t, 800);
+    expect(fake.requested.any((r) => r.startsWith('head/')), isTrue);
+    expect(ended, [RaccoonMotion.head]);
+    expect(c.playing, isNull);
+  });
+
+  testWidgets('preload decodes a motion ahead of play', (t) async {
+    final fake = FakeRaccoonFrames();
+    final c = RaccoonSpriteController();
+    await t.pumpWidget(host(fake, controller: c, preload: RaccoonMotion.hop));
+    await run(t, 200);
+    expect(fake.requested.any((r) => r.startsWith('hop/')), isTrue);
+    final loads = fake.loads;
+    c.play(RaccoonMotion.hop);
+    await run(t, 400);
+    expect(fake.loads, loads);
   });
 
   group('manifest', () {

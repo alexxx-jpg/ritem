@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:ritem/features/fun/raccoon/raccoon_frames.dart';
@@ -6,9 +7,25 @@ import 'package:ritem/features/fun/raccoon/raccoon_motion.dart';
 /// Ponaredek sličic: 1 x 1 slike, vsi gibi po 3 sličice, hitboxi kot v
 /// resničnem manifestu.
 class FakeRaccoonFrames implements RaccoonFrames {
-  FakeRaccoonFrames({this.failManifest = false});
+  FakeRaccoonFrames({
+    this.failManifest = false,
+    this.frameCounts = const {},
+    this.manifestGate,
+  });
 
   final bool failManifest;
+
+  /// Število sličic po gibih, ki odstopajo od privzetih 3.
+  final Map<RaccoonMotion, int> frameCounts;
+
+  /// Če je podan, `manifest()` čaka nanj.
+  final Completer<void>? manifestGate;
+
+  /// `cacheWidth` vsakega klica `frame()`.
+  final List<int> cacheWidths = [];
+
+  /// Indeks sličice vsakega klica `frame()` kot `motion/layer/index`.
+  final List<String> indexed = [];
 
   /// Število klicev `frame()`.
   int loads = 0;
@@ -31,6 +48,7 @@ class FakeRaccoonFrames implements RaccoonFrames {
 
   @override
   Future<RaccoonManifest> manifest() async {
+    if (manifestGate case final gate?) await gate.future;
     if (failManifest) throw StateError('manifest');
     return RaccoonManifest.fromJson({
       'fps': 15,
@@ -38,7 +56,7 @@ class FakeRaccoonFrames implements RaccoonFrames {
       'motions': {
         for (final m in RaccoonMotion.values)
           m.name: {
-            'frames': 3,
+            'frames': frameCounts[m] ?? 3,
             'loop': _loops.contains(m),
             'pingPong': _loops.contains(m),
             'layers': _noOutfit.contains(m) ? ['body'] : ['body', 'outfit'],
@@ -62,6 +80,8 @@ class FakeRaccoonFrames implements RaccoonFrames {
   }) async {
     loads++;
     requested.add('${m.name}/$layer');
+    indexed.add('${m.name}/$layer/$index');
+    cacheWidths.add(cacheWidth);
     final recorder = ui.PictureRecorder();
     ui.Canvas(recorder);
     final picture = recorder.endRecording();

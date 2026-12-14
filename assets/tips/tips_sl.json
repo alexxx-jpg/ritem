@@ -42,7 +42,7 @@
       "Počasno raztezanje ali joga",
       "Krožna masaža trebuha s toplimi dlanmi"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -75,7 +75,7 @@
       "Odmor od zaslona",
       "Nekaj minut miru"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -107,7 +107,7 @@
       "Kratek sprehod",
       "Nežne vaje za hrbet"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -134,7 +134,7 @@
       "Če opaziš bulico, spremembo na koži ali bradavici ali novo bolečino, ki ne mine, se posvetuj z zdravnikom."
     ],
     "bullets": [],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -166,7 +166,7 @@
       "Suhe marelice, slive in rozine",
       "Obogateni kosmiči in kruh"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -349,7 +349,7 @@
       "Brez velikih obrokov pozno zvečer",
       "Nežna masaža trebuha"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -380,7 +380,7 @@
       "Telesni znaki, na primer krči ali občutljive dojke",
       "Spanje"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -439,7 +439,7 @@
       "Če slabo razpoloženje traja več kot dva tedna ali težko zmoreš vsakdan, se posvetuj z zdravnikom. Če kdaj pomisliš, da bi si kaj naredila, to povej nekomu, ki mu zaupaš, in takoj poišči pomoč."
     ],
     "bullets": [],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": true,
     "source": {
       "name": "NHS",
@@ -504,7 +504,7 @@
       "Nekaj počasnih vdihov in izdihov",
       "Kratek zapis, kdaj se tesnoba pojavi"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": true,
     "source": {
       "name": "NHS",
@@ -538,7 +538,7 @@
       "Kože ne drgni",
       "Za nasvet o izdelkih lahko vprašaš v lekarni"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -568,7 +568,7 @@
       "Brez odišavljenih mil in robčkov",
       "Brez izpiranja nožnice"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -623,7 +623,7 @@
       "Če se med uporabo nenadoma počutiš zelo slabo, na primer z visoko vročino, bruhanjem ali omotico, pripomoček odstrani in takoj poišči zdravniško pomoč."
     ],
     "bullets": [],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -654,7 +654,7 @@
       "Kozarec hladne vode",
       "Redno gibanje in sprostitev"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -683,7 +683,7 @@
       "Lažja odeja",
       "Prezračena spalnica"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -710,7 +710,7 @@
       "Pogovor z zdravnikom je dobrodošel, če želiš izvedeti, kaj ti lahko pomaga. Pojdi k njemu tudi, če krvaviš močneje kot prej ali če po 12 mesecih brez menstruacije opaziš krvavitev."
     ],
     "bullets": [],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -740,7 +740,7 @@
       "Kratek vsakodnevni sprehod",
       "Srečanje z drugimi starši"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": true,
     "source": {
       "name": "NHS",
@@ -770,7 +770,7 @@
     "bullets": [
       "Kratek dnevni sprehod z dojenčkom"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": true,
     "source": {
       "name": "NHS",
@@ -797,7 +797,7 @@
       "Bodi prijazna do sebe, medtem ko čakaš. Če te skrbi ali če menstruacija večkrat izostane, se posvetuj z zdravnikom."
     ],
     "bullets": [],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": true,
     "source": {
       "name": "NHS",
@@ -823,7 +823,7 @@
       "Kar si zabeležila, ti lahko pomaga pri pogovoru z zdravnikom. Če te zamuda skrbi, ti zdravnik lahko pomaga."
     ],
     "bullets": [],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": true,
     "source": {
       "name": "NHS",
@@ -854,7 +854,7 @@
       "Med menstruacijo imaš hude bolečine",
       "Krvaviš med dvema menstruacijama"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -906,7 +906,7 @@
     "title": "Prijazno do sebe",
     "tag": "Dobro počutje · 1 min branja",
     "paragraphs": [
-      "Vsa čustva so del življenja. Če si jezna, žalostna ali zaskrbljena, se ti ni treba pretvarjati, da je vse v redu.",
+      "Za svoje počutje je vredno skrbeti, ne le v težkih dneh. Če si jezna, žalostna ali zaskrbljena, ti lahko pomaga pogovor z nekom, ki mu zaupaš.",
       "Vzemi si čas zase in za stvari, ki te veselijo. Pomagajo tudi preproste navade: dober obrok, dovolj spanca, gibanje na prostem in nekaj minut sproščenega dihanja.",
       "Če ti je zelo težko, prosi za pomoč. To je znak skrbi zase, ne šibkosti."
     ],
@@ -914,9 +914,9 @@
     "seeDoctor": false,
     "calm": true,
     "source": {
-      "name": "NIJZ",
-      "title": "Kako poskrbeti za dobro počutje, zmanjševanje stisk in osamljenosti v času praznikov?",
-      "url": "https://nijz.si/zivljenjski-slog/dusevno-zdravje/kako-poskrbeti-za-dobro-pocutje-zmanjsevanje-stisk-in-osamljenosti-v-casu-praznikov/"
+      "name": "NHS",
+      "title": "Top tips to improve your mental wellbeing",
+      "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/top-tips-to-improve-your-mental-wellbeing/"
     },
     "topics": [
       "general",

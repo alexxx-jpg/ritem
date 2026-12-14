@@ -29,14 +29,17 @@ const _forbidden = [
   'plodn',
   'kontracep',
   'spolni odnos',
+  'spolnost',
+  'zanosi',
   'ozdravi',
   'pregnan',
   'fertil',
   'contracep',
+  'intercourse',
 ];
 
-/// Whole words only, so "secure" stays allowed.
-final _forbiddenWords = RegExp(r'\bcures?\b', caseSensitive: false);
+/// Whole words only, so "secure" and "Sussex" stay allowed.
+final _forbiddenWords = RegExp(r'\b(cures?|sex)\b', caseSensitive: false);
 
 /// The banned term found in [s], or null when [s] is clean.
 String? _bannedIn(String s) {
@@ -47,14 +50,36 @@ String? _bannedIn(String s) {
   return _forbiddenWords.firstMatch(s)?.group(0);
 }
 
+/// Text that already sends the reader to a doctor.
+final _doctorLine = RegExp(
+  r'zdravni(k|šk)|doctor|medical help|\bGP\b',
+  caseSensitive: false,
+);
+
 void main() {
   final byLang = {'sl': _read('sl'), 'en': _read('en')};
 
   test('banned-word check is precise', () {
-    for (final ok in ['zdravila', 'zdravnik', 'Secure storage', 'zdravih']) {
+    for (final ok in [
+      'zdravila',
+      'zdravnik',
+      'Secure storage',
+      'zdravih',
+      'Sussex',
+      'sextet',
+    ]) {
       expect(_bannedIn(ok), isNull, reason: ok);
     }
-    for (final bad in ['to ozdravi krče', 'Heat cures cramps', 'a CURE']) {
+    for (final bad in [
+      'to ozdravi krče',
+      'Heat cures cramps',
+      'a CURE',
+      'Spolnost',
+      'lahko zanosiš',
+      'intercourse',
+      'safe sex',
+      'Sex.',
+    ]) {
       expect(_bannedIn(bad), isNotNull, reason: bad);
     }
   });
@@ -66,6 +91,13 @@ void main() {
     expect(sl.toSet().length, sl.length, reason: 'duplicate id in sl');
     expect(en.toSet().length, en.length, reason: 'duplicate id in en');
     expect(sl.toSet(), en.toSet());
+  });
+
+  test('seeDoctor is the same in both languages', () {
+    final en = {for (final t in byLang['en']!) t.id: t.seeDoctor};
+    for (final t in byLang['sl']!) {
+      expect(en[t.id], t.seeDoctor, reason: t.id);
+    }
   });
 
   for (final MapEntry(key: lang, value: tips) in byLang.entries) {
@@ -115,6 +147,17 @@ void main() {
             expect(_bannedIn(s), isNull, reason: '${t.id}: $s');
           }
         }
+      });
+
+      test('seeDoctor note only when the text has no doctor line', () {
+        for (final t in tips) {
+          final says = [
+            ...t.paragraphs,
+            ...t.bullets,
+          ].any(_doctorLine.hasMatch);
+          if (says) expect(t.seeDoctor, isFalse, reason: t.id);
+        }
+        expect(tips.where((t) => t.seeDoctor), isNotEmpty);
       });
 
       test('calm states are covered', () {

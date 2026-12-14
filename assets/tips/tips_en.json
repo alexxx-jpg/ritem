@@ -42,7 +42,7 @@
       "Slow stretching or yoga",
       "Circling your tummy with warm hands"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -75,7 +75,7 @@
       "A break from screens",
       "A few quiet minutes"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -107,7 +107,7 @@
       "A short walk",
       "Gentle back stretches"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -134,7 +134,7 @@
       "If you notice a lump, a change in the skin or nipple, or new pain that does not go away, talk to a doctor."
     ],
     "bullets": [],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -166,7 +166,7 @@
       "Dried apricots, prunes and raisins",
       "Fortified cereals and bread"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -217,20 +217,20 @@
     "title": "A day that helps you sleep",
     "tag": "Any day · 1 min read",
     "paragraphs": [
-      "Daylight, especially in the morning, helps your body clock know when to be awake and when to sleep.",
-      "In the evening, put your phone and laptop away one to two hours before bed, as screen light can make it harder to fall asleep. Keep caffeine for earlier in the day."
+      "Being active during the day can help you sleep better at night, and even a little movement counts. If moving late in the evening keeps you awake, try it earlier in the day.",
+      "In the evening, put your phone and laptop away about an hour before bed, as screen light can make it harder to fall asleep. Tea, coffee and some soft drinks contain caffeine, so a warm milky drink or herbal tea may suit the evening better."
     ],
     "bullets": [
-      "A morning walk in daylight",
-      "No coffee or energy drinks for at least 6 hours before bed",
-      "A quiet, dark, comfortable bedroom"
+      "A short walk or some movement during the day",
+      "Something calm before bed, such as reading or quiet music",
+      "A quiet, dark and cool bedroom"
     ],
     "seeDoctor": false,
     "calm": false,
     "source": {
-      "name": "NIJZ",
-      "title": "Spanje je nujno za naše dobro telesno in duševno delovanje",
-      "url": "https://nijz.si/zivljenjski-slog/spanje/spanje-je-nujno-za-nase-dobro-telesno-in-dusevno-delovanje/"
+      "name": "NHS",
+      "title": "How to fall asleep faster and sleep better",
+      "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/"
     },
     "topics": [
       "sleep"
@@ -248,7 +248,7 @@
     "tag": "Movement · 1 min read",
     "paragraphs": [
       "You do not need a gym to do something good for your body. Every bit of movement counts, from walking to school or work to dancing in your room.",
-      "For adults, the advice is at least 150 minutes of moderate activity a week, for example half an hour of brisk walking on five days. If you move less right now, start small."
+      "For adults, the advice is at least 150 minutes of moderate activity a week, such as brisk walking or dancing, and some movement every day. If you move less right now, start small."
     ],
     "bullets": [
       "Stairs instead of the lift",
@@ -258,9 +258,9 @@
     "seeDoctor": false,
     "calm": false,
     "source": {
-      "name": "NIJZ",
-      "title": "Telesna dejavnost",
-      "url": "https://nijz.si/zivljenjski-slog/telesna-dejavnost/"
+      "name": "NHS",
+      "title": "Physical activity guidelines for adults aged 19 to 64",
+      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/"
     },
     "topics": [
       "movement"
@@ -349,7 +349,7 @@
       "No large meals late at night",
       "A gentle tummy massage"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -380,7 +380,7 @@
       "Body signs, such as cramps or tender breasts",
       "Sleep"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -439,7 +439,7 @@
       "If low mood lasts more than two weeks or everyday life feels hard to manage, talk to a doctor. If you ever have thoughts of hurting yourself, tell someone you trust and get help straight away."
     ],
     "bullets": [],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": true,
     "source": {
       "name": "NHS",
@@ -504,7 +504,7 @@
       "A few slow breaths in and out",
       "A quick note of when the anxiety shows up"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": true,
     "source": {
       "name": "NHS",
@@ -538,7 +538,7 @@
       "Do not scrub your skin",
       "A pharmacist can advise on products"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -568,7 +568,7 @@
       "No perfumed soaps or wipes",
       "No washing inside the vagina"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -623,7 +623,7 @@
       "If you suddenly feel very unwell while using one, for example with a high temperature, vomiting or dizziness, take it out and get medical help straight away."
     ],
     "bullets": [],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -654,7 +654,7 @@
       "A glass of cold water",
       "Regular movement and relaxing"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -683,7 +683,7 @@
       "A lighter duvet",
       "An aired bedroom"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -710,7 +710,7 @@
       "It is worth talking to a doctor if you want to know what could help. Go too if you are bleeding more than before, or if you notice bleeding after 12 months without a period."
     ],
     "bullets": [],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -740,7 +740,7 @@
       "A short walk each day",
       "Meeting other parents"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": true,
     "source": {
       "name": "NHS",
@@ -770,7 +770,7 @@
     "bullets": [
       "A short daily walk with your baby"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": true,
     "source": {
       "name": "NHS",
@@ -797,7 +797,7 @@
       "Be kind to yourself while you wait. If you are worried, or periods keep going missing, talk to a doctor."
     ],
     "bullets": [],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": true,
     "source": {
       "name": "NHS",
@@ -823,7 +823,7 @@
       "What you have logged can help when you talk to a doctor. If the delay worries you, a doctor can help."
     ],
     "bullets": [],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": true,
     "source": {
       "name": "NHS",
@@ -854,7 +854,7 @@
       "You have severe pain during your period",
       "You bleed between periods"
     ],
-    "seeDoctor": true,
+    "seeDoctor": false,
     "calm": false,
     "source": {
       "name": "NHS",
@@ -906,7 +906,7 @@
     "title": "Be kind to yourself",
     "tag": "Wellbeing · 1 min read",
     "paragraphs": [
-      "All feelings are part of life. If you feel angry, sad or worried, you do not have to pretend everything is fine.",
+      "Looking after how you feel matters, not only on hard days. If you feel angry, sad or worried, talking to someone you trust can help.",
       "Make time for yourself and for things you enjoy. Simple habits help too: a good meal, enough sleep, moving outdoors and a few minutes of relaxed breathing.",
       "If things feel very hard, ask for help. That is a way of caring for yourself, not a weakness."
     ],
@@ -914,9 +914,9 @@
     "seeDoctor": false,
     "calm": true,
     "source": {
-      "name": "NIJZ",
-      "title": "Kako poskrbeti za dobro počutje, zmanjševanje stisk in osamljenosti v času praznikov?",
-      "url": "https://nijz.si/zivljenjski-slog/dusevno-zdravje/kako-poskrbeti-za-dobro-pocutje-zmanjsevanje-stisk-in-osamljenosti-v-casu-praznikov/"
+      "name": "NHS",
+      "title": "Top tips to improve your mental wellbeing",
+      "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/top-tips-to-improve-your-mental-wellbeing/"
     },
     "topics": [
       "general",

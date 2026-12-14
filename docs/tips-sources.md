@@ -2,6 +2,8 @@
 
 Every URL below was opened and read on the date shown. Tips are written in our own words; no text is copied.
 
+A row applies to both languages unless the id is marked (sl) or (en): those tips cite a source in the reader's language, so the two language files may differ for them.
+
 | id | source | page title | URL | date checked | what we summarise |
 |---|---|---|---|---|---|
 | cramps-heat | NHS | Period pain | https://www.nhs.uk/conditions/period-pain/ | 2026-12-14 | Heat on tummy/back, warm bath; gentle walking/stretching; see GP if pain severe or worse |
@@ -11,8 +13,10 @@ Every URL below was opened and read on the date shown. Tips are written in our o
 | breasts-support | NHS | Breast pain | https://www.nhs.uk/conditions/breast-pain/ | 2026-12-14 | Period-related breast pain before period, eases after; supportive bra, painkillers; GP for lump, nipple/skin change, new pain |
 | fatigue-iron | NHS | Iron deficiency anaemia | https://www.nhs.uk/conditions/iron-deficiency-anaemia/ | 2026-12-14 | Heavy periods cause low iron; symptoms (tired, pale, breathless); iron-rich foods; tea/coffee limit; see GP |
 | sleep-routine | NHS | Sleep problems – Every Mind Matters | https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/ | 2026-12-14 | Regular bed/wake times; wind down before bed; phone away |
-| sleep-evening | NIJZ | Spanje je nujno za naše dobro telesno in duševno delovanje | https://nijz.si/zivljenjski-slog/spanje/spanje-je-nujno-za-nase-dobro-telesno-in-dusevno-delovanje/ | 2026-12-14 | Daylight for body clock; screens off 1–2 h before bed; no caffeine 6 h before; quiet dark bedroom |
-| move-every-step | NIJZ | Telesna dejavnost | https://nijz.si/zivljenjski-slog/telesna-dejavnost/ | 2026-12-14 | "Vsak gib šteje"; adults ≥150 min moderate activity per week |
+| sleep-evening (sl) | NIJZ | Spanje je nujno za naše dobro telesno in duševno delovanje | https://nijz.si/zivljenjski-slog/spanje/spanje-je-nujno-za-nase-dobro-telesno-in-dusevno-delovanje/ | 2026-12-14 | Daylight for body clock; screens off 1–2 h before bed; no caffeine 6 h before; quiet dark bedroom |
+| sleep-evening (en) | NHS | How to fall asleep faster and sleep better (Every Mind Matters) | https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/ | 2026-12-14 | Get active (small amounts help; earlier in the day if late exercise disrupts sleep); no phones/tablets for an hour before bed; caffeine in tea, coffee, soft drinks, try warm milky drink or herbal tea; relaxing activities; quiet, dark, cool bedroom |
+| move-every-step (sl) | NIJZ | Telesna dejavnost | https://nijz.si/zivljenjski-slog/telesna-dejavnost/ | 2026-12-14 | "Vsak gib šteje"; adults ≥150 min moderate activity per week |
+| move-every-step (en) | NHS | Physical activity guidelines for adults aged 19 to 64 | https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/ | 2026-12-14 | Some activity every day; at least 150 min moderate (e.g. brisk walking, dancing) or 75 min vigorous a week; break up sitting |
 | move-wellbeing | WHO | Physical activity | https://www.who.int/news-room/fact-sheets/detail/physical-activity | 2026-12-14 | Activity eases anxiety/depression, improves wellbeing; any activity better than none; limit sitting; muscle strengthening |
 | food-plate | NHS | The Eatwell Guide | https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/ | 2026-12-14 | Just over a third fruit/veg (5 a day, all forms count), just over a third starchy wholegrain; 6–8 drinks a day |
 | bloating-ease | NHS | Bloating | https://www.nhs.uk/conditions/bloating/ | 2026-12-14 | Bloating around periods; smaller meals, chew with mouth closed, water, exercise, massage; avoid fizzy/fatty/late big meals; GP if regular |
@@ -34,4 +38,4 @@ Every URL below was opened and read on the date shown. Tips are written in our o
 | late-irregular | NHS | Period problems | https://www.nhs.uk/conditions/periods/period-problems/ | 2026-12-14 | Irregular periods common in puberty and before menopause; symptom diary helps GP; see GP if concerned |
 | doctor-when | NHS | Heavy periods | https://www.nhs.uk/conditions/heavy-periods/ | 2026-12-14 | Signs of heavy periods (change every 1–2 h, >7 days, clots >2.5 cm); see GP for severe pain, bleeding between periods, impact on life |
 | general-water | NHS | Water, drinks and hydration | https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/ | 2026-12-14 | Pale yellow urine; 6–8 glasses a day, more when hot/active/ill; water, milk, tea, coffee count; limit sugary drinks |
-| general-kind | NIJZ | Kako poskrbeti za dobro počutje, zmanjševanje stisk in osamljenosti v času praznikov? | https://nijz.si/zivljenjski-slog/dusevno-zdravje/kako-poskrbeti-za-dobro-pocutje-zmanjsevanje-stisk-in-osamljenosti-v-casu-praznikov/ | 2026-12-14 | Acknowledge emotions, time for yourself, healthy habits (food, sleep, movement outdoors, breathing), ask for help is self-care |
+| general-kind | NHS | Top tips to improve your mental wellbeing (Every Mind Matters) | https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/top-tips-to-improve-your-mental-wellbeing/ | 2026-12-14 | Talk to someone about how you feel; do things that make you happy, take time to relax; balanced diet, good sleep, being active, enjoying the outdoors; mindful breathing; reach out for more support |

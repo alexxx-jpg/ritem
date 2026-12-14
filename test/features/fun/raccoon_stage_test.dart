@@ -351,14 +351,14 @@ void main() {
       await _pumpFun(t);
       final seen = _record(_controllerOf(t));
 
-      await t.tap(find.text('Zabeleži dan'));
+      await t.tap(find.text('Simptomi'));
       await settle(t);
       await t.tapAt(const Offset(20, 20));
       await settle(t);
       expect(seen, isEmpty);
       expect(_anyOf(_allLines), findsNothing);
 
-      await t.tap(find.text('Zabeleži dan'));
+      await t.tap(find.text('Simptomi'));
       await settle(t);
       await t.tap(find.text('Krči'));
       await settle(t);
@@ -373,7 +373,10 @@ void main() {
   testWidgets('homeCozy saving an entry sips, never hops', (t) async {
     await _pumpFun(t, periods: const [Period(start: Day(2026, 12, 6))]);
     final seen = _record(_controllerOf(t));
-    await t.tap(find.text('Zabeleži dan'));
+    // Vrstica okroglih gumbov je višja od nekdanjega gumba »Zabeleži dan«.
+    await t.ensureVisible(find.text('Simptomi'));
+    await settle(t);
+    await t.tap(find.text('Simptomi'));
     await settle(t);
     await t.tap(find.text('Krči'));
     await settle(t);
@@ -406,7 +409,7 @@ void main() {
   ) async {
     await _pumpFun(t);
     final seen = _record(_controllerOf(t));
-    await t.tap(find.text('Zabeleži dan'));
+    await t.tap(find.text('Simptomi'));
     await settle(t);
     await t.ensureVisible(find.text('Žalostno'));
     await settle(t);

@@ -76,6 +76,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final actions = TodayActions(
       openLog: _openLog,
       openLogFor: _openLogFor,
+      openLogAt: (focus) => _openLogFor(ref.read(todayProvider), focus: focus),
       startOrEnd: _busy
           ? null
           : open == null
@@ -198,19 +199,19 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
   void _openLog() => _openLogFor(ref.read(todayProvider));
 
-  /// Odpre list za [day]. Če se zapisi dneva med odprtjem spremenijo, se
-  /// rakunček odzove (spec §5.3 »Shranjen zapis dneva«); zaprt list brez
+  /// Odpre list za [day], z [focus] pomaknjen na kategorijo. Če se zapisi
+  /// dneva med odprtjem spremenijo, se rakunček odzove (spec §5.3 »Shranjen zapis dneva«); zaprt list brez
   /// sprememb ne sproži ničesar.
-  Future<void> _openLogFor(Day day) async {
+  Future<void> _openLogFor(Day day, {LogCategory? focus}) async {
     // Classic nima rakunčka: brez posnetkov in brez proslave.
     final fun = ref.read(settingsProvider).value?.style == VisualStyle.fun;
     if (!fun) {
-      await showLogSheet(context, day);
+      await showLogSheet(context, day, focus: focus);
       return;
     }
     // Poizvedba gre v vrsto pred vsemi zapisi iz lista.
     final before = _snapshot(day);
-    await showLogSheet(context, day);
+    await showLogSheet(context, day, focus: focus);
     final b = await before;
     // Znana omejitev: opomba, shranjena šele v dispose lista, lahko zamudi.
     final a = await _snapshot(day);

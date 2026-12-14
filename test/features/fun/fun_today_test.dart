@@ -14,6 +14,7 @@ import 'package:ritem/features/fun/scene/fun_scene.dart';
 import 'package:ritem/features/fun/scene/scene_rules.dart';
 import 'package:ritem/features/log/log_sheet.dart';
 import 'package:ritem/features/today/cycle_ring.dart';
+import 'package:ritem/features/today/phase_chip.dart';
 import 'package:ritem/l10n/app_localizations.dart';
 
 import '../../fakes/fake_raccoon_frames.dart';
@@ -152,13 +153,19 @@ void main() {
         );
       }
       if (c.chip case final chip?) {
-        expect(find.text(chip), findsOneWidget, reason: c.headline);
+        expect(
+          find.widgetWithText(PhaseChip, chip),
+          findsOneWidget,
+          reason: c.headline,
+        );
       }
       for (final e in c.extra) {
         expect(find.text(e), findsOneWidget, reason: e);
       }
-      expect(find.text('Zabeleži dan'), findsOneWidget);
-      expect(find.text(c.button), findsOneWidget, reason: c.headline);
+      // Dejanja so okrogli gumbi; gumb menstruacije bralnik prebere kot
+      // »Menstruacija se je začela/končala«.
+      expect(find.text('Simptomi'), findsOneWidget);
+      expect(_semantics(c.button), findsOneWidget, reason: c.headline);
       await t.pumpWidget(const SizedBox.shrink());
     }
     sem.dispose();
@@ -238,13 +245,13 @@ void main() {
   testWidgets('Fun start/end button toggles a period', (t) async {
     final sem = t.ensureSemantics();
     await _pumpFun(t);
-    await t.tap(find.text('Menstruacija se je začela'));
+    await t.tap(_semantics('Menstruacija se je začela'));
     await settle(t);
     expect(find.text('1. dan'), findsOneWidget);
     expect(find.text('menstruacije'), findsOneWidget);
     expect(_semantics('1. dan menstruacije'), findsOneWidget);
+    expect(_semantics('Menstruacija se je končala'), findsOneWidget);
     sem.dispose();
-    expect(find.text('Menstruacija se je končala'), findsOneWidget);
   });
 
   testWidgets('classic style still renders the ring', (t) async {
@@ -271,7 +278,7 @@ void main() {
     );
     expect(t.takeException(), isNull);
     await t.scrollUntilVisible(
-      find.text('Zabeleži dan'),
+      find.text('Simptomi'),
       100,
       scrollable: find
           .descendant(
@@ -280,7 +287,7 @@ void main() {
           )
           .first,
     );
-    expect(find.text('Zabeleži dan').hitTestable(), findsOneWidget);
+    expect(find.text('Simptomi').hitTestable(), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 
@@ -336,9 +343,9 @@ void main() {
     );
   });
 
-  testWidgets('log button opens the log sheet for today', (t) async {
+  testWidgets('symptoms button opens the log sheet for today', (t) async {
     await _pumpFun(t);
-    await t.tap(find.text('Zabeleži dan'));
+    await t.tap(find.text('Simptomi'));
     await t.pumpAndSettle();
     expect(
       t.widget<LogSheet>(find.byType(LogSheet)).day,

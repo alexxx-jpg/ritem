@@ -47,7 +47,10 @@ void main() {
           raccoonFramesProvider.overrideWithValue(FakeRaccoonFrames()),
         ],
       );
-      await t.tap(find.text('Zabeleži dan'));
+      // Fun ima namesto »Zabeleži dan« okrogel gumb »Simptomi«.
+      await t.tap(
+        find.text(style == VisualStyle.fun ? 'Simptomi' : 'Zabeleži dan'),
+      );
       await settle(t);
       await t.tapAt(const Offset(20, 20));
       await settle(t);

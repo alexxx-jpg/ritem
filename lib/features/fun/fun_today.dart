@@ -8,6 +8,7 @@ import '../../core/clock.dart';
 import '../../core/day.dart';
 import '../../core/db/providers.dart';
 import '../../core/model/enums.dart';
+import '../../core/model/log_category.dart';
 import '../../core/prediction/cycle_status.dart';
 import '../../core/theme/colors.dart';
 import '../../l10n/app_localizations.dart';
@@ -15,6 +16,7 @@ import '../../l10n/date_format.dart';
 import '../today/phase_chip.dart';
 import '../today/status_text.dart';
 import '../today/today_providers.dart';
+import 'quick_actions.dart';
 import 'raccoon/raccoon_sprite.dart';
 import 'raccoon/raccoon_stage.dart';
 import 'scene/fun_scene.dart';
@@ -26,6 +28,7 @@ class TodayActions {
   const TodayActions({
     required this.openLog,
     required this.openLogFor,
+    required this.openLogAt,
     required this.startOrEnd,
     required this.startOrEndLabel,
     required this.raccoon,
@@ -34,6 +37,9 @@ class TodayActions {
   final VoidCallback openLog;
   final void Function(Day day) openLogFor;
 
+  /// Odpre list za danes, pomaknjen na [focus] (`null`: brez pomika).
+  final void Function(LogCategory? focus) openLogAt;
+
   /// `null`, ko dejanje že teče.
   final VoidCallback? startOrEnd;
   final String startOrEndLabel;
@@ -41,7 +47,7 @@ class TodayActions {
 }
 
 /// Telo zaslona Danes v slogu Fun: scena s tednom in rakunčkom, pod njo
-/// stanje in ista dejanja kot v Classic (spec §5.3).
+/// stanje in vrstica okroglih hitrih dejanj.
 class FunTodayBody extends ConsumerWidget {
   const FunTodayBody({super.key, required this.actions});
 
@@ -142,29 +148,9 @@ class FunTodayBody extends ConsumerWidget {
                       ),
                     ],
                     const SizedBox(height: 20),
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton(
-                        style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                        ),
-                        onPressed: actions.openLog,
-                        child: Text(l.logDay, textAlign: TextAlign.center),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                        ),
-                        onPressed: actions.startOrEnd,
-                        child: Text(
-                          actions.startOrEndLabel,
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
+                    QuickActions(
+                      actions: actions,
+                      categories: settings.categories,
                     ),
                     if (summary.isNotEmpty) ...[
                       const SizedBox(height: 16),

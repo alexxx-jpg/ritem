@@ -148,6 +148,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get periodEnded => 'Period ended';
 
   @override
+  String get quickPeriod => 'Period';
+
+  @override
+  String get quickSymptoms => 'Symptoms';
+
+  @override
+  String get quickSex => 'Intimacy';
+
+  @override
+  String get quickMood => 'Mood';
+
+  @override
   String get markAsPeriodStart => 'Mark as the start of your period?';
 
   @override

@@ -156,6 +156,18 @@ class AppLocalizationsSl extends AppLocalizations {
   String get periodEnded => 'Menstruacija se je končala';
 
   @override
+  String get quickPeriod => 'Menstruacija';
+
+  @override
+  String get quickSymptoms => 'Simptomi';
+
+  @override
+  String get quickSex => 'Spolnost';
+
+  @override
+  String get quickMood => 'Počutje';
+
+  @override
   String get markAsPeriodStart => 'Označi kot začetek menstruacije?';
 
   @override

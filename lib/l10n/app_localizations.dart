@@ -284,6 +284,30 @@ abstract class AppLocalizations {
   /// **'Menstruacija se je končala'**
   String get periodEnded;
 
+  /// No description provided for @quickPeriod.
+  ///
+  /// In sl, this message translates to:
+  /// **'Menstruacija'**
+  String get quickPeriod;
+
+  /// No description provided for @quickSymptoms.
+  ///
+  /// In sl, this message translates to:
+  /// **'Simptomi'**
+  String get quickSymptoms;
+
+  /// No description provided for @quickSex.
+  ///
+  /// In sl, this message translates to:
+  /// **'Spolnost'**
+  String get quickSex;
+
+  /// No description provided for @quickMood.
+  ///
+  /// In sl, this message translates to:
+  /// **'Počutje'**
+  String get quickMood;
+
   /// No description provided for @markAsPeriodStart.
   ///
   /// In sl, this message translates to:

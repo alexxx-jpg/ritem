@@ -320,5 +320,12 @@
   "raccoonCozy2": "blanket and tea, that's the plan",
   "raccoonCozy3": "slow is fine too",
   "raccoonCozy4": "one more sip",
-  "raccoonCozyLogged1": "noted"
+  "raccoonCozyLogged1": "noted",
+  "tipsTitle": "My tips",
+  "tipsToday": "Today",
+  "tipSource": "Source: {name} – {title}",
+  "tipCardA11y": "{title}, source {name}",
+  "tipDisclaimer": "General information, not a substitute for medical advice.",
+  "tipSeeDoctor": "If this gets in the way of daily life, talk to a doctor.",
+  "tipLinkFailed": "The link could not be opened."
 }

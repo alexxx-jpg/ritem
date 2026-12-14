@@ -997,4 +997,31 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get raccoonCozyLogged1 => 'zabeleženo';
+
+  @override
+  String get tipsTitle => 'Moji nasveti';
+
+  @override
+  String get tipsToday => 'Danes';
+
+  @override
+  String tipSource(String name, String title) {
+    return 'Vir: $name – $title';
+  }
+
+  @override
+  String tipCardA11y(String name, String title) {
+    return '$title, vir $name';
+  }
+
+  @override
+  String get tipDisclaimer =>
+      'Splošne informacije, ne nadomeščajo nasveta zdravnika.';
+
+  @override
+  String get tipSeeDoctor =>
+      'Če te težave močno ovirajo pri vsakdanu, se posvetuj z zdravnikom.';
+
+  @override
+  String get tipLinkFailed => 'Povezave ni bilo mogoče odpreti.';
 }

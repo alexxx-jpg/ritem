@@ -987,4 +987,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get raccoonCozyLogged1 => 'noted';
+
+  @override
+  String get tipsTitle => 'My tips';
+
+  @override
+  String get tipsToday => 'Today';
+
+  @override
+  String tipSource(String name, String title) {
+    return 'Source: $name – $title';
+  }
+
+  @override
+  String tipCardA11y(String name, String title) {
+    return '$title, source $name';
+  }
+
+  @override
+  String get tipDisclaimer =>
+      'General information, not a substitute for medical advice.';
+
+  @override
+  String get tipSeeDoctor =>
+      'If this gets in the way of daily life, talk to a doctor.';
+
+  @override
+  String get tipLinkFailed => 'The link could not be opened.';
 }

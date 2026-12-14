@@ -1855,6 +1855,48 @@ abstract class AppLocalizations {
   /// In sl, this message translates to:
   /// **'zabeleženo'**
   String get raccoonCozyLogged1;
+
+  /// No description provided for @tipsTitle.
+  ///
+  /// In sl, this message translates to:
+  /// **'Moji nasveti'**
+  String get tipsTitle;
+
+  /// No description provided for @tipsToday.
+  ///
+  /// In sl, this message translates to:
+  /// **'Danes'**
+  String get tipsToday;
+
+  /// No description provided for @tipSource.
+  ///
+  /// In sl, this message translates to:
+  /// **'Vir: {name} – {title}'**
+  String tipSource(String name, String title);
+
+  /// No description provided for @tipCardA11y.
+  ///
+  /// In sl, this message translates to:
+  /// **'{title}, vir {name}'**
+  String tipCardA11y(String name, String title);
+
+  /// No description provided for @tipDisclaimer.
+  ///
+  /// In sl, this message translates to:
+  /// **'Splošne informacije, ne nadomeščajo nasveta zdravnika.'**
+  String get tipDisclaimer;
+
+  /// No description provided for @tipSeeDoctor.
+  ///
+  /// In sl, this message translates to:
+  /// **'Če te težave močno ovirajo pri vsakdanu, se posvetuj z zdravnikom.'**
+  String get tipSeeDoctor;
+
+  /// No description provided for @tipLinkFailed.
+  ///
+  /// In sl, this message translates to:
+  /// **'Povezave ni bilo mogoče odpreti.'**
+  String get tipLinkFailed;
 }
 
 class _AppLocalizationsDelegate

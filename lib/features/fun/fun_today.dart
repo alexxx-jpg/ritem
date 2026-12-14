@@ -13,6 +13,7 @@ import '../../core/prediction/cycle_status.dart';
 import '../../core/theme/colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/date_format.dart';
+import '../tips/tip_cards.dart';
 import '../today/phase_chip.dart';
 import '../today/status_text.dart';
 import '../today/today_providers.dart';
@@ -51,7 +52,7 @@ class TodayActions {
 }
 
 /// Telo zaslona Danes v slogu Fun: scena s tednom in rakunčkom, pod njo
-/// stanje in vrstica okroglih hitrih dejanj.
+/// stanje, vrstica okroglih hitrih dejanj in kartice nasvetov.
 class FunTodayBody extends ConsumerWidget {
   const FunTodayBody({super.key, required this.actions});
 
@@ -103,69 +104,90 @@ class FunTodayBody extends ConsumerWidget {
             ),
             SafeArea(
               top: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      '${formatLongDate(today, localeCode)} · '
-                      '${greetingFor(hour, settings.name, l)}',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 13, color: c.textSecondary),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          '${formatLongDate(today, localeCode)} · '
+                          '${greetingFor(hour, settings.name, l)}',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: c.textSecondary,
+                          ),
+                        ),
+                        if (text.headline.isNotEmpty) ...[
+                          const SizedBox(height: 10),
+                          _FunHeadline(
+                            status: status,
+                            headline: text.headline,
+                            accent: text.accentPart,
+                          ),
+                        ],
+                        if (cycleDay != null) ...[
+                          SizedBox(height: text.headline.isEmpty ? 10 : 4),
+                          Text(
+                            l.cycleDayA11y(cycleDay),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: c.textSecondary,
+                            ),
+                          ),
+                        ],
+                        if (text.chip case final chip?) ...[
+                          const SizedBox(height: 10),
+                          PhaseChip(label: chip),
+                        ],
+                        if (settings.mode == LifeMode.perimenopause &&
+                            since != null) ...[
+                          const SizedBox(height: 6),
+                          Text(
+                            l.daysSinceLastPeriod(since),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: c.textSecondary,
+                            ),
+                          ),
+                        ],
+                        if (ovulation &&
+                            settings.mode == LifeMode.conceiving) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            l.fertileDisclaimer,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(fontSize: 12, color: c.textMuted),
+                          ),
+                        ],
+                        const SizedBox(height: 20),
+                        QuickActions(
+                          actions: actions,
+                          categories: settings.categories,
+                        ),
+                        if (summary.isNotEmpty) ...[
+                          const SizedBox(height: 16),
+                          Text(
+                            summary,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: c.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
-                    if (text.headline.isNotEmpty) ...[
-                      const SizedBox(height: 10),
-                      _FunHeadline(
-                        status: status,
-                        headline: text.headline,
-                        accent: text.accentPart,
-                      ),
-                    ],
-                    if (cycleDay != null) ...[
-                      SizedBox(height: text.headline.isEmpty ? 10 : 4),
-                      Text(
-                        l.cycleDayA11y(cycleDay),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 14, color: c.textSecondary),
-                      ),
-                    ],
-                    if (text.chip case final chip?) ...[
-                      const SizedBox(height: 10),
-                      PhaseChip(label: chip),
-                    ],
-                    if (settings.mode == LifeMode.perimenopause &&
-                        since != null) ...[
-                      const SizedBox(height: 6),
-                      Text(
-                        l.daysSinceLastPeriod(since),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 13, color: c.textSecondary),
-                      ),
-                    ],
-                    if (ovulation && settings.mode == LifeMode.conceiving) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        l.fertileDisclaimer,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 12, color: c.textMuted),
-                      ),
-                    ],
-                    const SizedBox(height: 20),
-                    QuickActions(
-                      actions: actions,
-                      categories: settings.categories,
-                    ),
-                    if (summary.isNotEmpty) ...[
-                      const SizedBox(height: 16),
-                      Text(
-                        summary,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 13, color: c.textSecondary),
-                      ),
-                    ],
-                  ],
-                ),
+                  ),
+                  // Seznam kartic sega do robov zaslona.
+                  const TipCards(),
+                  const SizedBox(height: 24),
+                ],
               ),
             ),
           ],

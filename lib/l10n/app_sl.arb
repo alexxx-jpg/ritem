@@ -428,5 +428,32 @@
   "raccoonCozy2": "odeja in čaj, to je načrt",
   "raccoonCozy3": "počasi je tudi v redu",
   "raccoonCozy4": "še en požirek",
-  "raccoonCozyLogged1": "zabeleženo"
+  "raccoonCozyLogged1": "zabeleženo",
+  "tipsTitle": "Moji nasveti",
+  "tipsToday": "Danes",
+  "tipSource": "Vir: {name} – {title}",
+  "@tipSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "tipCardA11y": "{title}, vir {name}",
+  "@tipCardA11y": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "tipDisclaimer": "Splošne informacije, ne nadomeščajo nasveta zdravnika.",
+  "tipSeeDoctor": "Če te težave močno ovirajo pri vsakdanu, se posvetuj z zdravnikom.",
+  "tipLinkFailed": "Povezave ni bilo mogoče odpreti."
 }

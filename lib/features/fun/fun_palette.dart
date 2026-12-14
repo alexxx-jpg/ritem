@@ -32,4 +32,32 @@ abstract final class FunPalette {
   /// Besedilo na zapolnjeni (današnji) ploščici. Namerno stalno: ploščica
   /// leži na temni sceni v obeh temah.
   static const Color tileInk = Color(0xFF1E1B2E);
+
+  /// Kartice nasvetov na zaslonu Danes; naslov v [tileInk] je na vseh AA.
+  static const Color tipCoral = Color(0xFFF6C9BC);
+  static const Color tipTeal = Color(0xFFBFE6E0);
+  static const Color tipMustard = Color(0xFFF3DC9A);
+  static const Color tipLavender = Color(0xFFD9D1F2);
+
+  /// Temnejši odtenki za ilustracije na karticah (ista zaporedja).
+  static const Color tipCoralInk = Color(0xFFE8907B);
+  static const Color tipTealInk = Color(0xFF2E8F86);
+  static const Color tipMustardInk = Color(0xFFC99A2E);
+  static const Color tipLavenderInk = Color(0xFF6E5FB0);
+
+  /// Barve kartic po `Tip.color` (0..3).
+  static const List<Color> tipCards = [
+    tipCoral,
+    tipTeal,
+    tipMustard,
+    tipLavender,
+  ];
+
+  /// Barve ilustracij po `Tip.color` (0..3).
+  static const List<Color> tipInks = [
+    tipCoralInk,
+    tipTealInk,
+    tipMustardInk,
+    tipLavenderInk,
+  ];
 }

@@ -29,8 +29,9 @@ final dayLogsProvider = StreamProvider.autoDispose
 /// Vrednosti pretoka, ob katerih list ponudi označitev začetka menstruacije.
 const _periodFlows = {'light', 'medium', 'heavy'};
 
-/// Odpre spodnji list za beleženje dneva [day].
-Future<void> showLogSheet(BuildContext context, Day day) {
+/// Odpre spodnji list za beleženje dneva [day]; z [focus] se list odpre
+/// pomaknjen na to kategorijo.
+Future<void> showLogSheet(BuildContext context, Day day, {LogCategory? focus}) {
   final c = Theme.of(context).extension<RitemColors>()!;
   return showModalBottomSheet<void>(
     context: context,
@@ -41,16 +42,19 @@ Future<void> showLogSheet(BuildContext context, Day day) {
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
-    builder: (_) => LogSheet(day: day),
+    builder: (_) => LogSheet(day: day, focus: focus),
   );
 }
 
 /// Vsebina lista: izbrane kategorije v vrstnem redu enuma in opombe na dnu.
 /// Vsak dotik takoj shrani; gumba »Shrani« ni.
 class LogSheet extends ConsumerStatefulWidget {
-  const LogSheet({super.key, required this.day});
+  const LogSheet({super.key, required this.day, this.focus});
 
   final Day day;
+
+  /// Kategorija, do katere se list pomakne ob odprtju (neobvezno).
+  final LogCategory? focus;
 
   @override
   ConsumerState<LogSheet> createState() => _LogSheetState();
@@ -64,6 +68,8 @@ class _LogSheetState extends ConsumerState<LogSheet> {
   late final PeriodRepository _periods;
   late AppLocalizations _l;
   bool _starting = false;
+  final _focusKey = GlobalKey();
+  bool _focused = false;
 
   @override
   void initState() {
@@ -76,6 +82,17 @@ class _LogSheetState extends ConsumerState<LogSheet> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _l = AppLocalizations.of(context)!;
+  }
+
+  /// Ko so vsebine naložene, se enkrat (brez animacije) pomakne na [focus].
+  void _scrollToFocus() {
+    if (_focused || widget.focus == null) return;
+    _focused = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _focusKey.currentContext;
+      if (!mounted || ctx == null) return;
+      Scrollable.ensureVisible(ctx, alignment: 0.1, duration: Duration.zero);
+    });
   }
 
   /// Izvede zapis; napake pokaže kot obvestilo v listu.
@@ -128,6 +145,9 @@ class _LogSheetState extends ConsumerState<LogSheet> {
     final settings = ref.watch(settingsProvider).value;
     final periods = ref.watch(periodsProvider).value;
     final today = ref.watch(todayProvider);
+    if (logs != null && settings != null && periods != null) {
+      _scrollToFocus();
+    }
 
     return DraggableScrollableSheet(
       expand: false,
@@ -163,6 +183,7 @@ class _LogSheetState extends ConsumerState<LogSheet> {
                           const SizedBox(height: 24),
                           if (cat == LogCategory.temperature)
                             TemperatureField(
+                              key: cat == widget.focus ? _focusKey : null,
                               initial: logs[cat]?.firstOrNull,
                               onSave: (v) => _run(
                                 () => _logs.setTemperature(widget.day, v),
@@ -170,6 +191,7 @@ class _LogSheetState extends ConsumerState<LogSheet> {
                             )
                           else
                             CategorySection(
+                              key: cat == widget.focus ? _focusKey : null,
                               category: cat,
                               selected: logs[cat] ?? const [],
                               onToggle: (v) =>

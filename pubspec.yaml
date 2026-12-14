@@ -51,6 +51,7 @@ dependencies:
   local_auth: ^3.0.2
   local_auth_android: ^2.3.2
   local_auth_darwin: ^2.0.5
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
@@ -67,6 +68,7 @@ dev_dependencies:
   integration_test:
     sdk: flutter
   fake_async: ^1.3.3
+  url_launcher_platform_interface: ^2.3.2
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -98,6 +100,8 @@ flutter:
     - assets/raccoon/cozyIdle/
     - assets/raccoon/cozySip/
     - assets/raccoon/cozyWave/
+    # Nasveti (Fun): priložena vsebina, brez omrežja.
+    - assets/tips/
 
   fonts:
     - family: Manrope

@@ -15,7 +15,7 @@ FORBIDDEN='google_fonts|firebase_|sentry|^dio$|analytics|admob|crashlytics|ampli
 #    `http` is special: never a direct dependency, and in the runtime graph only
 #    allowed when every package that requires it is `timezone` (needed by
 #    flutter_local_notifications; the app never calls http).
-echo "[1/3] Forbidden packages (runtime dependency graph)"
+echo "[1/4] Forbidden packages (runtime dependency graph)"
 deps_list=$(flutter pub deps --no-dev --style=list 2>/dev/null)
 runtime_pkgs=$(printf '%s\n' "$deps_list" \
   | sed -n 's/^ *- \([a-z0-9_]*\) .*/\1/p' | sort -u)
@@ -49,7 +49,7 @@ fi
 
 # 2. INTERNET permission in the merged RELEASE manifest.
 #    (debug/profile manifests legitimately have INTERNET for hot reload.)
-echo "[2/3] Merged release manifest"
+echo "[2/4] Merged release manifest"
 if [ "${1:-}" != "--skip-build" ]; then
   flutter build apk --release >/dev/null
 fi
@@ -65,11 +65,30 @@ if grep -l 'android.permission.INTERNET' $manifests; then
 fi
 
 # 3. No URLs in lib/ (only lib/core/links.dart may contain them).
-echo "[3/3] URLs in lib/"
+echo "[3/4] URLs in lib/"
 if [ -d lib ]; then
   if hits=$(grep -rnE 'https?://' lib --include='*.dart' | grep -v '^lib/core/links\.dart:'); then
     echo "FAIL: URL outside lib/core/links.dart:" >&2
     printf '%s\n' "$hits" >&2
+    fail=1
+  fi
+fi
+
+# 4. Tip source URLs (assets/tips/*.json): the only URLs the app ships. Each
+#    must be https on a whitelisted health domain (bare or www.). Checks every
+#    scheme://... occurrence and every "url" field, so neither an http:// link
+#    nor a scheme-less/relative "url" value slips through.
+echo "[4/4] URLs in assets/tips/"
+TIP_URL_OK='^https://(www\.)?(nhs\.uk|nijz\.si|who\.int|acog\.org)/'
+if [ -d assets/tips ]; then
+  tip_urls=$(
+    grep -rhoE '[A-Za-z][A-Za-z0-9+.-]*://[^"[:space:]]*' assets/tips --include='*.json' || true
+    grep -rhoE '"url"[[:space:]]*:[[:space:]]*"[^"]*"' assets/tips --include='*.json' \
+      | sed -E 's/^"url"[[:space:]]*:[[:space:]]*"(.*)"$/\1/' || true
+  )
+  if bad=$(printf '%s\n' "$tip_urls" | grep -vE -e "$TIP_URL_OK" -e '^$'); then
+    echo "FAIL: tip URL not https on nhs.uk, nijz.si, who.int or acog.org:" >&2
+    printf '%s\n' "$bad" | sort -u >&2
     fail=1
   fi
 fi

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "cramps-heat",
+    "title": "Toplota za krče",
+    "tag": "Menstruacija · 1 min branja",
+    "paragraphs": [
+      "Nežna toplota na spodnjem delu trebuha ali na hrbtu lahko marsikomu olajša menstrualne krče.",
+      "Termofor ali grelno blazinico zavij v krpo, da je topla, a nikoli vroča, in si za nekaj časa odpočij."
+    ],
+    "bullets": [
+      "Topla kopel ali prha",
+      "Počasna hoja ali rahlo raztezanje, če ti prija"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Period pain",
+      "url": "https://www.nhs.uk/conditions/period-pain/"
+    },
+    "topics": ["cramps", "back"],
+    "when": ["inPeriod"],
+    "color": 0,
+    "icon": "drop"
+  },
+  {
+    "id": "sleep-routine",
+    "title": "Stalen ritem spanja",
+    "tag": "Vsak dan · 1 min branja",
+    "paragraphs": [
+      "Če greš spat in vstaneš ob približno istem času, se telo lažje ujame v ritem.",
+      "Mirne pol ure pred spanjem, z zatemnjeno lučjo in brez zaslonov, ti lahko pomaga, da lažje zaspiš."
+    ],
+    "bullets": [],
+    "seeDoctor": false,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Sleep problems – Every Mind Matters",
+      "url": "https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/"
+    },
+    "topics": ["sleep", "fatigue"],
+    "when": ["any", "postpartum", "perimenopause"],
+    "color": 3,
+    "icon": "moon"
+  },
+  {
+    "id": "late-gentle",
+    "title": "Ko menstruacija zamuja",
+    "tag": "Zamuda · 1 min branja",
+    "paragraphs": [
+      "Cikel se včasih premakne. Stres, sprememba telesne teže, veliko vadbe ali naporno obdobje lahko menstruacijo zamaknejo.",
+      "Bodi prijazna do sebe, medtem ko čakaš. Če menstruacija večkrat izostane, ti zdravnik lahko pomaga poiskati vzrok."
+    ],
+    "bullets": [],
+    "seeDoctor": true,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Missed or late periods",
+      "url": "https://www.nhs.uk/conditions/stopped-or-missed-periods/"
+    },
+    "topics": ["late", "anxiety"],
+    "when": ["late"],
+    "color": 1,
+    "icon": "leaf"
+  }
+]

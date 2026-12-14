@@ -1,0 +1,68 @@
+[
+  {
+    "id": "cramps-heat",
+    "title": "Warmth for cramps",
+    "tag": "Period · 1 min read",
+    "paragraphs": [
+      "Gentle warmth on your lower tummy or back can make period cramps feel easier for many people.",
+      "Wrap a hot water bottle or heat pad in a cloth so it is warm, never hot, and rest for a while."
+    ],
+    "bullets": [
+      "A warm bath or shower",
+      "Slow walking or light stretching, if it feels good"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Period pain",
+      "url": "https://www.nhs.uk/conditions/period-pain/"
+    },
+    "topics": ["cramps", "back"],
+    "when": ["inPeriod"],
+    "color": 0,
+    "icon": "drop"
+  },
+  {
+    "id": "sleep-routine",
+    "title": "A steady sleep rhythm",
+    "tag": "Any day · 1 min read",
+    "paragraphs": [
+      "Going to bed and getting up at roughly the same times helps your body settle into a rhythm.",
+      "A calm half hour before bed, with dim light and screens away, can make it easier to drift off."
+    ],
+    "bullets": [],
+    "seeDoctor": false,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Sleep problems – Every Mind Matters",
+      "url": "https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/"
+    },
+    "topics": ["sleep", "fatigue"],
+    "when": ["any", "postpartum", "perimenopause"],
+    "color": 3,
+    "icon": "moon"
+  },
+  {
+    "id": "late-gentle",
+    "title": "When your period is late",
+    "tag": "Late · 1 min read",
+    "paragraphs": [
+      "Cycles shift from time to time. Stress, changes in weight, lots of exercise or a busy stretch of life can all move a period later.",
+      "Be kind to yourself while you wait. If periods keep going missing, a doctor can help you find out why."
+    ],
+    "bullets": [],
+    "seeDoctor": true,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Missed or late periods",
+      "url": "https://www.nhs.uk/conditions/stopped-or-missed-periods/"
+    },
+    "topics": ["late", "anxiety"],
+    "when": ["late"],
+    "color": 1,
+    "icon": "leaf"
+  }
+]

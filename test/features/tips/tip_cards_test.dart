@@ -1,6 +1,11 @@
+import 'dart:async';
+
+import 'package:flutter/rendering.dart' show RenderParagraph;
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ritem/core/model/enums.dart';
+import 'package:ritem/core/model/log_category.dart';
 import 'package:ritem/core/model/user_settings.dart';
 import 'package:ritem/core/theme/colors.dart';
 import 'package:ritem/features/fun/fun_palette.dart';
@@ -11,6 +16,7 @@ import 'package:ritem/features/tips/tip.dart';
 import 'package:ritem/features/tips/tip_cards.dart';
 import 'package:ritem/features/tips/tip_sheet.dart';
 import 'package:ritem/features/tips/tips_repository.dart';
+import 'package:ritem/features/today/today_providers.dart';
 import 'package:ritem/l10n/app_localizations.dart';
 import 'package:url_launcher_platform_interface/link.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
@@ -23,12 +29,15 @@ Tip _tip(
   bool seeDoctor = false,
   int color = 0,
   String icon = 'circle',
+  String? title,
+  List<String>? paragraphs,
+  List<String>? bullets,
 }) => Tip(
   id: id,
-  title: 'Naslov $id',
+  title: title ?? 'Naslov $id',
   tag: 'Vsak dan · 1 min branja',
-  paragraphs: ['Prvi odstavek $id.', 'Drugi odstavek $id.'],
-  bullets: ['Alineja ena $id', 'Alineja dve $id'],
+  paragraphs: paragraphs ?? ['Prvi odstavek $id.', 'Drugi odstavek $id.'],
+  bullets: bullets ?? ['Alineja ena $id', 'Alineja dve $id'],
   seeDoctor: seeDoctor,
   calm: true,
   source: TipSource(
@@ -55,9 +64,10 @@ final _two = [
   _tip('plain', color: 1, icon: 'cup'),
 ];
 
-UserSettings _settings(VisualStyle style) => UserSettings(
+UserSettings _settings(VisualStyle style, ThemePref theme) => UserSettings(
   onboardingDone: true,
   style: style,
+  theme: theme,
   fertileDisclaimerSeen: true,
 );
 
@@ -65,14 +75,17 @@ Future<TestHarness> _pump(
   WidgetTester t, {
   List<Tip>? tips,
   VisualStyle style = VisualStyle.fun,
+  ThemePref theme = ThemePref.dark,
+  List<Override> extra = const [],
 }) {
   reduceMotion(t);
   return pumpTestApp(
     t,
-    settings: _settings(style),
+    settings: _settings(style, theme),
     overrides: (_) => [
       raccoonFramesProvider.overrideWithValue(FakeRaccoonFrames()),
       tipsProvider.overrideWith((ref, lang) async => tips ?? _five),
+      ...extra,
     ],
   );
 }
@@ -231,11 +244,18 @@ void main() {
     await t.tap(find.text('Vir: NHS – Vir doc'));
     await settle(t);
     expect(find.text('Povezave ni bilo mogoče odpreti.'), findsOneWidget);
+    // Na listu (lasten ScaffoldMessenger), ne skrito pod njim.
     expect(
-      find.text('Povezave ni bilo mogoče odpreti.').hitTestable(),
+      find.descendant(
+        of: find.byType(TipSheet),
+        matching: find.text('Povezave ni bilo mogoče odpreti.'),
+      ),
       findsOneWidget,
-      reason: 'visible above the sheet',
     );
+    final sheetRect = t.getRect(find.byType(TipSheet));
+    final barRect = t.getRect(find.byType(SnackBar));
+    expect(sheetRect.contains(barRect.topLeft), isTrue);
+    expect(sheetRect.bottom, greaterThanOrEqualTo(barRect.bottom - 0.01));
 
     launcher
       ..result = true
@@ -268,11 +288,45 @@ void main() {
     t.platformDispatcher.textScaleFactorTestValue = 2.0;
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
     final launcher = _fakeLauncher()..result = false;
-    await _pump(t, tips: _two);
+    const long = 'Spanje pred menstruacijo';
+    await _pump(
+      t,
+      tips: [
+        _tip('doc', seeDoctor: true, title: long),
+        _tip('plain', color: 1),
+      ],
+    );
     expect(t.takeException(), isNull);
     await t.scrollUntilVisible(_card('doc'), 100, scrollable: _scrollable);
     expect(t.takeException(), isNull);
     expect(t.getSize(_card('doc')).height, greaterThan(150));
+    // Naslov se ne prelomi sredi besede: postavi se vsaj v širino
+    // najdaljše besede in se po potrebi pomanjša v kartico.
+    final title = find.descendant(of: _card('doc'), matching: find.text(long));
+    final paragraph = t.renderObject<RenderParagraph>(title);
+    var widest = 0.0;
+    for (final word in long.split(' ')) {
+      final painter = TextPainter(
+        text: TextSpan(text: word, style: paragraph.text.style),
+        textScaler: paragraph.textScaler,
+        textDirection: TextDirection.ltr,
+        maxLines: 1,
+      )..layout();
+      if (painter.width > widest) widest = painter.width;
+      painter.dispose();
+    }
+    expect(
+      widest,
+      greaterThan(118),
+      reason: 'test needs a word wider than the card',
+    );
+    expect(paragraph.size.width, greaterThanOrEqualTo(widest - 0.01));
+    expect(paragraph.didExceedMaxLines, isFalse);
+    final card = t.getRect(_card('doc'));
+    final drawn = t.getRect(title);
+    expect(drawn.left, greaterThanOrEqualTo(card.left));
+    expect(drawn.right, lessThanOrEqualTo(card.right + 0.01));
+    expect(drawn.bottom, lessThanOrEqualTo(card.bottom + 0.01));
     await t.tap(_card('doc'));
     await settle(t);
     expect(t.takeException(), isNull);
@@ -291,6 +345,87 @@ void main() {
     await settle(t);
     expect(launcher.calls, hasLength(1));
     expect(t.takeException(), isNull);
+  });
+
+  testWidgets('disclaimer and source link are AA on the sheet, both themes', (
+    t,
+  ) async {
+    for (final (pref, c) in [
+      (ThemePref.light, RitemColors.light),
+      (ThemePref.dark, RitemColors.dark),
+    ]) {
+      await _pump(t, tips: _two, theme: pref);
+      await _openSheet(t, 'doc');
+      final disclaimer = t.widget<Text>(
+        find.text('Splošne informacije, ne nadomeščajo nasveta zdravnika.'),
+      );
+      expect(disclaimer.style!.color, c.textSecondary, reason: '$pref');
+      expect(
+        contrastRatio(disclaimer.style!.color!, c.surface),
+        greaterThanOrEqualTo(4.5),
+        reason: '$pref disclaimer',
+      );
+      final button = t.widget<TextButton>(
+        find.descendant(
+          of: find.byType(TipSheet),
+          matching: find.byType(TextButton),
+        ),
+      );
+      final fg = button.style!.foregroundColor!.resolve(const {})!;
+      expect(
+        contrastRatio(fg, c.surface),
+        greaterThanOrEqualTo(4.5),
+        reason: '$pref source',
+      );
+      await t.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
+  testWidgets('sheet fits short content, caps long at 0.85 of the height', (
+    t,
+  ) async {
+    await _pump(
+      t,
+      tips: [
+        _tip('short', paragraphs: ['Kratko.'], bullets: const []),
+        _tip(
+          'long',
+          color: 1,
+          paragraphs: [
+            for (var i = 0; i < 30; i++) 'Dolg odstavek številka $i.',
+          ],
+        ),
+      ],
+    );
+    final screenH = t.view.physicalSize.height / t.view.devicePixelRatio;
+    await _openSheet(t, 'short');
+    final short = t.getSize(find.byType(TipSheet)).height;
+    await t.tapAt(const Offset(20, 20));
+    await settle(t);
+    await _openSheet(t, 'long');
+    final long = t.getSize(find.byType(TipSheet)).height;
+    expect(long, lessThanOrEqualTo(0.85 * screenH + 0.01));
+    expect(
+      long,
+      greaterThan(0.85 * screenH - 60),
+      reason: 'long fills the cap',
+    );
+    expect(short, lessThan(long - 100), reason: 'short sizes to content');
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('no cards until today\'s logs are known', (t) async {
+    final never = StreamController<Map<LogCategory, List<String>>>();
+    addTearDown(never.close);
+    await _pump(
+      t,
+      extra: [todayLogsProvider.overrideWith((ref) => never.stream)],
+    );
+    expect(find.byType(QuickActions), findsOneWidget);
+    expect(find.byKey(const Key('tip-cards')), findsNothing);
+    never.add(const {});
+    await settle(t);
+    expect(find.byKey(const Key('tip-cards')), findsOneWidget);
   });
 
   test('card title ink is AA on every card colour', () {
@@ -333,5 +468,7 @@ void main() {
     );
     expect(sl.tipLinkFailed, 'Povezave ni bilo mogoče odpreti.');
     expect(en.tipLinkFailed, 'The link could not be opened.');
+    expect(sl.tipCardA11y('NHS', 'Toplota'), 'Toplota, vir NHS');
+    expect(en.tipCardA11y('NHS', 'Heat'), 'Heat, source NHS');
   });
 }

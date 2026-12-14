@@ -30,15 +30,25 @@ class TipSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height * 0.85;
-    // Lasten ScaffoldMessenger: obvestilo o napaki se pokaže na listu in
-    // ne pod njim.
-    return SizedBox(
-      height: height,
+    final maxHeight = MediaQuery.sizeOf(context).height * 0.85;
+    // List je visok kot vsebina (največ 85 % zaslona). Lasten
+    // ScaffoldMessenger s prozornim Scaffoldom čez vsebino: obvestilo o
+    // napaki se pokaže na listu in ne pod njim. Scaffold ne lovi dotikov.
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: maxHeight),
       child: ScaffoldMessenger(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          body: _TipArticle(tip: tip),
+        child: Stack(
+          children: [
+            _TipArticle(tip: tip),
+            const Positioned.fill(
+              child: IgnorePointer(
+                child: Scaffold(
+                  backgroundColor: Colors.transparent,
+                  body: SizedBox.shrink(),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -62,7 +72,8 @@ class _TipArticle extends StatelessWidget {
     } catch (e) {
       if (kDebugMode) debugPrint('launchUrl(${tip.source.url}) failed: $e');
     }
-    if (!ok) messenger.showSnackBar(SnackBar(content: Text(failed)));
+    if (ok || !messenger.mounted) return;
+    messenger.showSnackBar(SnackBar(content: Text(failed)));
   }
 
   @override
@@ -159,7 +170,7 @@ class _TipArticle extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             l.tipDisclaimer,
-            style: TextStyle(fontSize: 12, color: c.textMuted),
+            style: TextStyle(fontSize: 12, color: c.textSecondary),
           ),
         ],
       ),

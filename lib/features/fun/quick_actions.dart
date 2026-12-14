@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/model/log_category.dart';
 import '../../core/theme/colors.dart';
+import '../../core/widgets/fitted_label.dart';
 import '../../l10n/app_localizations.dart';
 import 'fun_palette.dart';
 import 'fun_today.dart';
@@ -135,8 +136,9 @@ class _QuickButton extends StatelessWidget {
                       child: Icon(icon, size: 28, color: FunPalette.tileInk),
                     ),
                     const SizedBox(height: 7),
-                    _FittedLabel(
+                    FittedLabel(
                       label: label,
+                      maxLines: 2,
                       style: TextStyle(fontSize: 12.5, color: c.text),
                     ),
                   ],
@@ -146,57 +148,6 @@ class _QuickButton extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Oznaka v največ dveh vrsticah, ki se pri veliki pisavi pomanjša v širino
-/// stolpca, namesto da bi bila odrezana ali prelomljena sredi besede.
-class _FittedLabel extends StatelessWidget {
-  const _FittedLabel({required this.label, required this.style});
-
-  final String label;
-  final TextStyle style;
-
-  @override
-  Widget build(BuildContext context) {
-    final scaler = MediaQuery.textScalerOf(context);
-    final direction = Directionality.of(context);
-    final effective = DefaultTextStyle.of(context).style.merge(style);
-    return LayoutBuilder(
-      builder: (context, box) {
-        // Besedilo se postavi vsaj v širino najdaljše besede, nato ga
-        // FittedBox pomanjša v stolpec.
-        var widest = 0.0;
-        for (final word in label.split(' ')) {
-          final painter = TextPainter(
-            text: TextSpan(text: word, style: effective),
-            textScaler: scaler,
-            textDirection: direction,
-            maxLines: 1,
-          )..layout();
-          if (painter.width > widest) widest = painter.width;
-          painter.dispose();
-        }
-        final width = box.maxWidth > widest
-            ? box.maxWidth
-            : widest.ceilToDouble();
-        return SizedBox(
-          width: box.maxWidth,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: SizedBox(
-              width: width,
-              child: Text(
-                label,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                style: style,
-              ),
-            ),
-          ),
-        );
-      },
     );
   }
 }

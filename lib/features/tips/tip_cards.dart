@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/clock.dart';
 import '../../core/db/providers.dart';
 import '../../core/theme/colors.dart';
+import '../../core/widgets/fitted_label.dart';
 import '../../l10n/app_localizations.dart';
 import '../fun/fun_palette.dart';
 import '../today/today_providers.dart';
@@ -29,9 +30,10 @@ class TipCards extends ConsumerWidget {
     final all = ref.watch(tipsProvider(lang)).value;
     final status = ref.watch(cycleStatusProvider).value;
     final settings = ref.watch(settingsProvider).value;
-    final logs = ref.watch(todayLogsProvider).value ?? const {};
+    final logs = ref.watch(todayLogsProvider).value;
     final today = ref.watch(todayProvider);
-    if (all == null || status == null || settings == null) {
+    // Brez utripanja: nič, dokler niso znani vsi vhodi (tudi današnji vnosi).
+    if (all == null || status == null || settings == null || logs == null) {
       return const SizedBox.shrink();
     }
     final tips = pickTips(
@@ -140,9 +142,10 @@ class _TipCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Expanded(
-                        child: Text(
-                          tip.title,
-                          overflow: TextOverflow.clip,
+                        child: FittedLabel(
+                          label: tip.title,
+                          textAlign: TextAlign.start,
+                          alignment: AlignmentDirectional.topStart,
                           style: const TextStyle(
                             fontSize: 14,
                             height: 1.2,

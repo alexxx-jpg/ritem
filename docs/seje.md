@@ -13,6 +13,7 @@ dejanske kode, ne predvidevanj. Ob koncu vsake seje: commit, push in posodobi ta
 | 2 | Koledar + Vpogledi — napiši načrt, izvedi | Mac | ✅ končano 10. 12. 2026 (veja `plan-02` iz `plan-01`, ni še združena v `main`) |
 | 3 | Nastavitve, opomniki, zaklep — napiši načrt, izvedi | Mac | ✅ končano 13. 12. 2026 (veja `plan-03` iz `plan-02`, ni še združena v `main`) |
 | Z | Zabavni slog z rakunčkom (izbirno) — zasnova, načrt, izvedi | Mac | ✅ končano 14. 12. 2026 (veja `plan-0Z` iz `plan-03`, ni še združena v `main`) |
+| N | Gumbi in »Moji nasveti« (Zabaven) — zasnova, načrt, izvedi | Mac | ✅ končano 14. 12. 2026 (veja `plan-0N` iz `plan-0Z`, ni še združena v `main`) |
 | 4 | Izvoz/uvoz, PDF, izbris podatkov — napiši načrt, izvedi | **Mac** | ⏳ naslednja |
 | 5 | Plus + priprava objave — napiši načrt, izvedi | Mac | čaka na 4 in P |
 | P | Pravna besedila in besedila za trgovine | oblak ali Mac | kadarkoli, vzporedno |
@@ -226,6 +227,32 @@ zahteve Apple/Google preveri na spletu. Posodobi docs/seje.md, commit in push.
 - V Nastavitvah imata možnosti podnaslova »Miren videz« / »Z rakunčkom«.
 - Zabavni Danes nastavi svetle ikone statusne vrstice (temna scena).
 
+### Stanje po seji N (14. 12. 2026)
+
+- Zasnova: `docs/superpowers/specs/2026-12-14-ritem-nasveti-design.md`. Načrt:
+  `docs/superpowers/plans/2026-12-14-ritem-0N-nasveti.md` (6 nalog + končni popravki). Veja `plan-0N`
+  (iz `plan-0Z`). **Nobena veja še ni v `main`.**
+- `flutter test`: 495/495 zelenih. `flutter analyze`: brez opozoril. `check_privacy.sh` (z gradnjo): OK.
+- Na emulatorju preverjeno: okrogli gumbi, kartice nasvetov, članek, povezava odpre Chrome.
+- Vsebina: 31 nasvetov (sl, en) v `assets/tips/`, viri in datum preverjanja v `docs/tips-sources.md`
+  (NHS, NIJZ, WHO; ACOG ni dostopen za samodejno branje, zato ni uporabljen).
+
+### Kje se koda razlikuje od načrta N
+
+- `url_launcher` (nova odvisnost) odpre samo zunanji brskalnik; v manifestu `<queries>` za https, brez
+  INTERNET. `check_privacy.sh` ima korak [4/4]: URL-ji v `assets/tips/` samo https na nhs.uk, nijz.si,
+  who.int, acog.org. Aplikacija pred odprtjem še enkrat preveri domeno (`isAllowedTipUrl`).
+- Gumb menstruacije: »Začetek menstruacije« / »Konec menstruacije« (en »Start period« / »End period«);
+  bralnik prebere isto. »Spolnost« in »Počutje« sta vidna le, če je kategorija vklopljena; odpreta list
+  pomaknjen na kategorijo (`showLogSheet(focus:)`).
+- Velika pisava: nad 1,3× so gumbi v mreži 2 × 2, kartice se razširijo do 200 px. Skupni `FittedLabel`
+  (`lib/core/widgets/fitted_label.dart`) prepreči lom sredi besede.
+- Pravilo mirnega dne je eno: `isCalmState` v `scene_rules.dart` (rakunček in nasveti).
+- Mirni nasveti (razpoloženje, tesnoba, po porodu) imajo stavek o takojšnji pomoči, brez telefonskih
+  številk (aplikacija je brez omrežja in za več držav). Nasvet o rednem spanju se po porodu ne kaže.
+- Opomba »Splošne informacije, ne nadomeščajo nasveta zdravnika.« v `textSecondary` (AA kontrast).
+- Angleški nasveti imajo lahko drug vir kot slovenski (isti `id`).
+
 ### Odprto za naslednje načrte
 
 - Iz seje 3: opomniki se ne osvežijo ob spremembi časovnega pasu ali sistemskega jezika (dokler se ne
@@ -237,6 +264,9 @@ zahteve Apple/Google preveri na spletu. Posodobi docs/seje.md, commit in push.
   kapuco, kapa ne meče sence na obraz. Manjše: redka dvojna predvajanja giba ob zagonu, predpomnjenje se
   ne ponovi po izklopu »zmanjšaj gibanje«, pri svetli temi in odmaknjeni sceni ostanejo ikone statusne
   vrstice svetle, okno v sobi preveri na napravi.
+- Iz seje N: nasveti tudi v slogu Klasičen; teme plodnosti/kontracepcije/spolnosti (zahtevajo posebno
+  skrbnost za 13+); nasvet o gibanju za najstnice (vir WHO ga ne navaja jasno); nočno potenje po porodu
+  (vir NHS ga ne omenja). Vsebino nasvetov enkrat letno preveri (povezave, datum v `docs/tips-sources.md`).
 - Načrt 4: `LockController.runUnguarded` okoli menija za deljenje in izbirnika datotek; ID 4 za
   mesečni opomnik za izvoz (`planReminders`); razdelek »Podatki« v Nastavitvah za izvoz/uvoz/izbris.
 

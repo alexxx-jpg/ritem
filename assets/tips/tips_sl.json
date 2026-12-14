@@ -4,7 +4,7 @@
     "title": "Toplota za krče",
     "tag": "Menstruacija · 1 min branja",
     "paragraphs": [
-      "Nežna toplota na spodnjem delu trebuha ali na hrbtu lahko marsikomu olajša menstrualne krče.",
+      "Nežna toplota na spodnjem delu trebuha ali na hrbtu lahko marsikateri olajša menstrualne krče.",
       "Termofor ali grelno blazinico zavij v krpo, da je topla, a nikoli vroča, in si za nekaj časa odpočij."
     ],
     "bullets": [
@@ -33,8 +33,8 @@
     "title": "Nežno gibanje ob krčih",
     "tag": "Menstruacija · 1 min branja",
     "paragraphs": [
-      "Ko te zvijajo krči, se ti morda ne da premikati. Lahkotno gibanje, kot so sprehod, plavanje ali joga, pa marsikomu prinese nekaj olajšanja.",
-      "Pomaga lahko tudi nežna masaža trebuha in križa. Proti bolečini lahko vzameš zdravilo brez recepta, na primer paracetamol ali ibuprofen, po navodilih na škatlici.",
+      "Ko te zvijajo krči, se ti morda ne da premikati. Lahkotno gibanje, kot so sprehod, plavanje ali joga, pa marsikateri prinese nekaj olajšanja.",
+      "Pomaga lahko tudi nežna masaža trebuha in križa. Proti bolečini lahko vzameš zdravilo brez recepta, na primer paracetamol ali ibuprofen, po navodilih na škatlici. Če nisi prepričana, kaj ti ustreza, vprašaj v lekarni.",
       "Če je bolečina hujša kot običajno ali te ovira pri vsakdanjih opravilih, se posvetuj z zdravnikom."
     ],
     "bullets": [
@@ -63,11 +63,11 @@
   {
     "id": "headache-water",
     "title": "Ko te boli glava",
-    "tag": "Pred menstruacijo · 1 min branja",
+    "tag": "Telo · 1 min branja",
     "paragraphs": [
-      "Glavobol se pri marsikom pojavi okoli menstruacije ali v perimenopavzi, ko se spreminjajo hormoni.",
-      "Pij dovolj vode, ne izpuščaj obrokov in si privošči odmor od zaslona. Ker stres glavobol lahko poslabša, ti morda pomaga nekaj minut sprostitve.",
-      "Če se glavoboli pogosto vračajo ali se slabšajo, se posvetuj z zdravnikom."
+      "Glavobol se pri marsikateri pojavi okoli menstruacije ali v perimenopavzi, ko se spreminjajo hormoni.",
+      "Pij dovolj vode, ne izpuščaj obrokov in si privošči odmor od zaslona. Ker lahko stres glavobol poslabša, ti morda pomaga nekaj minut sprostitve.",
+      "Če se glavoboli pogosto vračajo ali se slabšajo, se posvetuj z zdravnikom. Če se glavobol pojavi nenadoma in je zelo močan, takoj poišči pomoč."
     ],
     "bullets": [
       "Kozarec vode",
@@ -96,7 +96,7 @@
   {
     "id": "back-gentle",
     "title": "Ko boli spodnji del hrbta",
-    "tag": "Menstruacija · 1 min branja",
+    "tag": "Okoli menstruacije · 1 min branja",
     "paragraphs": [
       "Pri bolečem hrbtu je navadno bolje, da ostaneš zmerno dejavna, kot da cel dan ležiš.",
       "Topel obkladek, zavit v krpo, lahko sprosti napete mišice. Prijajo lahko sprehod, plavanje ali nežno raztezanje. Če se bolečina okrepi, prenehaj.",
@@ -130,7 +130,7 @@
     "tag": "Pred menstruacijo · 1 min branja",
     "paragraphs": [
       "Marsikatera opazi, da so dojke v dneh pred menstruacijo bolj občutljive, težke ali boleče. Običajno se umirijo, ko se menstruacija konča.",
-      "Udoben modrček, ki se dobro prilega, podnevi in mehak modrček ponoči ti lahko olajšata dneve. Pomaga lahko tudi zdravilo proti bolečinam brez recepta.",
+      "Podnevi ti lahko pomaga udoben modrček, ki se dobro prilega, ponoči pa mehak modrček. Pomaga lahko tudi zdravilo proti bolečinam brez recepta.",
       "Če opaziš bulico, spremembo na koži ali bradavici ali novo bolečino, ki ne mine, se posvetuj z zdravnikom."
     ],
     "bullets": [],
@@ -154,7 +154,7 @@
   {
     "id": "fatigue-iron",
     "title": "Utrujenost in železo",
-    "tag": "Menstruacija · 2 min branja",
+    "tag": "Energija · 2 min branja",
     "paragraphs": [
       "Pri močnih menstruacijah telo izgubi več železa. Pomanjkanje železa se lahko kaže kot utrujenost, malo energije, bledica ali zadihanost.",
       "Železo najdeš v temno zeleni listnati zelenjavi, stročnicah, mesu, suhem sadju ter obogatenih kosmičih in kruhu. Čaja in kave je bolje piti manj, ker lahko ovirata vsrkavanje železa.",
@@ -190,7 +190,8 @@
     "tag": "Vsak dan · 1 min branja",
     "paragraphs": [
       "Če greš spat in vstaneš ob približno istem času, se telo lažje ujame v ritem.",
-      "Mirne pol ure pred spanjem, z zatemnjeno lučjo in brez zaslonov, ti lahko pomaga, da lažje zaspiš."
+      "Pol ure miru pred spanjem, z zatemnjeno lučjo in brez zaslonov, ti lahko pomaga, da lažje zaspiš.",
+      "Če so tvoje noči zdaj prekinjene, šteje vsak počitek."
     ],
     "bullets": [],
     "seeDoctor": false,
@@ -206,7 +207,6 @@
     ],
     "when": [
       "any",
-      "postpartum",
       "perimenopause"
     ],
     "color": 2,
@@ -226,7 +226,7 @@
       "Tiha, temna in udobna spalnica"
     ],
     "seeDoctor": false,
-    "calm": true,
+    "calm": false,
     "source": {
       "name": "NIJZ",
       "title": "Spanje je nujno za naše dobro telesno in duševno delovanje",
@@ -248,7 +248,7 @@
     "tag": "Gibanje · 1 min branja",
     "paragraphs": [
       "Ni ti treba v telovadnico, da bi telesu naredila nekaj dobrega. Šteje vsak gib, od hoje v šolo ali službo do plesa v sobi.",
-      "Za odrasle velja priporočilo vsaj 150 minut zmerne dejavnosti na teden, na primer pol ure živahne hoje pet dni v tednu. Če se zdaj giblješ manj, začni z malim."
+      "Za odrasle velja priporočilo vsaj 150 minut zmerne dejavnosti na teden, na primer pol ure živahne hoje pet dni v tednu. Če se zdaj giblješ manj, začni postopoma."
     ],
     "bullets": [
       "Stopnice namesto dvigala",
@@ -336,12 +336,12 @@
   },
   {
     "id": "bloating-ease",
-    "title": "Ko se počutiš napihnjeno",
-    "tag": "Pred menstruacijo · 1 min branja",
+    "title": "Ko se počutiš napihnjena",
+    "tag": "Okoli menstruacije · 1 min branja",
     "paragraphs": [
       "Nekatere se v dneh okoli menstruacije počutijo napihnjene. Pogosto pomagajo majhne spremembe pri hranjenju.",
-      "Jej manjše obroke večkrat na dan, žveči počasi in z zaprtimi usti ter pij dovolj vode. Gibanje pomaga tudi takrat, ko se že počutiš napihnjeno.",
-      "Če se napihnjenost pogosto vrača ali ne mine kljub spremembam, se posvetuj z zdravnikom."
+      "Jej manjše obroke večkrat na dan, žveči počasi in z zaprtimi usti ter pij dovolj vode. Gibanje pomaga tudi takrat, ko se že počutiš napihnjena.",
+      "Če se napihnjenast pogosto vrača ali ne mine kljub spremembam, se posvetuj z zdravnikom."
     ],
     "bullets": [
       "Manj gaziranih pijač",
@@ -372,7 +372,7 @@
     "title": "Zapiski pred menstruacijo",
     "tag": "Pred menstruacijo · 1 min branja",
     "paragraphs": [
-      "PMS so znaki, ki se lahko pojavijo v tednih pred menstruacijo, na primer razdražljivost, utrujenost, napihnjenost ali glavobol. Od meseca do meseca so lahko različni.",
+      "PMS (predmenstrualni sindrom) zajema znake, ki se lahko pojavijo v tednih pred menstruacijo, na primer razdražljivost, utrujenost, napihnjenost ali glavobol. Od meseca do meseca so lahko različni.",
       "Če vsaj dva cikla beležiš, kako se počutiš, lažje opaziš vzorec. Zapiski ti pomagajo tudi pri pogovoru z zdravnikom, če te znaki ovirajo v vsakdanu."
     ],
     "bullets": [
@@ -435,8 +435,8 @@
     "tag": "Dobro počutje · 1 min branja",
     "paragraphs": [
       "Vsakdo ima kdaj slabše dni in s tem nisi sama. Pogovor z nekom, ki mu zaupaš, lahko olajša breme.",
-      "Pomagajo lahko majhni koraki: kratek sprehod, reden obrok ali nekaj minut, ko si pozorna na ta trenutek. Moč usmeri v to, na kar lahko vplivaš.",
-      "Če slabo razpoloženje traja več kot dva tedna ali težko zmoreš vsakdan, se posvetuj z zdravnikom."
+      "Pomagajo lahko majhni koraki: kratek sprehod, reden obrok ali nekaj minut, ko se posvetiš sedanjemu trenutku. Moč usmeri v to, na kar lahko vplivaš.",
+      "Če slabo razpoloženje traja več kot dva tedna ali težko zmoreš vsakdan, se posvetuj z zdravnikom. Če kdaj pomisliš, da bi si kaj naredila, to povej nekomu, ki mu zaupaš, in takoj poišči pomoč."
     ],
     "bullets": [],
     "seeDoctor": true,
@@ -463,14 +463,15 @@
     "title": "Pet korakov za dobro počutje",
     "tag": "Dobro počutje · 1 min branja",
     "paragraphs": [
-      "Za dobro duševno počutje ni treba nič velikega. Že drobne navade lahko prinesejo občutek povezanosti in smisla."
+      "Za dobro duševno počutje ni treba nič velikega. Že drobne navade lahko prinesejo občutek povezanosti in smisla.",
+      "Če kdaj pomisliš, da bi si kaj naredila, to povej nekomu, ki mu zaupaš, in takoj poišči pomoč."
     ],
     "bullets": [
       "Poveži se z ljudmi, ki so ti blizu",
       "Gibaj se na način, ki te veseli",
       "Nauči se česa novega, na primer recepta",
-      "Naredi komu drobno prijaznost",
-      "Bodi pozorna na ta trenutek"
+      "Komu polepšaj dan z drobno pozornostjo",
+      "Bodi pozorna na sedanji trenutek"
     ],
     "seeDoctor": false,
     "calm": true,
@@ -495,9 +496,9 @@
     "title": "Ko te preplavi tesnoba",
     "tag": "Dobro počutje · 1 min branja",
     "paragraphs": [
-      "Tesnoba je pogost občutek. Ko misli začnejo dirkati, lahko pozornost nežno preusmeriš na dih in na to, kar je okoli tebe.",
-      "Nekaterim pomaga, da si vsak dan določijo kratek čas za skrbi in jih do takrat odložijo. Lahko se tudi vprašaš, kaj bi v enaki situaciji svetovala prijateljici.",
-      "Če tesnoba vpliva na tvoj vsakdan, se pogovori z zdravnikom."
+      "Tesnoba je pogost občutek. Ko se misli zapodijo, lahko pozornost nežno preusmeriš na dih in na to, kar je okoli tebe.",
+      "Nekaterim pomaga, da si vsak dan določijo kratek čas za skrbi in jih do takrat odložijo. Lahko se tudi vprašaš, kaj bi v enakem položaju svetovala prijateljici.",
+      "Če tesnoba vpliva na tvoj vsakdan, se pogovori z zdravnikom. Če kdaj pomisliš, da bi si kaj naredila, to povej nekomu, ki mu zaupaš, in takoj poišči pomoč."
     ],
     "bullets": [
       "Nekaj počasnih vdihov in izdihov",
@@ -526,7 +527,7 @@
   {
     "id": "skin-gentle",
     "title": "Nežno do kože",
-    "tag": "Pred menstruacijo · 1 min branja",
+    "tag": "Okoli menstruacije · 1 min branja",
     "paragraphs": [
       "Hormonske spremembe, tudi tiste okoli menstruacije, lahko prinesejo mozolje. To je zelo pogosto.",
       "Kožo dvakrat na dan umij z blagim čistilom in zvečer odstrani ličila. Izbiraj izdelke, ki ne mašijo por.",
@@ -557,10 +558,10 @@
   {
     "id": "discharge-normal",
     "title": "Izcedek je običajen",
-    "tag": "Vsak dan · 1 min branja",
+    "tag": "Med menstruacijama · 1 min branja",
     "paragraphs": [
-      "Izcedek pomaga, da nožnica ostane čista in vlažna. Običajno je prozoren ali bel, gost in lepljiv ali spolzek, ter skoraj brez vonja.",
-      "Količina in videz se med ciklom spreminjata. Med dvema menstruacijama je izcedek pogosto bolj prozoren in spolzek.",
+      "Z izcedkom telo skrbi, da nožnica ostane zdrava. Običajno je prozoren ali bel, gost in lepljiv ali spolzek ter skoraj brez vonja.",
+      "Količina in videz se med ciklom spreminjata. Med dvema menstruacijama je izcedek pogosto bolj prozoren in vodén.",
       "Zunanji predel nežno umij s toplo vodo in blagim milom brez dišav. Če opaziš spremembo barve, vonja ali gostote, srbenje ali bolečino, se posvetuj z zdravnikom."
     ],
     "bullets": [
@@ -614,12 +615,12 @@
   },
   {
     "id": "tampon-safety",
-    "title": "Tampon in skodelica varno",
+    "title": "Varno s tamponom in skodelico",
     "tag": "Menstruacija · 1 min branja",
     "paragraphs": [
       "Če uporabljaš tampone ali menstrualno skodelico, si pred vstavljanjem in odstranjevanjem umij roke ter upoštevaj navodila proizvajalca.",
       "Tampona ali skodelice ne puščaj notri dlje, kot je potrebno ali priporočeno.",
-      "Če se med uporabo nenadoma počutiš zelo slabo, na primer z visoko vročino, bruhanjem ali omotico, ju odstrani in takoj poišči zdravniško pomoč."
+      "Če se med uporabo nenadoma počutiš zelo slabo, na primer z visoko vročino, bruhanjem ali omotico, pripomoček odstrani in takoj poišči zdravniško pomoč."
     ],
     "bullets": [],
     "seeDoctor": true,
@@ -733,7 +734,7 @@
     "paragraphs": [
       "V prvih dneh po porodu se marsikatera počuti potrto, tesnobno ali razdražljivo. To je zelo pogosto in običajno mine v dveh tednih.",
       "Pogovori se z nekom, ki mu zaupaš, in prosi za pomoč pri nakupih, gospodinjstvu ali skrbi za dojenčka. Počivaj, kolikor lahko, in si vzemi trenutek za nekaj, kar te veseli.",
-      "Če slabo počutje traja dlje, se poslabša ali težko zmoreš, se obrni na osebnega zdravnika ali patronažno sestro."
+      "Če slabo počutje traja dlje, se poslabša ali težko zmoreš, se obrni na osebnega zdravnika ali patronažno sestro. Če imaš strašljive misli ali pomisliš, da bi poškodovala sebe ali dojenčka, takoj poišči pomoč."
     ],
     "bullets": [
       "Kratek vsakodnevni sprehod",
@@ -763,7 +764,7 @@
     "tag": "Po porodu · 1 min branja",
     "paragraphs": [
       "Neprespane noči so po porodu povsem običajne. Sčasoma se umirijo, ko dojenček začne spati dlje.",
-      "Ko dojenček zaspi, se raje uleži, kot da bi pospravljala. Prosi bližnje, da za nekaj časa pazijo nanj, in če lahko, si nočne obveznosti razdelita.",
+      "Ko dojenček zaspi, se raje uleži, kot da bi pospravljala. Prosi bližnje, da za nekaj časa pazijo nanj, in če lahko, si z nekom razdeli nočno vstajanje.",
       "Če ne moreš zaspati niti, ko dojenček spi, ali si ves čas izčrpana in brez volje, se posvetuj z osebnim zdravnikom ali patronažno sestro."
     ],
     "bullets": [
@@ -819,7 +820,7 @@
     "tag": "Zamuda · 1 min branja",
     "paragraphs": [
       "Neredni cikli so pogosti, zlasti v prvih letih po prvi menstruaciji in v letih pred menopavzo. Čas, trajanje in količina krvavitve se lahko od meseca do meseca razlikujejo.",
-      "Kar si zabeležila, ti lahko pomaga pri pogovoru z zdravnikom. Če te zamuda skrbi, se posvetuj z njim."
+      "Kar si zabeležila, ti lahko pomaga pri pogovoru z zdravnikom. Če te zamuda skrbi, ti zdravnik lahko pomaga."
     ],
     "bullets": [],
     "seeDoctor": true,
@@ -843,7 +844,7 @@
     "title": "Kdaj k zdravniku",
     "tag": "Zdravnik · 1 min branja",
     "paragraphs": [
-      "Menstruacije so različne in veliko tega je povsem običajnega. Nekateri znaki pa so dober razlog za pogovor z zdravnikom.",
+      "Menstruacije so različne in večinoma je to povsem običajno. Nekateri znaki pa so dober razlog za pogovor z zdravnikom.",
       "Če menstruacija vpliva na tvoje življenje, je že to dovolj dober razlog za obisk."
     ],
     "bullets": [
@@ -876,7 +877,7 @@
     "title": "Kozarec vode",
     "tag": "Vsak dan · 1 min branja",
     "paragraphs": [
-      "Dovolj tekočine čez dan je del dobrega počutja. Dober kazalnik je urin svetlo rumene barve.",
+      "Dovolj tekočine čez dan je del dobrega počutja. Dober znak, da piješ dovolj, je svetlo rumen urin.",
       "Priporočilo je 6 do 8 kozarcev tekočine na dan, ob vročini, gibanju ali bolezni pa več. Voda je najboljša izbira, štejejo pa tudi mleko, čaj in kava."
     ],
     "bullets": [

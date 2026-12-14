@@ -34,7 +34,7 @@
     "tag": "Period · 1 min read",
     "paragraphs": [
       "When cramps hit, moving may be the last thing you feel like. Yet light activity such as a walk, a swim or some yoga brings many people a bit of relief.",
-      "A gentle massage of your tummy and lower back can help too. For the pain, you can take an over-the-counter painkiller such as paracetamol or ibuprofen, following the pack.",
+      "A gentle massage of your tummy and lower back can help too. For the pain, you can take an over-the-counter painkiller such as paracetamol or ibuprofen, following the pack. If you are not sure which suits you, ask a pharmacist.",
       "If the pain is worse than usual or gets in the way of daily life, talk to a doctor."
     ],
     "bullets": [
@@ -63,11 +63,11 @@
   {
     "id": "headache-water",
     "title": "When your head aches",
-    "tag": "Before your period · 1 min read",
+    "tag": "Body · 1 min read",
     "paragraphs": [
       "Many people get headaches around their period or in perimenopause, when hormones are changing.",
       "Drink enough water, try not to skip meals and give your eyes a break from screens. Stress can make headaches worse, so a few minutes of relaxing may help.",
-      "If headaches keep coming back or get worse, talk to a doctor."
+      "If headaches keep coming back or get worse, talk to a doctor. If a headache is sudden and very severe, get help straight away."
     ],
     "bullets": [
       "A glass of water",
@@ -96,7 +96,7 @@
   {
     "id": "back-gentle",
     "title": "When your lower back aches",
-    "tag": "Period · 1 min read",
+    "tag": "Around your period · 1 min read",
     "paragraphs": [
       "With an aching back, staying gently active usually helps more than spending the day in bed.",
       "A warm pack wrapped in a cloth can ease tight muscles. A walk, a swim or gentle stretching may feel good. If the pain gets worse, stop.",
@@ -154,7 +154,7 @@
   {
     "id": "fatigue-iron",
     "title": "Tiredness and iron",
-    "tag": "Period · 2 min read",
+    "tag": "Energy · 2 min read",
     "paragraphs": [
       "Heavy periods mean your body loses more iron. Low iron can show up as tiredness, low energy, pale skin or feeling short of breath.",
       "Iron is found in dark green leafy vegetables, beans and lentils, meat, dried fruit and fortified cereals and bread. Tea and coffee can make it harder to absorb iron, so it helps to have less of them.",
@@ -190,7 +190,8 @@
     "tag": "Any day · 1 min read",
     "paragraphs": [
       "Going to bed and getting up at roughly the same times helps your body settle into a rhythm.",
-      "A calm half hour before bed, with dim light and screens away, can make it easier to drift off."
+      "A calm half hour before bed, with dim light and screens away, can make it easier to drift off.",
+      "If your nights are broken right now, any rest you get counts."
     ],
     "bullets": [],
     "seeDoctor": false,
@@ -206,7 +207,6 @@
     ],
     "when": [
       "any",
-      "postpartum",
       "perimenopause"
     ],
     "color": 2,
@@ -226,7 +226,7 @@
       "A quiet, dark, comfortable bedroom"
     ],
     "seeDoctor": false,
-    "calm": true,
+    "calm": false,
     "source": {
       "name": "NIJZ",
       "title": "Spanje je nujno za naše dobro telesno in duševno delovanje",
@@ -337,7 +337,7 @@
   {
     "id": "bloating-ease",
     "title": "When you feel bloated",
-    "tag": "Before your period · 1 min read",
+    "tag": "Around your period · 1 min read",
     "paragraphs": [
       "Some people feel bloated around their period. Small changes in how you eat often help.",
       "Eat smaller meals more often, chew slowly with your mouth closed and drink enough water. Moving helps too, even when you already feel bloated.",
@@ -436,7 +436,7 @@
     "paragraphs": [
       "Everyone has low days, and you are not alone in it. Talking to someone you trust can lighten the load.",
       "Small steps can help: a short walk, a regular meal or a few minutes of noticing the present moment. Put your energy into what you can change.",
-      "If low mood lasts more than two weeks or everyday life feels hard to manage, talk to a doctor."
+      "If low mood lasts more than two weeks or everyday life feels hard to manage, talk to a doctor. If you ever have thoughts of hurting yourself, tell someone you trust and get help straight away."
     ],
     "bullets": [],
     "seeDoctor": true,
@@ -463,7 +463,8 @@
     "title": "Five steps to feeling well",
     "tag": "Wellbeing · 1 min read",
     "paragraphs": [
-      "Looking after your mental wellbeing does not need anything big. Small habits can bring a sense of connection and purpose."
+      "Looking after your mental wellbeing does not need anything big. Small habits can bring a sense of connection and purpose.",
+      "If you ever have thoughts of hurting yourself, tell someone you trust and get help straight away."
     ],
     "bullets": [
       "Connect with people close to you",
@@ -497,7 +498,7 @@
     "paragraphs": [
       "Anxiety is a common feeling. When thoughts start racing, you can gently bring your attention back to your breath and to what is around you.",
       "Some people set a short worry time each day and park their worries until then. You could also ask yourself what you would tell a friend in the same spot.",
-      "If anxiety affects your daily life, talk to a doctor."
+      "If anxiety affects your daily life, talk to a doctor. If you ever have thoughts of hurting yourself, tell someone you trust and get help straight away."
     ],
     "bullets": [
       "A few slow breaths in and out",
@@ -526,7 +527,7 @@
   {
     "id": "skin-gentle",
     "title": "Gentle with your skin",
-    "tag": "Before your period · 1 min read",
+    "tag": "Around your period · 1 min read",
     "paragraphs": [
       "Hormone changes, including those around your period, can bring spots. This is very common.",
       "Wash your skin twice a day with a mild cleanser and take off make-up in the evening. Choose products that do not clog pores.",
@@ -557,10 +558,10 @@
   {
     "id": "discharge-normal",
     "title": "Discharge is normal",
-    "tag": "Any day · 1 min read",
+    "tag": "Between periods · 1 min read",
     "paragraphs": [
-      "Discharge helps keep the vagina clean and moist. It is usually clear or white, thick and sticky or slippery, and has little or no smell.",
-      "The amount and look change through your cycle. Between periods it is often clearer and more slippery.",
+      "Discharge is your body's way of keeping the vagina healthy. It is usually clear or white, thick and sticky or slippery, and has little or no smell.",
+      "The amount and look change through your cycle. Between periods it is often clearer and wetter.",
       "Gently wash the outer area with warm water and a mild, unscented soap. If you notice a change in colour, smell or texture, itching or soreness, talk to a doctor."
     ],
     "bullets": [
@@ -733,7 +734,7 @@
     "paragraphs": [
       "In the first days after giving birth, many people feel low, anxious or irritable. This is very common and usually passes within two weeks.",
       "Talk to someone you trust, and ask for help with shopping, chores or looking after the baby. Rest as much as you can and make a moment for something you enjoy.",
-      "If you keep feeling low, feel worse or are struggling to cope, contact your doctor or health visitor."
+      "If you keep feeling low, feel worse or are struggling to cope, contact your doctor or health visitor. If you have frightening thoughts or thoughts of hurting yourself or your baby, get help straight away."
     ],
     "bullets": [
       "A short walk each day",
@@ -819,7 +820,7 @@
     "tag": "Late · 1 min read",
     "paragraphs": [
       "Irregular cycles are common, especially in the first years after periods start and in the years before menopause. Timing, length and flow can change from month to month.",
-      "What you have logged can help when you talk to a doctor. If the delay worries you, talk to one."
+      "What you have logged can help when you talk to a doctor. If the delay worries you, a doctor can help."
     ],
     "bullets": [],
     "seeDoctor": true,

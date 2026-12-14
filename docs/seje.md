@@ -231,8 +231,8 @@ zahteve Apple/Google preveri na spletu. Posodobi docs/seje.md, commit in push.
 - Iz seje 3: opomniki se ne osvežijo ob spremembi časovnega pasu ali sistemskega jezika (dokler se ne
   spremeni kaj drugega); en neuspešen `zonedSchedule` ustavi ostale v istem `sync`; zaslon Opomniki
   ne preveri, ali so obvestila v telefonu dovoljena; ni testa za napake razporejevalnika.
-- Iz seje Z: druge letne čase (pomlad/poletje/jesen — zdaj samo zima z oblačilom, drugače brez),
-  praznike, zvoke (odloženi), rakunčka v listu za beleženje/koledarju/praznih stanjih. Videz (umetniški
+- Iz seje Z: druge letne čase (pomlad/poletje/jesen) **naredimo kot posodobitev pred menjavo letnega
+  časa** (pomlad pred 1. 3. 2027; do takrat zima z oblačilom, drugače brez). Še: praznike, zvoke (odloženi), rakunčka v listu za beleženje/koledarju/praznih stanjih. Videz (umetniški
   prehod): zaprte oči berejo kot temne veke, blazina v postelji spominja na krilo, odeja v homeCozy na
   kapuco, kapa ne meče sence na obraz. Manjše: redka dvojna predvajanja giba ob zagonu, predpomnjenje se
   ne ponovi po izklopu »zmanjšaj gibanje«, pri svetli temi in odmaknjeni sceni ostanejo ikone statusne

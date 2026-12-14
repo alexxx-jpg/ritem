@@ -18,10 +18,171 @@
       "title": "Period pain",
       "url": "https://www.nhs.uk/conditions/period-pain/"
     },
-    "topics": ["cramps", "back"],
-    "when": ["inPeriod"],
+    "topics": [
+      "cramps",
+      "back"
+    ],
+    "when": [
+      "inPeriod"
+    ],
     "color": 0,
     "icon": "drop"
+  },
+  {
+    "id": "cramps-move",
+    "title": "Nežno gibanje ob krčih",
+    "tag": "Menstruacija · 1 min branja",
+    "paragraphs": [
+      "Ko te zvijajo krči, se ti morda ne da premikati. Lahkotno gibanje, kot so sprehod, plavanje ali joga, pa marsikomu prinese nekaj olajšanja.",
+      "Pomaga lahko tudi nežna masaža trebuha in križa. Proti bolečini lahko vzameš zdravilo brez recepta, na primer paracetamol ali ibuprofen, po navodilih na škatlici.",
+      "Če je bolečina hujša kot običajno ali te ovira pri vsakdanjih opravilih, se posvetuj z zdravnikom."
+    ],
+    "bullets": [
+      "Kratek sprehod na svežem zraku",
+      "Počasno raztezanje ali joga",
+      "Krožna masaža trebuha s toplimi dlanmi"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Period pain",
+      "url": "https://www.nhs.uk/conditions/period-pain/"
+    },
+    "topics": [
+      "cramps",
+      "back",
+      "movement"
+    ],
+    "when": [
+      "inPeriod"
+    ],
+    "color": 1,
+    "icon": "wave"
+  },
+  {
+    "id": "headache-water",
+    "title": "Ko te boli glava",
+    "tag": "Pred menstruacijo · 1 min branja",
+    "paragraphs": [
+      "Glavobol se pri marsikom pojavi okoli menstruacije ali v perimenopavzi, ko se spreminjajo hormoni.",
+      "Pij dovolj vode, ne izpuščaj obrokov in si privošči odmor od zaslona. Ker stres glavobol lahko poslabša, ti morda pomaga nekaj minut sprostitve.",
+      "Če se glavoboli pogosto vračajo ali se slabšajo, se posvetuj z zdravnikom."
+    ],
+    "bullets": [
+      "Kozarec vode",
+      "Reden obrok",
+      "Odmor od zaslona",
+      "Nekaj minut miru"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Headaches",
+      "url": "https://www.nhs.uk/conditions/headaches/"
+    },
+    "topics": [
+      "headache"
+    ],
+    "when": [
+      "inPeriod",
+      "luteal",
+      "perimenopause"
+    ],
+    "color": 2,
+    "icon": "cup"
+  },
+  {
+    "id": "back-gentle",
+    "title": "Ko boli spodnji del hrbta",
+    "tag": "Menstruacija · 1 min branja",
+    "paragraphs": [
+      "Pri bolečem hrbtu je navadno bolje, da ostaneš zmerno dejavna, kot da cel dan ležiš.",
+      "Topel obkladek, zavit v krpo, lahko sprosti napete mišice. Prijajo lahko sprehod, plavanje ali nežno raztezanje. Če se bolečina okrepi, prenehaj.",
+      "Če bolečina po nekaj tednih ne popusti, te ovira ali skrbi, se posvetuj z zdravnikom."
+    ],
+    "bullets": [
+      "Termofor, zavit v krpo",
+      "Kratek sprehod",
+      "Nežne vaje za hrbet"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Back pain",
+      "url": "https://www.nhs.uk/conditions/back-pain/"
+    },
+    "topics": [
+      "back"
+    ],
+    "when": [
+      "inPeriod",
+      "luteal"
+    ],
+    "color": 3,
+    "icon": "leaf"
+  },
+  {
+    "id": "breasts-support",
+    "title": "Občutljive dojke",
+    "tag": "Pred menstruacijo · 1 min branja",
+    "paragraphs": [
+      "Marsikatera opazi, da so dojke v dneh pred menstruacijo bolj občutljive, težke ali boleče. Običajno se umirijo, ko se menstruacija konča.",
+      "Udoben modrček, ki se dobro prilega, podnevi in mehak modrček ponoči ti lahko olajšata dneve. Pomaga lahko tudi zdravilo proti bolečinam brez recepta.",
+      "Če opaziš bulico, spremembo na koži ali bradavici ali novo bolečino, ki ne mine, se posvetuj z zdravnikom."
+    ],
+    "bullets": [],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Breast pain",
+      "url": "https://www.nhs.uk/conditions/breast-pain/"
+    },
+    "topics": [
+      "breasts",
+      "pms"
+    ],
+    "when": [
+      "luteal"
+    ],
+    "color": 0,
+    "icon": "heart"
+  },
+  {
+    "id": "fatigue-iron",
+    "title": "Utrujenost in železo",
+    "tag": "Menstruacija · 2 min branja",
+    "paragraphs": [
+      "Pri močnih menstruacijah telo izgubi več železa. Pomanjkanje železa se lahko kaže kot utrujenost, malo energije, bledica ali zadihanost.",
+      "Železo najdeš v temno zeleni listnati zelenjavi, stročnicah, mesu, suhem sadju ter obogatenih kosmičih in kruhu. Čaja in kave je bolje piti manj, ker lahko ovirata vsrkavanje železa.",
+      "Če si pogosto zelo utrujena, se posvetuj z zdravnikom. Lahko preveri, ali je vzrok pomanjkanje železa."
+    ],
+    "bullets": [
+      "Špinača, ohrovt in druga temno zelena zelenjava",
+      "Fižol, grah in leča",
+      "Suhe marelice, slive in rozine",
+      "Obogateni kosmiči in kruh"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Iron deficiency anaemia",
+      "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+    },
+    "topics": [
+      "fatigue",
+      "food"
+    ],
+    "when": [
+      "inPeriod",
+      "follicular"
+    ],
+    "color": 1,
+    "icon": "leaf"
   },
   {
     "id": "sleep-routine",
@@ -39,9 +200,591 @@
       "title": "Sleep problems – Every Mind Matters",
       "url": "https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/"
     },
-    "topics": ["sleep", "fatigue"],
-    "when": ["any", "postpartum", "perimenopause"],
+    "topics": [
+      "sleep",
+      "fatigue"
+    ],
+    "when": [
+      "any",
+      "postpartum",
+      "perimenopause"
+    ],
+    "color": 2,
+    "icon": "moon"
+  },
+  {
+    "id": "sleep-evening",
+    "title": "Dan, ki pomaga spancu",
+    "tag": "Vsak dan · 1 min branja",
+    "paragraphs": [
+      "Dnevna svetloba, zlasti zjutraj, pomaga notranji uri, da ve, kdaj je čas za budnost in kdaj za spanje.",
+      "Zvečer telefon in računalnik odloži eno do dve uri pred spanjem, saj svetloba zaslonov lahko otežuje uspavanje. Pijače s kofeinom raje pusti za prvi del dneva."
+    ],
+    "bullets": [
+      "Jutranji sprehod na dnevni svetlobi",
+      "Brez kave in energijskih pijač vsaj 6 ur pred spanjem",
+      "Tiha, temna in udobna spalnica"
+    ],
+    "seeDoctor": false,
+    "calm": true,
+    "source": {
+      "name": "NIJZ",
+      "title": "Spanje je nujno za naše dobro telesno in duševno delovanje",
+      "url": "https://nijz.si/zivljenjski-slog/spanje/spanje-je-nujno-za-nase-dobro-telesno-in-dusevno-delovanje/"
+    },
+    "topics": [
+      "sleep"
+    ],
+    "when": [
+      "any",
+      "perimenopause"
+    ],
     "color": 3,
+    "icon": "moon"
+  },
+  {
+    "id": "move-every-step",
+    "title": "Vsak gib šteje",
+    "tag": "Gibanje · 1 min branja",
+    "paragraphs": [
+      "Ni ti treba v telovadnico, da bi telesu naredila nekaj dobrega. Šteje vsak gib, od hoje v šolo ali službo do plesa v sobi.",
+      "Za odrasle velja priporočilo vsaj 150 minut zmerne dejavnosti na teden, na primer pol ure živahne hoje pet dni v tednu. Če se zdaj giblješ manj, začni z malim."
+    ],
+    "bullets": [
+      "Stopnice namesto dvigala",
+      "Kratek sprehod po kosilu",
+      "Ples ob najljubši pesmi"
+    ],
+    "seeDoctor": false,
+    "calm": false,
+    "source": {
+      "name": "NIJZ",
+      "title": "Telesna dejavnost",
+      "url": "https://nijz.si/zivljenjski-slog/telesna-dejavnost/"
+    },
+    "topics": [
+      "movement"
+    ],
+    "when": [
+      "follicular",
+      "ovulation"
+    ],
+    "color": 0,
+    "icon": "sun"
+  },
+  {
+    "id": "move-wellbeing",
+    "title": "Gibanje za dobro počutje",
+    "tag": "Gibanje · 1 min branja",
+    "paragraphs": [
+      "Redna telesna dejavnost koristi telesu in počutju. Lahko omili tesnobo in potrtost ter podpira dobro počutje.",
+      "Malo gibanja je bolje kot nič in vsaka dejavnost šteje. Dobro je, da dolgo sedenje vmes prekineš in da v teden vključiš tudi vaje za moč."
+    ],
+    "bullets": [
+      "Vstani in se pretegni po vsakem daljšem sedenju",
+      "Nekaj vaj za moč, na primer počepi"
+    ],
+    "seeDoctor": false,
+    "calm": false,
+    "source": {
+      "name": "WHO",
+      "title": "Physical activity",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+    },
+    "topics": [
+      "movement",
+      "mood"
+    ],
+    "when": [
+      "follicular",
+      "luteal",
+      "perimenopause"
+    ],
+    "color": 1,
+    "icon": "wave"
+  },
+  {
+    "id": "food-plate",
+    "title": "Pisan krožnik",
+    "tag": "Prehrana · 1 min branja",
+    "paragraphs": [
+      "Pri vsakdanji prehrani ti lahko pomaga preprosto vodilo za krožnik.",
+      "Nekaj več kot tretjino naj predstavljata sadje in zelenjava, vsaj pet porcij na dan. Štejejo sveže, zamrznjeno, konzervirano in suho. Nekaj več kot tretjino naj sestavljajo krompir, kruh, riž ali testenine, po možnosti polnozrnati.",
+      "Ob tem pij dovolj tekočine, približno 6 do 8 kozarcev na dan."
+    ],
+    "bullets": [
+      "Sadje za malico",
+      "Polnozrnat kruh ali krompir z lupino",
+      "Voda kot glavna pijača"
+    ],
+    "seeDoctor": false,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "The Eatwell Guide",
+      "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/"
+    },
+    "topics": [
+      "food"
+    ],
+    "when": [
+      "follicular",
+      "luteal"
+    ],
+    "color": 2,
+    "icon": "leaf"
+  },
+  {
+    "id": "bloating-ease",
+    "title": "Ko se počutiš napihnjeno",
+    "tag": "Pred menstruacijo · 1 min branja",
+    "paragraphs": [
+      "Nekatere se v dneh okoli menstruacije počutijo napihnjene. Pogosto pomagajo majhne spremembe pri hranjenju.",
+      "Jej manjše obroke večkrat na dan, žveči počasi in z zaprtimi usti ter pij dovolj vode. Gibanje pomaga tudi takrat, ko se že počutiš napihnjeno.",
+      "Če se napihnjenost pogosto vrača ali ne mine kljub spremembam, se posvetuj z zdravnikom."
+    ],
+    "bullets": [
+      "Manj gaziranih pijač",
+      "Manj zelo predelane, mastne ali pekoče hrane",
+      "Brez velikih obrokov pozno zvečer",
+      "Nežna masaža trebuha"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Bloating",
+      "url": "https://www.nhs.uk/conditions/bloating/"
+    },
+    "topics": [
+      "bloating",
+      "food"
+    ],
+    "when": [
+      "luteal",
+      "inPeriod"
+    ],
+    "color": 3,
+    "icon": "wave"
+  },
+  {
+    "id": "pms-diary",
+    "title": "Zapiski pred menstruacijo",
+    "tag": "Pred menstruacijo · 1 min branja",
+    "paragraphs": [
+      "PMS so znaki, ki se lahko pojavijo v tednih pred menstruacijo, na primer razdražljivost, utrujenost, napihnjenost ali glavobol. Od meseca do meseca so lahko različni.",
+      "Če vsaj dva cikla beležiš, kako se počutiš, lažje opaziš vzorec. Zapiski ti pomagajo tudi pri pogovoru z zdravnikom, če te znaki ovirajo v vsakdanu."
+    ],
+    "bullets": [
+      "Razpoloženje in energija",
+      "Telesni znaki, na primer krči ali občutljive dojke",
+      "Spanje"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "PMS (premenstrual syndrome)",
+      "url": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"
+    },
+    "topics": [
+      "pms",
+      "mood"
+    ],
+    "when": [
+      "luteal"
+    ],
+    "color": 0,
+    "icon": "circle"
+  },
+  {
+    "id": "pms-gentle",
+    "title": "Nežni dnevi pred menstruacijo",
+    "tag": "Pred menstruacijo · 1 min branja",
+    "paragraphs": [
+      "Ko se bliža menstruacija, so lahko dnevi malo težji. Takrat si lahko privoščiš več miru.",
+      "Pomagajo lahko uravnoteženi obroki v manjših porcijah, redno gibanje in dovolj počitka. Za sprostitev lahko poskusiš jogo ali kratko meditacijo."
+    ],
+    "bullets": [
+      "Manjši obroki večkrat na dan",
+      "Sprehod ali joga",
+      "Zgodnejši odhod v posteljo",
+      "Nekaj minut mirnega dihanja"
+    ],
+    "seeDoctor": false,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "PMS (premenstrual syndrome)",
+      "url": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"
+    },
+    "topics": [
+      "pms",
+      "mood",
+      "fatigue"
+    ],
+    "when": [
+      "luteal"
+    ],
+    "color": 1,
+    "icon": "heart"
+  },
+  {
+    "id": "mood-small-steps",
+    "title": "Ko je razpoloženje na tleh",
+    "tag": "Dobro počutje · 1 min branja",
+    "paragraphs": [
+      "Vsakdo ima kdaj slabše dni in s tem nisi sama. Pogovor z nekom, ki mu zaupaš, lahko olajša breme.",
+      "Pomagajo lahko majhni koraki: kratek sprehod, reden obrok ali nekaj minut, ko si pozorna na ta trenutek. Moč usmeri v to, na kar lahko vplivaš.",
+      "Če slabo razpoloženje traja več kot dva tedna ali težko zmoreš vsakdan, se posvetuj z zdravnikom."
+    ],
+    "bullets": [],
+    "seeDoctor": true,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Get help with low mood, sadness or depression",
+      "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/"
+    },
+    "topics": [
+      "mood"
+    ],
+    "when": [
+      "any",
+      "luteal",
+      "postpartum",
+      "perimenopause"
+    ],
+    "color": 2,
+    "icon": "heart"
+  },
+  {
+    "id": "mood-five-steps",
+    "title": "Pet korakov za dobro počutje",
+    "tag": "Dobro počutje · 1 min branja",
+    "paragraphs": [
+      "Za dobro duševno počutje ni treba nič velikega. Že drobne navade lahko prinesejo občutek povezanosti in smisla."
+    ],
+    "bullets": [
+      "Poveži se z ljudmi, ki so ti blizu",
+      "Gibaj se na način, ki te veseli",
+      "Nauči se česa novega, na primer recepta",
+      "Naredi komu drobno prijaznost",
+      "Bodi pozorna na ta trenutek"
+    ],
+    "seeDoctor": false,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "5 steps to mental wellbeing",
+      "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/"
+    },
+    "topics": [
+      "mood",
+      "general"
+    ],
+    "when": [
+      "any",
+      "perimenopause"
+    ],
+    "color": 3,
+    "icon": "sun"
+  },
+  {
+    "id": "anxiety-breath",
+    "title": "Ko te preplavi tesnoba",
+    "tag": "Dobro počutje · 1 min branja",
+    "paragraphs": [
+      "Tesnoba je pogost občutek. Ko misli začnejo dirkati, lahko pozornost nežno preusmeriš na dih in na to, kar je okoli tebe.",
+      "Nekaterim pomaga, da si vsak dan določijo kratek čas za skrbi in jih do takrat odložijo. Lahko se tudi vprašaš, kaj bi v enaki situaciji svetovala prijateljici.",
+      "Če tesnoba vpliva na tvoj vsakdan, se pogovori z zdravnikom."
+    ],
+    "bullets": [
+      "Nekaj počasnih vdihov in izdihov",
+      "Kratek zapis, kdaj se tesnoba pojavi"
+    ],
+    "seeDoctor": true,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Anxiety – Every Mind Matters",
+      "url": "https://www.nhs.uk/every-mind-matters/mental-health-issues/anxiety/"
+    },
+    "topics": [
+      "anxiety"
+    ],
+    "when": [
+      "any",
+      "luteal",
+      "late",
+      "postpartum",
+      "perimenopause"
+    ],
+    "color": 0,
+    "icon": "wave"
+  },
+  {
+    "id": "skin-gentle",
+    "title": "Nežno do kože",
+    "tag": "Pred menstruacijo · 1 min branja",
+    "paragraphs": [
+      "Hormonske spremembe, tudi tiste okoli menstruacije, lahko prinesejo mozolje. To je zelo pogosto.",
+      "Kožo dvakrat na dan umij z blagim čistilom in zvečer odstrani ličila. Izbiraj izdelke, ki ne mašijo por.",
+      "Če mozolji ne izginejo, so globoki in boleči ali te zelo bremenijo, se posvetuj z zdravnikom."
+    ],
+    "bullets": [
+      "Mozoljev ne stiskaj, da ne ostanejo brazgotine",
+      "Kože ne drgni",
+      "Za nasvet o izdelkih lahko vprašaš v lekarni"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Acne",
+      "url": "https://www.nhs.uk/conditions/acne/"
+    },
+    "topics": [
+      "skin"
+    ],
+    "when": [
+      "luteal",
+      "inPeriod"
+    ],
+    "color": 1,
+    "icon": "circle"
+  },
+  {
+    "id": "discharge-normal",
+    "title": "Izcedek je običajen",
+    "tag": "Vsak dan · 1 min branja",
+    "paragraphs": [
+      "Izcedek pomaga, da nožnica ostane čista in vlažna. Običajno je prozoren ali bel, gost in lepljiv ali spolzek, ter skoraj brez vonja.",
+      "Količina in videz se med ciklom spreminjata. Med dvema menstruacijama je izcedek pogosto bolj prozoren in spolzek.",
+      "Zunanji predel nežno umij s toplo vodo in blagim milom brez dišav. Če opaziš spremembo barve, vonja ali gostote, srbenje ali bolečino, se posvetuj z zdravnikom."
+    ],
+    "bullets": [
+      "Brez odišavljenih mil in robčkov",
+      "Brez izpiranja nožnice"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Vaginal discharge",
+      "url": "https://www.nhs.uk/conditions/vaginal-discharge/"
+    },
+    "topics": [
+      "discharge",
+      "hygiene"
+    ],
+    "when": [
+      "follicular",
+      "ovulation",
+      "luteal"
+    ],
+    "color": 2,
+    "icon": "drop"
+  },
+  {
+    "id": "period-products",
+    "title": "Kaj ti ustreza med menstruacijo",
+    "tag": "Menstruacija · 1 min branja",
+    "paragraphs": [
+      "Za menstruacijo je na voljo več možnosti: vložki, tamponi, menstrualne skodelice in menstrualne hlačke. Nekatere so za enkratno uporabo, druge opereš in znova uporabiš.",
+      "Menstruacija navadno traja od 2 do 7 dni in je najmočnejša prva dva dni. Vložki so različnih velikosti za različno močno krvavitev.",
+      "Preizkusi, kaj ti je udobno. Prava izbira je tista, ki ustreza tebi."
+    ],
+    "bullets": [],
+    "seeDoctor": false,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Periods",
+      "url": "https://www.nhs.uk/conditions/periods/"
+    },
+    "topics": [
+      "hygiene"
+    ],
+    "when": [
+      "inPeriod"
+    ],
+    "color": 3,
+    "icon": "drop"
+  },
+  {
+    "id": "tampon-safety",
+    "title": "Tampon in skodelica varno",
+    "tag": "Menstruacija · 1 min branja",
+    "paragraphs": [
+      "Če uporabljaš tampone ali menstrualno skodelico, si pred vstavljanjem in odstranjevanjem umij roke ter upoštevaj navodila proizvajalca.",
+      "Tampona ali skodelice ne puščaj notri dlje, kot je potrebno ali priporočeno.",
+      "Če se med uporabo nenadoma počutiš zelo slabo, na primer z visoko vročino, bruhanjem ali omotico, ju odstrani in takoj poišči zdravniško pomoč."
+    ],
+    "bullets": [],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Toxic shock syndrome",
+      "url": "https://www.nhs.uk/conditions/toxic-shock-syndrome/"
+    },
+    "topics": [
+      "hygiene"
+    ],
+    "when": [
+      "inPeriod"
+    ],
+    "color": 0,
+    "icon": "circle"
+  },
+  {
+    "id": "hot-flashes",
+    "title": "Ko te zalije vročina",
+    "tag": "Perimenopavza · 1 min branja",
+    "paragraphs": [
+      "Vročinski oblivi so pogost spremljevalec perimenopavze. Nekaj preprostih stvari ti lahko pomaga, da jih lažje preneseš.",
+      "Nosi lahka oblačila, spalnica naj bo hladna, pri roki pa imej ventilator ali hladno pijačo. Pomaga lahko tudi hladna prha.",
+      "Nekaterim oblive sprožijo pekoča hrana, kofein, vroče pijače, kajenje ali alkohol. Opazuj, kaj velja zate. Če te oblivi močno motijo, se o možnostih pogovori z zdravnikom."
+    ],
+    "bullets": [
+      "Lahka oblačila",
+      "Ventilator pri roki",
+      "Kozarec hladne vode",
+      "Redno gibanje in sprostitev"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Things you can do to help menopause and perimenopause symptoms",
+      "url": "https://www.nhs.uk/conditions/menopause/things-you-can-do/"
+    },
+    "topics": [
+      "hotFlashes"
+    ],
+    "when": [
+      "perimenopause"
+    ],
+    "color": 1,
+    "icon": "sun"
+  },
+  {
+    "id": "night-sweats",
+    "title": "Nočno potenje",
+    "tag": "Perimenopavza · 1 min branja",
+    "paragraphs": [
+      "Nočno potenje je lahko del sprememb v perimenopavzi. Ponoči se lahko potiš tudi, kadar sta soba ali posteljnina pretopli.",
+      "Poskusi z lažjo odejo in prezračeno spalnico, da ti bo ponoči prijetneje.",
+      "Če te potenje redno zbuja ali te skrbi, ali če se mu pridružita vročina ali hujšanje brez razloga, se posvetuj z zdravnikom."
+    ],
+    "bullets": [
+      "Lažja odeja",
+      "Prezračena spalnica"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Night sweats",
+      "url": "https://www.nhs.uk/conditions/night-sweats/"
+    },
+    "topics": [
+      "nightSweats",
+      "sleep"
+    ],
+    "when": [
+      "perimenopause"
+    ],
+    "color": 2,
+    "icon": "moon"
+  },
+  {
+    "id": "peri-changes",
+    "title": "Spremembe v perimenopavzi",
+    "tag": "Perimenopavza · 2 min branja",
+    "paragraphs": [
+      "Perimenopavza je obdobje pred menopavzo. Pogosto se najprej spremeni menstruacija: lahko je pogostejša ali redkejša, močnejša ali šibkejša.",
+      "Znaki lahko trajajo več let in se sčasoma spreminjajo. Med njimi so vročinski oblivi, nočno potenje in slabši spanec.",
+      "Pogovor z zdravnikom je dobrodošel, če želiš izvedeti, kaj ti lahko pomaga. Pojdi k njemu tudi, če krvaviš močneje kot prej ali če po 12 mesecih brez menstruacije opaziš krvavitev."
+    ],
+    "bullets": [],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Symptoms of menopause and perimenopause",
+      "url": "https://www.nhs.uk/conditions/menopause/symptoms/"
+    },
+    "topics": [
+      "general",
+      "doctor"
+    ],
+    "when": [
+      "perimenopause"
+    ],
+    "color": 3,
+    "icon": "leaf"
+  },
+  {
+    "id": "postpartum-feelings",
+    "title": "Občutki po porodu",
+    "tag": "Po porodu · 1 min branja",
+    "paragraphs": [
+      "V prvih dneh po porodu se marsikatera počuti potrto, tesnobno ali razdražljivo. To je zelo pogosto in običajno mine v dveh tednih.",
+      "Pogovori se z nekom, ki mu zaupaš, in prosi za pomoč pri nakupih, gospodinjstvu ali skrbi za dojenčka. Počivaj, kolikor lahko, in si vzemi trenutek za nekaj, kar te veseli.",
+      "Če slabo počutje traja dlje, se poslabša ali težko zmoreš, se obrni na osebnega zdravnika ali patronažno sestro."
+    ],
+    "bullets": [
+      "Kratek vsakodnevni sprehod",
+      "Srečanje z drugimi starši"
+    ],
+    "seeDoctor": true,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Postnatal depression",
+      "url": "https://www.nhs.uk/conditions/baby/support-and-services/feeling-depressed-after-childbirth/"
+    },
+    "topics": [
+      "postpartum",
+      "mood",
+      "anxiety"
+    ],
+    "when": [
+      "postpartum"
+    ],
+    "color": 0,
+    "icon": "heart"
+  },
+  {
+    "id": "postpartum-rest",
+    "title": "Počitek, ko dojenček spi",
+    "tag": "Po porodu · 1 min branja",
+    "paragraphs": [
+      "Neprespane noči so po porodu povsem običajne. Sčasoma se umirijo, ko dojenček začne spati dlje.",
+      "Ko dojenček zaspi, se raje uleži, kot da bi pospravljala. Prosi bližnje, da za nekaj časa pazijo nanj, in če lahko, si nočne obveznosti razdelita.",
+      "Če ne moreš zaspati niti, ko dojenček spi, ali si ves čas izčrpana in brez volje, se posvetuj z osebnim zdravnikom ali patronažno sestro."
+    ],
+    "bullets": [
+      "Kratek dnevni sprehod z dojenčkom"
+    ],
+    "seeDoctor": true,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Sleep and tiredness after having a baby",
+      "url": "https://www.nhs.uk/conditions/baby/support-and-services/sleep-and-tiredness-after-having-a-baby/"
+    },
+    "topics": [
+      "postpartum",
+      "sleep",
+      "fatigue"
+    ],
+    "when": [
+      "postpartum"
+    ],
+    "color": 1,
     "icon": "moon"
   },
   {
@@ -50,7 +793,7 @@
     "tag": "Zamuda · 1 min branja",
     "paragraphs": [
       "Cikel se včasih premakne. Stres, sprememba telesne teže, veliko vadbe ali naporno obdobje lahko menstruacijo zamaknejo.",
-      "Bodi prijazna do sebe, medtem ko čakaš. Če menstruacija večkrat izostane, ti zdravnik lahko pomaga poiskati vzrok."
+      "Bodi prijazna do sebe, medtem ko čakaš. Če te skrbi ali če menstruacija večkrat izostane, se posvetuj z zdravnikom."
     ],
     "bullets": [],
     "seeDoctor": true,
@@ -60,9 +803,128 @@
       "title": "Missed or late periods",
       "url": "https://www.nhs.uk/conditions/stopped-or-missed-periods/"
     },
-    "topics": ["late", "anxiety"],
-    "when": ["late"],
-    "color": 1,
+    "topics": [
+      "late",
+      "anxiety"
+    ],
+    "when": [
+      "late"
+    ],
+    "color": 2,
     "icon": "leaf"
+  },
+  {
+    "id": "late-irregular",
+    "title": "Cikel ni vedno točen",
+    "tag": "Zamuda · 1 min branja",
+    "paragraphs": [
+      "Neredni cikli so pogosti, zlasti v prvih letih po prvi menstruaciji in v letih pred menopavzo. Čas, trajanje in količina krvavitve se lahko od meseca do meseca razlikujejo.",
+      "Kar si zabeležila, ti lahko pomaga pri pogovoru z zdravnikom. Če te zamuda skrbi, se posvetuj z njim."
+    ],
+    "bullets": [],
+    "seeDoctor": true,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Period problems",
+      "url": "https://www.nhs.uk/conditions/periods/period-problems/"
+    },
+    "topics": [
+      "late"
+    ],
+    "when": [
+      "late"
+    ],
+    "color": 3,
+    "icon": "circle"
+  },
+  {
+    "id": "doctor-when",
+    "title": "Kdaj k zdravniku",
+    "tag": "Zdravnik · 1 min branja",
+    "paragraphs": [
+      "Menstruacije so različne in veliko tega je povsem običajnega. Nekateri znaki pa so dober razlog za pogovor z zdravnikom.",
+      "Če menstruacija vpliva na tvoje življenje, je že to dovolj dober razlog za obisk."
+    ],
+    "bullets": [
+      "Vložek ali tampon moraš menjati vsako uro ali dve",
+      "Krvavitev traja dlje kot 7 dni",
+      "Opaziš strdke, večje od kovanca za 2 evra",
+      "Med menstruacijo imaš hude bolečine",
+      "Krvaviš med dvema menstruacijama"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Heavy periods",
+      "url": "https://www.nhs.uk/conditions/heavy-periods/"
+    },
+    "topics": [
+      "doctor",
+      "cramps"
+    ],
+    "when": [
+      "inPeriod",
+      "any"
+    ],
+    "color": 0,
+    "icon": "circle"
+  },
+  {
+    "id": "general-water",
+    "title": "Kozarec vode",
+    "tag": "Vsak dan · 1 min branja",
+    "paragraphs": [
+      "Dovolj tekočine čez dan je del dobrega počutja. Dober kazalnik je urin svetlo rumene barve.",
+      "Priporočilo je 6 do 8 kozarcev tekočine na dan, ob vročini, gibanju ali bolezni pa več. Voda je najboljša izbira, štejejo pa tudi mleko, čaj in kava."
+    ],
+    "bullets": [
+      "Steklenica vode v torbi",
+      "Kozarec vode ob obroku",
+      "Sladke pijače le občasno"
+    ],
+    "seeDoctor": false,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Water, drinks and hydration",
+      "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/"
+    },
+    "topics": [
+      "general"
+    ],
+    "when": [
+      "any"
+    ],
+    "color": 1,
+    "icon": "cup"
+  },
+  {
+    "id": "general-kind",
+    "title": "Prijazno do sebe",
+    "tag": "Dobro počutje · 1 min branja",
+    "paragraphs": [
+      "Vsa čustva so del življenja. Če si jezna, žalostna ali zaskrbljena, se ti ni treba pretvarjati, da je vse v redu.",
+      "Vzemi si čas zase in za stvari, ki te veselijo. Pomagajo tudi preproste navade: dober obrok, dovolj spanca, gibanje na prostem in nekaj minut sproščenega dihanja.",
+      "Če ti je zelo težko, prosi za pomoč. To je znak skrbi zase, ne šibkosti."
+    ],
+    "bullets": [],
+    "seeDoctor": false,
+    "calm": true,
+    "source": {
+      "name": "NIJZ",
+      "title": "Kako poskrbeti za dobro počutje, zmanjševanje stisk in osamljenosti v času praznikov?",
+      "url": "https://nijz.si/zivljenjski-slog/dusevno-zdravje/kako-poskrbeti-za-dobro-pocutje-zmanjsevanje-stisk-in-osamljenosti-v-casu-praznikov/"
+    },
+    "topics": [
+      "general",
+      "mood"
+    ],
+    "when": [
+      "any"
+    ],
+    "color": 2,
+    "icon": "heart"
   }
 ]

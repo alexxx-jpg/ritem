@@ -18,10 +18,171 @@
       "title": "Period pain",
       "url": "https://www.nhs.uk/conditions/period-pain/"
     },
-    "topics": ["cramps", "back"],
-    "when": ["inPeriod"],
+    "topics": [
+      "cramps",
+      "back"
+    ],
+    "when": [
+      "inPeriod"
+    ],
     "color": 0,
     "icon": "drop"
+  },
+  {
+    "id": "cramps-move",
+    "title": "Gentle movement for cramps",
+    "tag": "Period · 1 min read",
+    "paragraphs": [
+      "When cramps hit, moving may be the last thing you feel like. Yet light activity such as a walk, a swim or some yoga brings many people a bit of relief.",
+      "A gentle massage of your tummy and lower back can help too. For the pain, you can take an over-the-counter painkiller such as paracetamol or ibuprofen, following the pack.",
+      "If the pain is worse than usual or gets in the way of daily life, talk to a doctor."
+    ],
+    "bullets": [
+      "A short walk in fresh air",
+      "Slow stretching or yoga",
+      "Circling your tummy with warm hands"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Period pain",
+      "url": "https://www.nhs.uk/conditions/period-pain/"
+    },
+    "topics": [
+      "cramps",
+      "back",
+      "movement"
+    ],
+    "when": [
+      "inPeriod"
+    ],
+    "color": 1,
+    "icon": "wave"
+  },
+  {
+    "id": "headache-water",
+    "title": "When your head aches",
+    "tag": "Before your period · 1 min read",
+    "paragraphs": [
+      "Many people get headaches around their period or in perimenopause, when hormones are changing.",
+      "Drink enough water, try not to skip meals and give your eyes a break from screens. Stress can make headaches worse, so a few minutes of relaxing may help.",
+      "If headaches keep coming back or get worse, talk to a doctor."
+    ],
+    "bullets": [
+      "A glass of water",
+      "A regular meal",
+      "A break from screens",
+      "A few quiet minutes"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Headaches",
+      "url": "https://www.nhs.uk/conditions/headaches/"
+    },
+    "topics": [
+      "headache"
+    ],
+    "when": [
+      "inPeriod",
+      "luteal",
+      "perimenopause"
+    ],
+    "color": 2,
+    "icon": "cup"
+  },
+  {
+    "id": "back-gentle",
+    "title": "When your lower back aches",
+    "tag": "Period · 1 min read",
+    "paragraphs": [
+      "With an aching back, staying gently active usually helps more than spending the day in bed.",
+      "A warm pack wrapped in a cloth can ease tight muscles. A walk, a swim or gentle stretching may feel good. If the pain gets worse, stop.",
+      "If the pain has not eased after a few weeks, stops you doing things or worries you, talk to a doctor."
+    ],
+    "bullets": [
+      "A hot water bottle wrapped in a cloth",
+      "A short walk",
+      "Gentle back stretches"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Back pain",
+      "url": "https://www.nhs.uk/conditions/back-pain/"
+    },
+    "topics": [
+      "back"
+    ],
+    "when": [
+      "inPeriod",
+      "luteal"
+    ],
+    "color": 3,
+    "icon": "leaf"
+  },
+  {
+    "id": "breasts-support",
+    "title": "Tender breasts",
+    "tag": "Before your period · 1 min read",
+    "paragraphs": [
+      "Many people notice their breasts feel tender, heavy or sore in the days before a period. It usually settles once the period ends.",
+      "A comfortable, well-fitting bra in the day and a soft one at night can make these days easier. An over-the-counter painkiller may help too.",
+      "If you notice a lump, a change in the skin or nipple, or new pain that does not go away, talk to a doctor."
+    ],
+    "bullets": [],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Breast pain",
+      "url": "https://www.nhs.uk/conditions/breast-pain/"
+    },
+    "topics": [
+      "breasts",
+      "pms"
+    ],
+    "when": [
+      "luteal"
+    ],
+    "color": 0,
+    "icon": "heart"
+  },
+  {
+    "id": "fatigue-iron",
+    "title": "Tiredness and iron",
+    "tag": "Period · 2 min read",
+    "paragraphs": [
+      "Heavy periods mean your body loses more iron. Low iron can show up as tiredness, low energy, pale skin or feeling short of breath.",
+      "Iron is found in dark green leafy vegetables, beans and lentils, meat, dried fruit and fortified cereals and bread. Tea and coffee can make it harder to absorb iron, so it helps to have less of them.",
+      "If you often feel very tired, talk to a doctor. They can check whether low iron is the reason."
+    ],
+    "bullets": [
+      "Spinach, kale and other dark greens",
+      "Beans, peas and lentils",
+      "Dried apricots, prunes and raisins",
+      "Fortified cereals and bread"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Iron deficiency anaemia",
+      "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/"
+    },
+    "topics": [
+      "fatigue",
+      "food"
+    ],
+    "when": [
+      "inPeriod",
+      "follicular"
+    ],
+    "color": 1,
+    "icon": "leaf"
   },
   {
     "id": "sleep-routine",
@@ -39,9 +200,591 @@
       "title": "Sleep problems – Every Mind Matters",
       "url": "https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/"
     },
-    "topics": ["sleep", "fatigue"],
-    "when": ["any", "postpartum", "perimenopause"],
+    "topics": [
+      "sleep",
+      "fatigue"
+    ],
+    "when": [
+      "any",
+      "postpartum",
+      "perimenopause"
+    ],
+    "color": 2,
+    "icon": "moon"
+  },
+  {
+    "id": "sleep-evening",
+    "title": "A day that helps you sleep",
+    "tag": "Any day · 1 min read",
+    "paragraphs": [
+      "Daylight, especially in the morning, helps your body clock know when to be awake and when to sleep.",
+      "In the evening, put your phone and laptop away one to two hours before bed, as screen light can make it harder to fall asleep. Keep caffeine for earlier in the day."
+    ],
+    "bullets": [
+      "A morning walk in daylight",
+      "No coffee or energy drinks for at least 6 hours before bed",
+      "A quiet, dark, comfortable bedroom"
+    ],
+    "seeDoctor": false,
+    "calm": true,
+    "source": {
+      "name": "NIJZ",
+      "title": "Spanje je nujno za naše dobro telesno in duševno delovanje",
+      "url": "https://nijz.si/zivljenjski-slog/spanje/spanje-je-nujno-za-nase-dobro-telesno-in-dusevno-delovanje/"
+    },
+    "topics": [
+      "sleep"
+    ],
+    "when": [
+      "any",
+      "perimenopause"
+    ],
     "color": 3,
+    "icon": "moon"
+  },
+  {
+    "id": "move-every-step",
+    "title": "Every move counts",
+    "tag": "Movement · 1 min read",
+    "paragraphs": [
+      "You do not need a gym to do something good for your body. Every bit of movement counts, from walking to school or work to dancing in your room.",
+      "For adults, the advice is at least 150 minutes of moderate activity a week, for example half an hour of brisk walking on five days. If you move less right now, start small."
+    ],
+    "bullets": [
+      "Stairs instead of the lift",
+      "A short walk after lunch",
+      "Dancing to a favourite song"
+    ],
+    "seeDoctor": false,
+    "calm": false,
+    "source": {
+      "name": "NIJZ",
+      "title": "Telesna dejavnost",
+      "url": "https://nijz.si/zivljenjski-slog/telesna-dejavnost/"
+    },
+    "topics": [
+      "movement"
+    ],
+    "when": [
+      "follicular",
+      "ovulation"
+    ],
+    "color": 0,
+    "icon": "sun"
+  },
+  {
+    "id": "move-wellbeing",
+    "title": "Moving for your wellbeing",
+    "tag": "Movement · 1 min read",
+    "paragraphs": [
+      "Regular physical activity is good for your body and your mind. It can ease anxiety and low mood and support your wellbeing.",
+      "A little activity is better than none, and all of it counts. It helps to break up long stretches of sitting and to add some muscle-strengthening activity to your week."
+    ],
+    "bullets": [
+      "Stand up and stretch after sitting for a while",
+      "A few strength exercises, such as squats"
+    ],
+    "seeDoctor": false,
+    "calm": false,
+    "source": {
+      "name": "WHO",
+      "title": "Physical activity",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+    },
+    "topics": [
+      "movement",
+      "mood"
+    ],
+    "when": [
+      "follicular",
+      "luteal",
+      "perimenopause"
+    ],
+    "color": 1,
+    "icon": "wave"
+  },
+  {
+    "id": "food-plate",
+    "title": "A colourful plate",
+    "tag": "Food · 1 min read",
+    "paragraphs": [
+      "A simple plate guide can help with everyday eating.",
+      "Just over a third can be fruit and vegetables, at least five portions a day. Fresh, frozen, tinned and dried all count. Just over a third can be potatoes, bread, rice or pasta, wholegrain where you can.",
+      "Drink enough fluid too, about 6 to 8 glasses a day."
+    ],
+    "bullets": [
+      "Fruit as a snack",
+      "Wholegrain bread or potatoes with skins on",
+      "Water as your main drink"
+    ],
+    "seeDoctor": false,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "The Eatwell Guide",
+      "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/"
+    },
+    "topics": [
+      "food"
+    ],
+    "when": [
+      "follicular",
+      "luteal"
+    ],
+    "color": 2,
+    "icon": "leaf"
+  },
+  {
+    "id": "bloating-ease",
+    "title": "When you feel bloated",
+    "tag": "Before your period · 1 min read",
+    "paragraphs": [
+      "Some people feel bloated around their period. Small changes in how you eat often help.",
+      "Eat smaller meals more often, chew slowly with your mouth closed and drink enough water. Moving helps too, even when you already feel bloated.",
+      "If bloating keeps coming back or does not ease after changes to what you eat, talk to a doctor."
+    ],
+    "bullets": [
+      "Fewer fizzy drinks",
+      "Less heavily processed, fatty or spicy food",
+      "No large meals late at night",
+      "A gentle tummy massage"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Bloating",
+      "url": "https://www.nhs.uk/conditions/bloating/"
+    },
+    "topics": [
+      "bloating",
+      "food"
+    ],
+    "when": [
+      "luteal",
+      "inPeriod"
+    ],
+    "color": 3,
+    "icon": "wave"
+  },
+  {
+    "id": "pms-diary",
+    "title": "Notes before your period",
+    "tag": "Before your period · 1 min read",
+    "paragraphs": [
+      "PMS is a set of symptoms that can show up in the weeks before a period, such as irritability, tiredness, bloating or headaches. They can differ from month to month.",
+      "Noting how you feel for at least two cycles makes patterns easier to spot. Your notes also help when talking to a doctor, if symptoms get in the way of daily life."
+    ],
+    "bullets": [
+      "Mood and energy",
+      "Body signs, such as cramps or tender breasts",
+      "Sleep"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "PMS (premenstrual syndrome)",
+      "url": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"
+    },
+    "topics": [
+      "pms",
+      "mood"
+    ],
+    "when": [
+      "luteal"
+    ],
+    "color": 0,
+    "icon": "circle"
+  },
+  {
+    "id": "pms-gentle",
+    "title": "Gentle days before your period",
+    "tag": "Before your period · 1 min read",
+    "paragraphs": [
+      "As your period gets closer, days can feel a bit harder. It is fine to give yourself more calm.",
+      "Balanced meals in smaller portions, regular movement and plenty of rest can help. To unwind, you could try yoga or a short meditation."
+    ],
+    "bullets": [
+      "Smaller meals more often",
+      "A walk or some yoga",
+      "An earlier night",
+      "A few minutes of calm breathing"
+    ],
+    "seeDoctor": false,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "PMS (premenstrual syndrome)",
+      "url": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"
+    },
+    "topics": [
+      "pms",
+      "mood",
+      "fatigue"
+    ],
+    "when": [
+      "luteal"
+    ],
+    "color": 1,
+    "icon": "heart"
+  },
+  {
+    "id": "mood-small-steps",
+    "title": "When your mood is low",
+    "tag": "Wellbeing · 1 min read",
+    "paragraphs": [
+      "Everyone has low days, and you are not alone in it. Talking to someone you trust can lighten the load.",
+      "Small steps can help: a short walk, a regular meal or a few minutes of noticing the present moment. Put your energy into what you can change.",
+      "If low mood lasts more than two weeks or everyday life feels hard to manage, talk to a doctor."
+    ],
+    "bullets": [],
+    "seeDoctor": true,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Get help with low mood, sadness or depression",
+      "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/"
+    },
+    "topics": [
+      "mood"
+    ],
+    "when": [
+      "any",
+      "luteal",
+      "postpartum",
+      "perimenopause"
+    ],
+    "color": 2,
+    "icon": "heart"
+  },
+  {
+    "id": "mood-five-steps",
+    "title": "Five steps to feeling well",
+    "tag": "Wellbeing · 1 min read",
+    "paragraphs": [
+      "Looking after your mental wellbeing does not need anything big. Small habits can bring a sense of connection and purpose."
+    ],
+    "bullets": [
+      "Connect with people close to you",
+      "Move in a way you enjoy",
+      "Learn something new, like a recipe",
+      "Do someone a small kindness",
+      "Notice the present moment"
+    ],
+    "seeDoctor": false,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "5 steps to mental wellbeing",
+      "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/"
+    },
+    "topics": [
+      "mood",
+      "general"
+    ],
+    "when": [
+      "any",
+      "perimenopause"
+    ],
+    "color": 3,
+    "icon": "sun"
+  },
+  {
+    "id": "anxiety-breath",
+    "title": "When anxiety washes over you",
+    "tag": "Wellbeing · 1 min read",
+    "paragraphs": [
+      "Anxiety is a common feeling. When thoughts start racing, you can gently bring your attention back to your breath and to what is around you.",
+      "Some people set a short worry time each day and park their worries until then. You could also ask yourself what you would tell a friend in the same spot.",
+      "If anxiety affects your daily life, talk to a doctor."
+    ],
+    "bullets": [
+      "A few slow breaths in and out",
+      "A quick note of when the anxiety shows up"
+    ],
+    "seeDoctor": true,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Anxiety – Every Mind Matters",
+      "url": "https://www.nhs.uk/every-mind-matters/mental-health-issues/anxiety/"
+    },
+    "topics": [
+      "anxiety"
+    ],
+    "when": [
+      "any",
+      "luteal",
+      "late",
+      "postpartum",
+      "perimenopause"
+    ],
+    "color": 0,
+    "icon": "wave"
+  },
+  {
+    "id": "skin-gentle",
+    "title": "Gentle with your skin",
+    "tag": "Before your period · 1 min read",
+    "paragraphs": [
+      "Hormone changes, including those around your period, can bring spots. This is very common.",
+      "Wash your skin twice a day with a mild cleanser and take off make-up in the evening. Choose products that do not clog pores.",
+      "If spots do not clear, are deep and painful, or really get you down, talk to a doctor."
+    ],
+    "bullets": [
+      "Try not to squeeze spots, so they do not scar",
+      "Do not scrub your skin",
+      "A pharmacist can advise on products"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Acne",
+      "url": "https://www.nhs.uk/conditions/acne/"
+    },
+    "topics": [
+      "skin"
+    ],
+    "when": [
+      "luteal",
+      "inPeriod"
+    ],
+    "color": 1,
+    "icon": "circle"
+  },
+  {
+    "id": "discharge-normal",
+    "title": "Discharge is normal",
+    "tag": "Any day · 1 min read",
+    "paragraphs": [
+      "Discharge helps keep the vagina clean and moist. It is usually clear or white, thick and sticky or slippery, and has little or no smell.",
+      "The amount and look change through your cycle. Between periods it is often clearer and more slippery.",
+      "Gently wash the outer area with warm water and a mild, unscented soap. If you notice a change in colour, smell or texture, itching or soreness, talk to a doctor."
+    ],
+    "bullets": [
+      "No perfumed soaps or wipes",
+      "No washing inside the vagina"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Vaginal discharge",
+      "url": "https://www.nhs.uk/conditions/vaginal-discharge/"
+    },
+    "topics": [
+      "discharge",
+      "hygiene"
+    ],
+    "when": [
+      "follicular",
+      "ovulation",
+      "luteal"
+    ],
+    "color": 2,
+    "icon": "drop"
+  },
+  {
+    "id": "period-products",
+    "title": "What works for you on your period",
+    "tag": "Period · 1 min read",
+    "paragraphs": [
+      "There are several options for your period: pads, tampons, menstrual cups and period pants. Some are single-use, others can be washed and reused.",
+      "A period usually lasts 2 to 7 days and is heaviest in the first two days. Pads come in different sizes for lighter and heavier flow.",
+      "Try what feels comfortable. The right choice is the one that suits you."
+    ],
+    "bullets": [],
+    "seeDoctor": false,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Periods",
+      "url": "https://www.nhs.uk/conditions/periods/"
+    },
+    "topics": [
+      "hygiene"
+    ],
+    "when": [
+      "inPeriod"
+    ],
+    "color": 3,
+    "icon": "drop"
+  },
+  {
+    "id": "tampon-safety",
+    "title": "Tampons and cups, safely",
+    "tag": "Period · 1 min read",
+    "paragraphs": [
+      "If you use tampons or a menstrual cup, wash your hands before putting them in and taking them out, and follow the product instructions.",
+      "Do not leave a tampon or cup in for longer than needed or recommended.",
+      "If you suddenly feel very unwell while using one, for example with a high temperature, vomiting or dizziness, take it out and get medical help straight away."
+    ],
+    "bullets": [],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Toxic shock syndrome",
+      "url": "https://www.nhs.uk/conditions/toxic-shock-syndrome/"
+    },
+    "topics": [
+      "hygiene"
+    ],
+    "when": [
+      "inPeriod"
+    ],
+    "color": 0,
+    "icon": "circle"
+  },
+  {
+    "id": "hot-flashes",
+    "title": "When a hot flush hits",
+    "tag": "Perimenopause · 1 min read",
+    "paragraphs": [
+      "Hot flushes are a common part of perimenopause. A few simple things can make them easier to get through.",
+      "Wear light clothing, keep your bedroom cool and have a fan or a cold drink to hand. A cool shower can help too.",
+      "For some people, spicy food, caffeine, hot drinks, smoking or alcohol set off flushes. Notice what is true for you. If flushes really bother you, talk to a doctor about your options."
+    ],
+    "bullets": [
+      "Light clothing",
+      "A fan close by",
+      "A glass of cold water",
+      "Regular movement and relaxing"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Things you can do to help menopause and perimenopause symptoms",
+      "url": "https://www.nhs.uk/conditions/menopause/things-you-can-do/"
+    },
+    "topics": [
+      "hotFlashes"
+    ],
+    "when": [
+      "perimenopause"
+    ],
+    "color": 1,
+    "icon": "sun"
+  },
+  {
+    "id": "night-sweats",
+    "title": "Night sweats",
+    "tag": "Perimenopause · 1 min read",
+    "paragraphs": [
+      "Night sweats can be part of the changes in perimenopause. You can also sweat at night when the room or your bedding is too warm.",
+      "Try a lighter duvet and an aired room to make nights more comfortable.",
+      "If sweats regularly wake you or worry you, or come with a high temperature or weight loss for no reason, talk to a doctor."
+    ],
+    "bullets": [
+      "A lighter duvet",
+      "An aired bedroom"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Night sweats",
+      "url": "https://www.nhs.uk/conditions/night-sweats/"
+    },
+    "topics": [
+      "nightSweats",
+      "sleep"
+    ],
+    "when": [
+      "perimenopause"
+    ],
+    "color": 2,
+    "icon": "moon"
+  },
+  {
+    "id": "peri-changes",
+    "title": "Changes in perimenopause",
+    "tag": "Perimenopause · 2 min read",
+    "paragraphs": [
+      "Perimenopause is the stage before menopause. Periods often change first: they may come more or less often, or be heavier or lighter.",
+      "Symptoms can last for several years and change over time. They include hot flushes, night sweats and poorer sleep.",
+      "It is worth talking to a doctor if you want to know what could help. Go too if you are bleeding more than before, or if you notice bleeding after 12 months without a period."
+    ],
+    "bullets": [],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Symptoms of menopause and perimenopause",
+      "url": "https://www.nhs.uk/conditions/menopause/symptoms/"
+    },
+    "topics": [
+      "general",
+      "doctor"
+    ],
+    "when": [
+      "perimenopause"
+    ],
+    "color": 3,
+    "icon": "leaf"
+  },
+  {
+    "id": "postpartum-feelings",
+    "title": "Feelings after giving birth",
+    "tag": "After birth · 1 min read",
+    "paragraphs": [
+      "In the first days after giving birth, many people feel low, anxious or irritable. This is very common and usually passes within two weeks.",
+      "Talk to someone you trust, and ask for help with shopping, chores or looking after the baby. Rest as much as you can and make a moment for something you enjoy.",
+      "If you keep feeling low, feel worse or are struggling to cope, contact your doctor or health visitor."
+    ],
+    "bullets": [
+      "A short walk each day",
+      "Meeting other parents"
+    ],
+    "seeDoctor": true,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Postnatal depression",
+      "url": "https://www.nhs.uk/conditions/baby/support-and-services/feeling-depressed-after-childbirth/"
+    },
+    "topics": [
+      "postpartum",
+      "mood",
+      "anxiety"
+    ],
+    "when": [
+      "postpartum"
+    ],
+    "color": 0,
+    "icon": "heart"
+  },
+  {
+    "id": "postpartum-rest",
+    "title": "Rest while your baby sleeps",
+    "tag": "After birth · 1 min read",
+    "paragraphs": [
+      "Broken nights are completely normal after a birth. They ease over time as your baby starts sleeping for longer.",
+      "When your baby naps, lie down rather than doing chores. Ask people close to you to watch the baby for a while, and share the nights if you can.",
+      "If you cannot sleep even when your baby sleeps, or you feel drained and low all the time, talk to your doctor or health visitor."
+    ],
+    "bullets": [
+      "A short daily walk with your baby"
+    ],
+    "seeDoctor": true,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Sleep and tiredness after having a baby",
+      "url": "https://www.nhs.uk/conditions/baby/support-and-services/sleep-and-tiredness-after-having-a-baby/"
+    },
+    "topics": [
+      "postpartum",
+      "sleep",
+      "fatigue"
+    ],
+    "when": [
+      "postpartum"
+    ],
+    "color": 1,
     "icon": "moon"
   },
   {
@@ -50,7 +793,7 @@
     "tag": "Late · 1 min read",
     "paragraphs": [
       "Cycles shift from time to time. Stress, changes in weight, lots of exercise or a busy stretch of life can all move a period later.",
-      "Be kind to yourself while you wait. If periods keep going missing, a doctor can help you find out why."
+      "Be kind to yourself while you wait. If you are worried, or periods keep going missing, talk to a doctor."
     ],
     "bullets": [],
     "seeDoctor": true,
@@ -60,9 +803,128 @@
       "title": "Missed or late periods",
       "url": "https://www.nhs.uk/conditions/stopped-or-missed-periods/"
     },
-    "topics": ["late", "anxiety"],
-    "when": ["late"],
-    "color": 1,
+    "topics": [
+      "late",
+      "anxiety"
+    ],
+    "when": [
+      "late"
+    ],
+    "color": 2,
     "icon": "leaf"
+  },
+  {
+    "id": "late-irregular",
+    "title": "Cycles are not always on time",
+    "tag": "Late · 1 min read",
+    "paragraphs": [
+      "Irregular cycles are common, especially in the first years after periods start and in the years before menopause. Timing, length and flow can change from month to month.",
+      "What you have logged can help when you talk to a doctor. If the delay worries you, talk to one."
+    ],
+    "bullets": [],
+    "seeDoctor": true,
+    "calm": true,
+    "source": {
+      "name": "NHS",
+      "title": "Period problems",
+      "url": "https://www.nhs.uk/conditions/periods/period-problems/"
+    },
+    "topics": [
+      "late"
+    ],
+    "when": [
+      "late"
+    ],
+    "color": 3,
+    "icon": "circle"
+  },
+  {
+    "id": "doctor-when",
+    "title": "When to see a doctor",
+    "tag": "Doctor · 1 min read",
+    "paragraphs": [
+      "Periods vary, and a lot of that is completely normal. Some signs, though, are a good reason to talk to a doctor.",
+      "If your period is affecting your life, that alone is a good enough reason to go."
+    ],
+    "bullets": [
+      "You need to change a pad or tampon every hour or two",
+      "Bleeding lasts more than 7 days",
+      "You pass clots bigger than a large coin, about 2.5 cm",
+      "You have severe pain during your period",
+      "You bleed between periods"
+    ],
+    "seeDoctor": true,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Heavy periods",
+      "url": "https://www.nhs.uk/conditions/heavy-periods/"
+    },
+    "topics": [
+      "doctor",
+      "cramps"
+    ],
+    "when": [
+      "inPeriod",
+      "any"
+    ],
+    "color": 0,
+    "icon": "circle"
+  },
+  {
+    "id": "general-water",
+    "title": "A glass of water",
+    "tag": "Any day · 1 min read",
+    "paragraphs": [
+      "Enough fluid through the day is part of feeling well. Pale yellow pee is a good sign you are drinking enough.",
+      "The guide is 6 to 8 glasses of fluid a day, and more when it is hot, when you are active or when you are unwell. Water is the best choice, and milk, tea and coffee count too."
+    ],
+    "bullets": [
+      "A water bottle in your bag",
+      "A glass of water with meals",
+      "Sugary drinks only now and then"
+    ],
+    "seeDoctor": false,
+    "calm": false,
+    "source": {
+      "name": "NHS",
+      "title": "Water, drinks and hydration",
+      "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/"
+    },
+    "topics": [
+      "general"
+    ],
+    "when": [
+      "any"
+    ],
+    "color": 1,
+    "icon": "cup"
+  },
+  {
+    "id": "general-kind",
+    "title": "Be kind to yourself",
+    "tag": "Wellbeing · 1 min read",
+    "paragraphs": [
+      "All feelings are part of life. If you feel angry, sad or worried, you do not have to pretend everything is fine.",
+      "Make time for yourself and for things you enjoy. Simple habits help too: a good meal, enough sleep, moving outdoors and a few minutes of relaxed breathing.",
+      "If things feel very hard, ask for help. That is a way of caring for yourself, not a weakness."
+    ],
+    "bullets": [],
+    "seeDoctor": false,
+    "calm": true,
+    "source": {
+      "name": "NIJZ",
+      "title": "Kako poskrbeti za dobro počutje, zmanjševanje stisk in osamljenosti v času praznikov?",
+      "url": "https://nijz.si/zivljenjski-slog/dusevno-zdravje/kako-poskrbeti-za-dobro-pocutje-zmanjsevanje-stisk-in-osamljenosti-v-casu-praznikov/"
+    },
+    "topics": [
+      "general",
+      "mood"
+    ],
+    "when": [
+      "any"
+    ],
+    "color": 2,
+    "icon": "heart"
   }
 ]

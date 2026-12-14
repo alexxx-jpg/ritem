@@ -127,6 +127,7 @@ void main() {
       openLogAt: (_) {},
       startOrEnd: null,
       startOrEndLabel: 'Menstruacija se je začela',
+      periodOpen: false,
       raccoon: RaccoonSpriteController(),
     );
     await t.pumpWidget(
@@ -192,19 +193,50 @@ void main() {
   });
 
   testWidgets('text scale 2.0 no overflow', (t) async {
+    // Telefon 360 × 800: stolpec je ožji od »Menstruacija« pri 2.0.
+    t.view.physicalSize = const Size(1080, 2400);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
     t.platformDispatcher.textScaleFactorTestValue = 2.0;
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-    await _pumpFun(t);
-    expect(t.takeException(), isNull);
-    final scrollable = find
-        .descendant(
-          of: find.byType(FunTodayBody),
-          matching: find.byType(Scrollable),
-        )
-        .first;
-    for (final label in ['Menstruacija', 'Simptomi', 'Spolnost', 'Počutje']) {
-      await t.scrollUntilVisible(_quick(label), 100, scrollable: scrollable);
-      expect(_quick(label).hitTestable(), findsOneWidget, reason: label);
+    for (final (periods, labels) in [
+      (const <Period>[], ['Menstruacija', 'Simptomi', 'Spolnost', 'Počutje']),
+      (const [Period(start: Day(2026, 12, 6))], ['Konec menstruacije']),
+    ]) {
+      await _pumpFun(t, periods: periods);
+      expect(t.takeException(), isNull);
+      final scrollable = find
+          .descendant(
+            of: find.byType(FunTodayBody),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      for (final label in labels) {
+        await t.scrollUntilVisible(_quick(label), 100, scrollable: scrollable);
+        expect(_quick(label).hitTestable(), findsOneWidget, reason: label);
+        final text = t.widget<Text>(_quick(label));
+        expect(
+          text.overflow,
+          anyOf(isNull, TextOverflow.visible),
+          reason: label,
+        );
+        expect(text.maxLines, 2, reason: label);
+        final column = find.ancestor(
+          of: _quick(label),
+          matching: find.byType(Expanded),
+        );
+        // Izrisana (pomanjšana) širina ne preseže stolpca.
+        expect(
+          t.getRect(_quick(label)).width,
+          lessThanOrEqualTo(t.getRect(column).width + 0.01),
+          reason: label,
+        );
+        // Beseda se ne prelomi sredi: enobesedna oznaka je ena vrstica.
+        if (!label.contains(' ')) {
+          expect(t.getSize(_quick(label)).height, lessThan(12.5 * 2 * 1.6));
+        }
+      }
+      await t.pumpWidget(const SizedBox.shrink());
     }
     expect(t.takeException(), isNull);
   });
@@ -250,6 +282,63 @@ void main() {
         contrastRatio(FunPalette.tileInk, fill),
         greaterThanOrEqualTo(4.5),
       );
+    }
+  });
+
+  testWidgets('period in progress shows Konec menstruacije', (t) async {
+    final sem = t.ensureSemantics();
+    await _pumpFun(t, periods: const [Period(start: Day(2026, 12, 6))]);
+    expect(_quick('Konec menstruacije'), findsOneWidget);
+    expect(_quick('Menstruacija'), findsNothing);
+    expect(_semantics('Menstruacija se je končala'), findsOneWidget);
+    await t.pumpWidget(const SizedBox.shrink());
+    await _pumpFun(t);
+    expect(_quick('Menstruacija'), findsOneWidget);
+    expect(_quick('Konec menstruacije'), findsNothing);
+    sem.dispose();
+  });
+
+  test('period end label in sl and en', () {
+    expect(
+      lookupAppLocalizations(const Locale('sl')).quickPeriodEnd,
+      'Konec menstruacije',
+    );
+    expect(
+      lookupAppLocalizations(const Locale('en')).quickPeriodEnd,
+      'Period ended',
+    );
+  });
+
+  testWidgets('light circle border is 3:1 in light, unchanged in dark', (
+    t,
+  ) async {
+    for (final (pref, colors) in [
+      (ThemePref.light, RitemColors.light),
+      (ThemePref.dark, RitemColors.dark),
+    ]) {
+      reduceMotion(t);
+      await pumpTestApp(
+        t,
+        settings: _settings(_all).copyWith(theme: pref),
+        overrides: (_) => [
+          raccoonFramesProvider.overrideWithValue(FakeRaccoonFrames()),
+        ],
+      );
+      final box = t.widget<Container>(
+        find.byKey(const Key('quick-mood-circle')),
+      );
+      final border = (box.decoration! as BoxDecoration).border! as Border;
+      final color = border.top.color;
+      if (pref == ThemePref.light) {
+        expect(color, colors.textMuted);
+        expect(
+          contrastRatio(color, colors.background),
+          greaterThanOrEqualTo(3),
+        );
+      } else {
+        expect(color, colors.border);
+      }
+      await t.pumpWidget(const SizedBox.shrink());
     }
   });
 }

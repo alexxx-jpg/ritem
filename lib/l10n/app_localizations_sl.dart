@@ -159,6 +159,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String get quickPeriod => 'Menstruacija';
 
   @override
+  String get quickPeriodEnd => 'Konec menstruacije';
+
+  @override
   String get quickSymptoms => 'Simptomi';
 
   @override

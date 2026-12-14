@@ -31,6 +31,7 @@ class TodayActions {
     required this.openLogAt,
     required this.startOrEnd,
     required this.startOrEndLabel,
+    required this.periodOpen,
     required this.raccoon,
   });
 
@@ -43,6 +44,9 @@ class TodayActions {
   /// `null`, ko dejanje že teče.
   final VoidCallback? startOrEnd;
   final String startOrEndLabel;
+
+  /// Menstruacija teče danes: dejanje [startOrEnd] jo konča.
+  final bool periodOpen;
   final RaccoonSpriteController raccoon;
 }
 

@@ -83,6 +83,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ? _startPeriod
           : () => _endPeriod(open),
       startOrEndLabel: open == null ? l.periodStarted : l.periodEnded,
+      periodOpen: open != null,
       raccoon: _raccoon,
     );
     if (settings.style == VisualStyle.fun) {
@@ -200,8 +201,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   void _openLog() => _openLogFor(ref.read(todayProvider));
 
   /// Odpre list za [day], z [focus] pomaknjen na kategorijo. Če se zapisi
-  /// dneva med odprtjem spremenijo, se rakunček odzove (spec §5.3 »Shranjen zapis dneva«); zaprt list brez
-  /// sprememb ne sproži ničesar.
+  /// dneva med odprtjem spremenijo, se rakunček odzove (spec §5.3 »Shranjen
+  /// zapis dneva«); zaprt list brez sprememb ne sproži ničesar.
   Future<void> _openLogFor(Day day, {LogCategory? focus}) async {
     // Classic nima rakunčka: brez posnetkov in brez proslave.
     final fun = ref.read(settingsProvider).value?.style == VisualStyle.fun;

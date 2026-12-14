@@ -151,6 +151,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickPeriod => 'Period';
 
   @override
+  String get quickPeriodEnd => 'Period ended';
+
+  @override
   String get quickSymptoms => 'Symptoms';
 
   @override

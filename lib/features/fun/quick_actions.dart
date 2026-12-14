@@ -30,7 +30,7 @@ class QuickActions extends StatelessWidget {
         Expanded(
           child: _QuickButton(
             id: 'period',
-            label: l.quickPeriod,
+            label: actions.periodOpen ? l.quickPeriodEnd : l.quickPeriod,
             semanticLabel: actions.startOrEndLabel,
             icon: Icons.water_drop,
             fill: FunPalette.coral,
@@ -96,6 +96,7 @@ class _QuickButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Theme.of(context).extension<RitemColors>()!;
     final enabled = onTap != null;
+    final light = Theme.of(context).brightness == Brightness.light;
     return Semantics(
       key: Key('quick-$id'),
       container: true,
@@ -122,19 +123,20 @@ class _QuickButton extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: fill,
                         shape: BoxShape.circle,
-                        // V svetli temi je svetel krog sicer skoraj neviden.
+                        // Svetel krog je v svetli temi sicer skoraj neviden.
+                        // V svetli temi je obroba textMuted (≥ 3:1).
                         border: fill == FunPalette.snow
-                            ? Border.all(color: c.border, width: 1.5)
+                            ? Border.all(
+                                color: light ? c.textMuted : c.border,
+                                width: 1.5,
+                              )
                             : null,
                       ),
                       child: Icon(icon, size: 28, color: FunPalette.tileInk),
                     ),
                     const SizedBox(height: 7),
-                    Text(
-                      label,
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                    _FittedLabel(
+                      label: label,
                       style: TextStyle(fontSize: 12.5, color: c.text),
                     ),
                   ],
@@ -144,6 +146,57 @@ class _QuickButton extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Oznaka v največ dveh vrsticah, ki se pri veliki pisavi pomanjša v širino
+/// stolpca, namesto da bi bila odrezana ali prelomljena sredi besede.
+class _FittedLabel extends StatelessWidget {
+  const _FittedLabel({required this.label, required this.style});
+
+  final String label;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    final effective = DefaultTextStyle.of(context).style.merge(style);
+    return LayoutBuilder(
+      builder: (context, box) {
+        // Besedilo se postavi vsaj v širino najdaljše besede, nato ga
+        // FittedBox pomanjša v stolpec.
+        var widest = 0.0;
+        for (final word in label.split(' ')) {
+          final painter = TextPainter(
+            text: TextSpan(text: word, style: effective),
+            textScaler: scaler,
+            textDirection: direction,
+            maxLines: 1,
+          )..layout();
+          if (painter.width > widest) widest = painter.width;
+          painter.dispose();
+        }
+        final width = box.maxWidth > widest
+            ? box.maxWidth
+            : widest.ceilToDouble();
+        return SizedBox(
+          width: box.maxWidth,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SizedBox(
+              width: width,
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: style,
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

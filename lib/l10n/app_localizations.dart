@@ -290,6 +290,12 @@ abstract class AppLocalizations {
   /// **'Menstruacija'**
   String get quickPeriod;
 
+  /// No description provided for @quickPeriodEnd.
+  ///
+  /// In sl, this message translates to:
+  /// **'Konec menstruacije'**
+  String get quickPeriodEnd;
+
   /// No description provided for @quickSymptoms.
   ///
   /// In sl, this message translates to:

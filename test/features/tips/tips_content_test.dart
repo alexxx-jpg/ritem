@@ -23,20 +23,41 @@ Iterable<String> _texts(Tip t) => [
   t.source.title,
 ];
 
+/// Banned substrings (case-insensitive); excluded topics and cure promises.
 const _forbidden = [
   'nosečn',
   'plodn',
   'kontracep',
   'spolni odnos',
-  'zdravi',
+  'ozdravi',
   'pregnan',
   'fertil',
   'contracep',
-  'cure',
 ];
+
+/// Whole words only, so "secure" stays allowed.
+final _forbiddenWords = RegExp(r'\bcures?\b', caseSensitive: false);
+
+/// The banned term found in [s], or null when [s] is clean.
+String? _bannedIn(String s) {
+  final lower = s.toLowerCase();
+  for (final f in _forbidden) {
+    if (lower.contains(f)) return f;
+  }
+  return _forbiddenWords.firstMatch(s)?.group(0);
+}
 
 void main() {
   final byLang = {'sl': _read('sl'), 'en': _read('en')};
+
+  test('banned-word check is precise', () {
+    for (final ok in ['zdravila', 'zdravnik', 'Secure storage', 'zdravih']) {
+      expect(_bannedIn(ok), isNull, reason: ok);
+    }
+    for (final bad in ['to ozdravi krče', 'Heat cures cramps', 'a CURE']) {
+      expect(_bannedIn(bad), isNotNull, reason: bad);
+    }
+  });
 
   test('both languages have the same set of ids, without duplicates', () {
     final sl = byLang['sl']!.map((t) => t.id).toList();
@@ -91,10 +112,7 @@ void main() {
         for (final t in tips) {
           for (final s in _texts(t)) {
             expect(s, isNot(contains('!')), reason: '${t.id}: $s');
-            final lower = s.toLowerCase();
-            for (final f in _forbidden) {
-              expect(lower, isNot(contains(f)), reason: '${t.id}: "$f" in $s');
-            }
+            expect(_bannedIn(s), isNull, reason: '${t.id}: $s');
           }
         }
       });

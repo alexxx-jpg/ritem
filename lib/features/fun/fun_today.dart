@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -67,103 +68,118 @@ class FunTodayBody extends ConsumerWidget {
     final season = seasonOf(today);
     final screenH = MediaQuery.sizeOf(context).height;
     final sceneH = math.min(420.0, math.max(300.0, 0.45 * screenH));
+    // Krog v Fun ni prikazan, zato je dan cikla vidna vrstica. Med
+    // menstruacijo je že v napisu (»N. dan menstruacije«).
+    final cycleDay = status is InPeriod ? null : cycleDayOf(status);
 
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _Scene(
-            height: sceneH,
-            scene: scene,
-            season: season,
-            sky: skyToneFor(hour),
-            onOpenDay: actions.openLogFor,
-            raccoon: RaccoonStage(
+    // Pod vrstico stanja je v obeh temah temna scena.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Scene(
+              height: sceneH,
               scene: scene,
               season: season,
-              controller: actions.raccoon,
-            ),
-          ),
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(
-                    '${formatLongDate(today, localeCode)} · '
-                    '${greetingFor(hour, settings.name, l)}',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 13, color: c.textSecondary),
-                  ),
-                  if (text.headline.isNotEmpty) ...[
-                    const SizedBox(height: 10),
-                    _FunHeadline(
-                      status: status,
-                      headline: text.headline,
-                      accent: text.accentPart,
-                    ),
-                  ],
-                  if (text.chip case final chip?) ...[
-                    const SizedBox(height: 10),
-                    PhaseChip(label: chip),
-                  ],
-                  if (settings.mode == LifeMode.perimenopause &&
-                      since != null) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      l.daysSinceLastPeriod(since),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 13, color: c.textSecondary),
-                    ),
-                  ],
-                  if (ovulation && settings.mode == LifeMode.conceiving) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      l.fertileDisclaimer,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: c.textMuted),
-                    ),
-                  ],
-                  const SizedBox(height: 20),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                      style: FilledButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                      ),
-                      onPressed: actions.openLog,
-                      child: Text(l.logDay, textAlign: TextAlign.center),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                      ),
-                      onPressed: actions.startOrEnd,
-                      child: Text(
-                        actions.startOrEndLabel,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                  if (summary.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    Text(
-                      summary,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 13, color: c.textSecondary),
-                    ),
-                  ],
-                ],
+              sky: skyToneFor(hour),
+              onOpenDay: actions.openLogFor,
+              raccoon: RaccoonStage(
+                scene: scene,
+                season: season,
+                controller: actions.raccoon,
               ),
             ),
-          ),
-        ],
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      '${formatLongDate(today, localeCode)} · '
+                      '${greetingFor(hour, settings.name, l)}',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 13, color: c.textSecondary),
+                    ),
+                    if (text.headline.isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      _FunHeadline(
+                        status: status,
+                        headline: text.headline,
+                        accent: text.accentPart,
+                      ),
+                    ],
+                    if (cycleDay != null) ...[
+                      SizedBox(height: text.headline.isEmpty ? 10 : 4),
+                      Text(
+                        l.cycleDayA11y(cycleDay),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 14, color: c.textSecondary),
+                      ),
+                    ],
+                    if (text.chip case final chip?) ...[
+                      const SizedBox(height: 10),
+                      PhaseChip(label: chip),
+                    ],
+                    if (settings.mode == LifeMode.perimenopause &&
+                        since != null) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        l.daysSinceLastPeriod(since),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 13, color: c.textSecondary),
+                      ),
+                    ],
+                    if (ovulation && settings.mode == LifeMode.conceiving) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        l.fertileDisclaimer,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 12, color: c.textMuted),
+                      ),
+                    ],
+                    const SizedBox(height: 20),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                        ),
+                        onPressed: actions.openLog,
+                        child: Text(l.logDay, textAlign: TextAlign.center),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                        ),
+                        onPressed: actions.startOrEnd,
+                        child: Text(
+                          actions.startOrEndLabel,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                    if (summary.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      Text(
+                        summary,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 13, color: c.textSecondary),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -230,6 +246,24 @@ class _Scene extends StatelessWidget {
   }
 }
 
+/// Razdeli napis na poudarek in ostanek (spec §5.3, R12).
+@visibleForTesting
+({String? accent, String rest, bool accentFirst}) splitFunHeadline(
+  String headline,
+  String? accent,
+) {
+  if (accent == null || !headline.contains(accent)) {
+    return (accent: null, rest: headline, accentFirst: true);
+  }
+  final rest = headline
+      .replaceFirst(accent, '')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
+  // »Menstruacija čez 6 dni«: ostanek se bere nad velikim »6 dni«.
+  final suffix = headline.endsWith(accent) && rest.isNotEmpty;
+  return (accent: accent, rest: rest, accentFirst: !suffix);
+}
+
 /// Velik napis stanja. Poudarek je velik, ostanek napisa je podnapis. Med
 /// menstruacijo (samo Fun) je poudarek »N. dan«, podnapis »menstruacije«.
 class _FunHeadline extends StatelessWidget {
@@ -247,47 +281,37 @@ class _FunHeadline extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final c = Theme.of(context).extension<RitemColors>()!;
-    // Krog v Fun ni prikazan, zato dan cikla dodamo oznaki. Med menstruacijo
-    // je dan cikla že v napisu (»N. dan menstruacije«).
-    final day = cycleDayOf(status);
-    final label = status is InPeriod || day == null
-        ? headline
-        : '$headline, ${l.cycleDayA11y(day)}';
 
-    final (String? a, String rest) = switch (status) {
+    final (:accent, :rest, :accentFirst) = switch (status) {
       InPeriod(:final dayOfPeriod) => (
-        l.periodDayAccent(dayOfPeriod),
-        l.periodDaySubtitle,
+        accent: l.periodDayAccent(dayOfPeriod),
+        rest: l.periodDaySubtitle,
+        accentFirst: true,
       ),
-      _ when accent != null && headline.contains(accent!) => (
-        accent,
-        headline
-            .replaceFirst(accent!, '')
-            .replaceAll(RegExp(r'\s+'), ' ')
-            .trim(),
-      ),
-      _ => (null, headline),
+      _ => splitFunHeadline(headline, this.accent),
     };
     final Widget visual;
-    if (a != null) {
+    if (accent != null) {
+      final big = Text(
+        accent,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: 28,
+          fontWeight: FontWeight.w800,
+          color: c.accentText,
+        ),
+      );
+      final small = Text(
+        rest,
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 14, color: c.textSecondary),
+      );
       visual = Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            a,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.w800,
-              color: c.accentText,
-            ),
-          ),
-          if (rest.isNotEmpty)
-            Text(
-              rest,
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: c.textSecondary),
-            ),
+          if (!accentFirst && rest.isNotEmpty) small,
+          big,
+          if (accentFirst && rest.isNotEmpty) small,
         ],
       );
     } else {
@@ -303,7 +327,7 @@ class _FunHeadline extends StatelessWidget {
     }
     return Semantics(
       container: true,
-      label: label,
+      label: headline,
       child: ExcludeSemantics(child: visual),
     );
   }

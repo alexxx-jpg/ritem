@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ritem/core/day.dart';
@@ -139,7 +140,16 @@ void main() {
       await _pumpFun(t, settings: c.settings, periods: c.periods);
       expect(find.byType(FunTodayBody), findsOneWidget, reason: c.headline);
       expect(find.byType(CycleRing), findsNothing, reason: c.headline);
-      expect(_semantics(c.headline), findsOneWidget, reason: c.headline);
+      // Dan cikla je vidna vrstica pod napisom, ne pripona oznake.
+      final parts = c.headline.split(', dan cikla ');
+      expect(_semantics(parts.first), findsOneWidget, reason: c.headline);
+      if (parts.length == 2) {
+        final day = 'dan cikla ${parts.last}';
+        expect(find.text(day), findsOneWidget, reason: c.headline);
+        expect(_semantics(day), findsOneWidget, reason: c.headline);
+      } else {
+        expect(find.textContaining('dan cikla'), findsNothing);
+      }
       if (c.accent case final a?) {
         expect(find.text(a), findsOneWidget, reason: c.headline);
       } else {
@@ -160,6 +170,64 @@ void main() {
       await t.pumpWidget(const SizedBox.shrink());
     }
     sem.dispose();
+  });
+
+  testWidgets('predictions off: cycle day is the main visible line', (t) async {
+    final sem = t.ensureSemantics();
+    await _pumpFun(
+      t,
+      settings: _seen.copyWith(showPredictions: false),
+      periods: _known,
+    );
+    expect(find.text('dan cikla 12'), findsOneWidget);
+    expect(_semantics('dan cikla 12'), findsOneWidget);
+    sem.dispose();
+  });
+
+  testWidgets('suffix accent: the rest reads above the big accent', (t) async {
+    await _pumpFun(
+      t,
+      settings: _seen.copyWith(regularity: Regularity.mostly),
+      periods: _known,
+    );
+    final rest = t.getTopLeft(find.text('Menstruacija čez')).dy;
+    final accent = t.getTopLeft(find.text('17 dni')).dy;
+    final day = t.getTopLeft(find.text('dan cikla 12')).dy;
+    final chip = t.getTopLeft(find.text('Ocena ovulacije')).dy;
+    expect(rest, lessThan(accent));
+    expect(accent, lessThan(day));
+    expect(day, lessThan(chip));
+  });
+
+  test('splitFunHeadline keeps a prefix accent first', () {
+    expect(splitFunHeadline('Period in 6 days', '6 days'), (
+      accent: '6 days',
+      rest: 'Period in',
+      accentFirst: false,
+    ));
+    expect(splitFunHeadline('6 days to go', '6 days'), (
+      accent: '6 days',
+      rest: 'to go',
+      accentFirst: true,
+    ));
+    expect(splitFunHeadline('Late by 3 days', null), (
+      accent: null,
+      rest: 'Late by 3 days',
+      accentFirst: true,
+    ));
+  });
+
+  testWidgets('Fun Today asks for light status bar icons', (t) async {
+    await _pumpFun(t);
+    final region = t.widget<AnnotatedRegion<SystemUiOverlayStyle>>(
+      find
+          .descendant(
+            of: find.byType(FunTodayBody),
+            matching: find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
+          )
+          .first,
+    );
+    expect(region.value, SystemUiOverlayStyle.light);
   });
 
   testWidgets('Fun shows the fertile disclaimer sheet once, like Classic', (
